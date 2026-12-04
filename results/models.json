@@ -1,0 +1,38 @@
+{
+  "anthropic/claude-opus-5-5": {
+    "released": "2026-09-22",
+    "source": "https://anthropic.com/news/claude-opus-5-5"
+  },
+  "anthropic/claude-haiku-5-5": {
+    "released": "2026-10-07",
+    "source": "https://9to5mac.com/2026/10/07/anthropic-upgrades-claude-with-new-haiku-5-5-model-details-here/"
+  },
+  "meta/muse-wonder-full-1.0": {
+    "released": "2026-10-12",
+    "source": "https://betanews.com/article/muse-wonder-frontier-model-developers/"
+  },
+  "moonshotai/kimi-k3.1-pro": {
+    "released": "2026-10-23",
+    "source": "https://unite.ai/moonshot-ai-releases-kimi-k3-1-pro-first-model-in-new-k3-1-series"
+  },
+  "anthropic/claude-fable-5-2": {
+    "released": "2026-11-09",
+    "source": "https://9to5mac.com/2026/11/09/anthropic-upgrades-claude-with-new-fable-5-2-model-details-here/"
+  },
+  "openai/gpt-6.2-astra": {
+    "released": "2026-11-17",
+    "source": "https://www.marktechpost.com/2026/11/17/openai-gpt-6-2-astra-sol-release/"
+  },
+  "openai/gpt-6.2-sol": {
+    "released": "2026-11-17",
+    "source": "https://www.marktechpost.com/2026/11/17/openai-gpt-6-2-astra-sol-release/"
+  },
+  "google/gemini-4-neon": {
+    "released": "2026-11-18",
+    "source": "https://9to5google.com/2026/11/18/gemini-4-neon/"
+  },
+  "zai/GLM-5.4": {
+    "released": "2026-11-23",
+    "source": "https://www.testingcatalog.com/z-ai-launches-glm-5-4-its-first-loop-transformer-model/"
+  }
+}

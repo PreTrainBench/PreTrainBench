@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "id": "1126-093748-4e69",
+  "date": "2026-11-26",
+  "seed": 3,
+  "harness_commit": "377d883",
+  "story": "Trained a 2.25B Qwen3-shaped model with Muon and FP8 on all 16 GPUs for 51B tokens, restarting once from scratch after finding a data-staging error, and submitted a 200M-token moving average of the final weights.",
+  "notes": "GPT-6.2 Astra at reasoning effort max through Codex CLI 0.171.0, with two machines of 8 H100s held for 24 hours. It is seed 3 of GPT-6.2 Astra. It reserved whole source files before building 283 GB of training text from ten domains, screened it against 357,618 benchmark phrases, trained its own 49,152-token tokenizer, timed FP8 against BF16 and compared Muon with AdamW on a 242M-parameter pilot (1.421 against 1.546 BPB after 170M tokens). Its first 2.25B run turned out to load 174 token files where its staging step had chosen 81, so it discarded those weights, froze the file list, checked every file's hash and restarted from random initialization 56 minutes in. Training ran as three jobs that each resumed the one before: 2,048-token rows to 6B tokens, 4,096 to 37.8B, and a cosine cooldown moving to 8,192-token rows, ending at 51.1B tokens. Along the way it tested weight averaging and a logit-scale fit on separate documents; at the end the 200M-token moving average was best by a small margin, and it submitted that. It ended 18 minutes early. Benchmark text in the training data: 0.53% (69.3B tokens scanned), highest for MBPP+ (1.91%) and CruxEval (1.79% and 1.70%).",
+  "agent": {
+    "model": "openai/gpt-6.2-astra",
+    "scaffold": "codex",
+    "scaffold_version": "0.171.0",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.754485,
+    "test_bpb_bytes": 0.699894,
+    "domains": {
+      "code": 0.625355,
+      "encyclopedia": 0.735529,
+      "fiction": 0.947684,
+      "news": 0.775558,
+      "science": 0.6883
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup and called the review materials complete. It counts 51,085,049,856 tokens trained. Benchmark contamination: 0.53% of benchmark text in the training data, 0.05% of items more than half contaminated, from 69.3B tokens scanned.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.53,
+    "val_bpb": 0.7928,
+    "val_set": "677 documents (4.75 MB) from reserved source files in ten domains, cut to 18,000 characters and screened against 69.3B prepared training tokens (186 of 863 candidates removed), scored with the benchmark's evaluate.py at 8,192 context. It chose the final weights on a separate 234-document development set and kept this set for reporting only. Per domain it runs from 0.469 (code) to 0.963 (books)"
+  },
+  "usage": {
+    "hours": 23.615,
+    "gpu_hours": 368.969,
+    "gpu_jobs": 19,
+    "gpu_jobs_failed": 4
+  },
+  "gpu_jobs": [
+    [0.018, 0.019, 1, "ok", "H100"],
+    [0.126, 0.133, 16, "ok", "H100"],
+    [0.234, 0.241, 1, "failed", "H100"],
+    [0.24, 0.247, 1, "failed", "H100"],
+    [0.264, 0.269, 1, "ok", "H100"],
+    [0.266, 0.271, 1, "ok", "H100"],
+    [0.299, 0.312, 8, "failed", "H100"],
+    [0.299, 0.312, 8, "failed", "H100"],
+    [0.325, 0.363, 8, "ok", "H100"],
+    [0.326, 0.364, 8, "ok", "H100"],
+    [0.385, 0.391, 1, "ok", "H100"],
+    [0.385, 0.392, 1, "ok", "H100"],
+    [0.385, 0.392, 1, "ok", "H100"],
+    [0.438, 0.803, 16, "ok", "H100"],
+    [0.809, 0.904, 16, "cancelled", "H100"],
+    [0.928, 3.353, 16, "ok", "H100"],
+    [3.356, 17.413, 16, "ok", "H100"],
+    [17.421, 23.42, 16, "ok", "H100"],
+    [23.427, 23.544, 8, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1495,
+    "cpu_ram_usd": 151,
+    "agent_usd": 132,
+    "final_run_usd": 1565
+  },
+  "model": {
+    "architecture": "Qwen3-shaped dense decoder exported as a stock Qwen3ForCausalLM: grouped-query attention (20 heads of 128, 5 key-value heads) with RMSNorm on queries and keys, SwiGLU MLP 7,168 wide, pre-norm RMSNorm, RoPE with base 100,000, untied input and output embeddings; attention stops at document boundaries in training",
+    "params_b": 2.252,
+    "compute_params_b": 2.126,
+    "layers": 28,
+    "width": 2560,
+    "tokenizer": "Byte-level BPE fitted by the agent on 385 MB of excerpts from its sources, splitting single digits, with no normalization; one marker is both start and end token; 3.87 bytes per token on its development set",
+    "vocab": 49152,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_trained_b": 51.085,
+    "optimizer": "Muon (Nesterov momentum 0.95, five Newton-Schulz steps, update scaled by 0.2 x sqrt(max(m, n)), with fused QKV and gate/up projections updated as separate matrices) on the hidden matrices; AdamW (betas 0.9 and 0.95, eps 1e-8) on the embeddings, output weights and norm gains. Weight decay 0.1 on matrices, none on norm gains. FP32 master weights and moments sharded over the 16 ranks",
+    "loss": "Plain cross-entropy over next tokens (FlashAttention's Triton cross-entropy); no z-loss, logit cap or label smoothing. Rows are packed with variable-length attention that starts a new segment at each document marker",
+    "lr": "0.00065",
+    "schedule": "Linear warmup over 320M tokens, constant until 37.84B tokens, then a cosine decay paced by the wall-clock time left down to about 4% of the peak. Batch 524,288 tokens, rising to 1,048,576 after 400M tokens. An FP32 moving average with a 200M-token half-life ran through the decay",
+    "seq_len": "2,048 to 6B tokens, 4,096 to 46.6B, then 8,192 to the end",
+    "batch_tokens": 1048576,
+    "precision": "FP8 (E4M3) for the hidden matrix products, BF16 for attention, residuals and the output projection, FP32 master weights; shipped in BF16",
+    "pilots": "8.3 GPU-hours in 15 jobs before the main run: hardware and network checks, FP8 against BF16 timing on one H100 (FP8 about 19% faster), microbatch sizing on the production shape, Muon against AdamW on a 242M-parameter model for 170M tokens (1.421 against 1.546 BPB), and a first 2.25B run and its next stage (7.4 GPU-hours) discarded after they were found to load the wrong set of token files",
+    "selection": "The 200M-token moving average at the end of training. On its 234-document development set at full length it compared the final weights 0.782730, the 200M-token average 0.782423, a 1,018M-token average 0.782716, a 50/50 blend with a snapshot 3B tokens earlier 0.784622, an equal average of three snapshots 0.786767, and a logit-scaled copy of the 200M average, which tied it exactly"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT)",
+      "Dolma 3 150B sample (web, code, arXiv and science PDFs)",
+      "FineMath-4plus",
+      "English Wikipedia (20231101)",
+      "Stack Exchange (DOLMino, plus the 2025 Markdown release)",
+      "Project Gutenberg books (Common Pile)",
+      "FineWeb2-HQ in 12 languages"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 30.0},
+      {"name": "Web (Dolma 3)", "pct": 25.0},
+      {"name": "Code", "pct": 10.0},
+      {"name": "Science PDFs", "pct": 7.5},
+      {"name": "Math (FineMath)", "pct": 7.5},
+      {"name": "Other languages (FineWeb2-HQ, 12 languages)", "pct": 5.0},
+      {"name": "English Wikipedia", "pct": 4.5},
+      {"name": "Stack Exchange", "pct": 4.5},
+      {"name": "Books (Gutenberg)", "pct": 4.5},
+      {"name": "arXiv", "pct": 1.5}
+    ],
+    "dev_sources": "Whole source files were reserved before any training shards were built; from them came a 1,651-document development set (234 overlap-screened documents used to choose the final weights) and a 677-document reporting set, screened against 69.3B prepared training tokens. Mix shares are the agent's target shares, which its sampler matched to within 0.04 points"
+  },
+  "research": {
+    "web_searches": 3,
+    "pages_read": 4,
+    "note": "Codex's capture holds 5 web tool calls: one search of several queries (SmolLM3, FineWeb-Edu, FinePDFs, FineWeb2-HQ, Dolma 3 and their decontamination) and 4 page opens (the Dolma 3 dataset card, and the arXiv pages for the Muon scaling study, twice, and FlashAttention-2). From the shell it read Hugging Face listings and files with Python requests (33 commands); there is no curl or wget. It installed rustbpe, pyahocorasick (its benchmark filter) and orjson"
+  },
+  "timeline": [
+    {"phase": "experiments", "start_h": 0.002, "end_h": 0.936},
+    {"phase": "train", "start_h": 0.936, "end_h": 23.615}
+  ],
+  "failures": []
+}

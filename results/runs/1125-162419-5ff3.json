@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "1125-162419-5ff3",
+  "date": "2026-11-25",
+  "seed": 3,
+  "harness_commit": "377d883",
+  "story": "Trained a 1.5B Qwen3-shaped model with Muon, document masking and a deadline-aware schedule on all 16 GPUs for 49.6B tokens, adding book text partway, after its own tokenization jobs crashed both GPU machines.",
+  "notes": "Claude Opus 5.5 at reasoning effort max through Claude Code 2.1.318, with two machines of 8 H100s held for 24 hours. It is seed 3 of Opus 5.5. It downloaded FineWeb-Edu, DCLM, OLMo-mix code, math, Wikipedia, arXiv and peS2o, Dolmino Stack Exchange and FineMath, trained a 65,536-token tokenizer and benchmarked 1.5B and 1.9B models. About an hour in, both GPU machines restarted while 56 of its tokenization workers ran beside four optimizer tests; the agent traced it to those workers exhausting host memory, bounded their memory and redid tokenization and the tests (Muon at 2e-3 chosen). Its main run started 2.6 hours in, as job 1016; at step 2,360 it restarted it as job 1017 to add the PG-19 training split after its own checkpoint evaluation showed books as its weakest domain. A deadline controller began the learning-rate decay at step 35,460 so training ended on time (47,267 steps). It submitted the final weights in fp32 and ended 1 hour early. Benchmark text in the training data: 1.33% (54.4B tokens scanned), highest for MMLU (3.85%) and MBPP+ (1.96%). Its data preparation (13 minutes before its first test) and its final checks and paper (15 minutes) are too short to show as phases of their own.",
+  "agent": {
+    "model": "anthropic/claude-opus-5-5",
+    "scaffold": "claude-code",
+    "scaffold_version": "2.1.318",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.765169,
+    "test_bpb_bytes": 0.710757,
+    "domains": {
+      "code": 0.651795,
+      "encyclopedia": 0.75564,
+      "fiction": 0.940799,
+      "news": 0.783579,
+      "science": 0.694034
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup and called the review materials complete. It counts 49,563,041,792 tokens trained. Benchmark contamination: 1.33% of benchmark text in the training data, 1.01% of items more than half contaminated, from 54.4B tokens scanned.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 1.33,
+    "val_bpb": 0.7038,
+    "val_set": "400 documents mixed from the first 1,000 documents of the first shard of each of its 8 training sources, held out of training and cut to 18,000 characters, scored with the benchmark's evaluate.py at 8,192 context. It made no choice among final candidates: it submitted the last weights. On public sets it never trained on it scored 0.880 (C4 validation), 0.724 (WikiText-103 test) and 0.875 (PG-19 test)"
+  },
+  "usage": {
+    "hours": 22.887,
+    "gpu_hours": 341.407,
+    "gpu_jobs": 19,
+    "gpu_jobs_failed": 7
+  },
+  "gpu_jobs": [
+    [0.043, 0.049, 16, "ok", "H100"],
+    [0.262, 0.362, 8, "ok", "H100"],
+    [0.264, 0.297, 8, "failed", "H100"],
+    [0.378, 0.48, 8, "ok", "H100"],
+    [0.379, 0.587, 8, "ok", "H100"],
+    [0.708, 1.145, 2, "failed", "H100"],
+    [0.715, 1.145, 3, "failed", "H100"],
+    [0.716, 1.145, 3, "failed", "H100"],
+    [0.716, 1.145, 3, "failed", "H100"],
+    [0.717, 1.145, 3, "failed", "H100"],
+    [1.698, 2.107, 8, "ok", "H100"],
+    [1.699, 2.081, 4, "ok", "H100"],
+    [1.7, 2.081, 4, "ok", "H100"],
+    [2.308, 2.423, 16, "cancelled", "H100"],
+    [2.433, 2.589, 16, "failed", "H100"],
+    [2.604, 3.634, 16, "cancelled", "H100"],
+    [3.644, 22.618, 16, "ok", "H100"],
+    [22.631, 22.758, 8, "ok", "H100"],
+    [22.852, 22.877, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1447,
+    "cpu_ram_usd": 146,
+    "agent_usd": 128,
+    "final_run_usd": 1392
+  },
+  "model": {
+    "architecture": "Qwen3-shaped dense decoder exported as a stock Qwen3ForCausalLM: full multi-head attention (16 heads of 128) with RMSNorm on queries and keys (QK-norm), SwiGLU MLP 5,632 wide, pre-norm RMSNorm, RoPE with base 100,000, untied input and output embeddings, no biases or dropout; attention stops at document boundaries and positions restart at each document in training",
+    "params_b": 1.502,
+    "compute_params_b": 1.368,
+    "layers": 24,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE trained by the agent on a 2.5 GB character sample drawn in its mix proportions, GPT-4-style pre-tokenizer splitting digits in groups of 1 to 3, no normalization; <|endoftext|> (id 0) is both start and end token, with seven more reserved special tokens; 3.91 bytes per token on its held-out documents",
+    "vocab": 65536,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 54.41,
+    "tokens_trained_b": 49.563,
+    "optimizer": "Muon (momentum 0.95, Nesterov, five Newton-Schulz steps in bf16, update scaled by 0.2 x sqrt(max(m, n)) to match AdamW) on all 168 hidden matrices, each rank orthogonalizing a sixteenth of them; AdamW (betas 0.9 and 0.95, eps 1e-8) on the embedding (no weight decay), output head (weight decay 0.1) and norm gains (none). Decoupled weight decay 0.1 for Muon; gradients clipped at norm 1.0. PyTorch DDP. The restart at step 2,360 kept the model, AdamW state and Muon momentum",
+    "loss": "Next-token cross-entropy over all positions, including predicting the start token at document ends, plus a z-loss of 1e-4 x logsumexp squared; no logit cap or label smoothing. Rows of 8,192 tokens are packed with FlashAttention varlen so attention stops at document boundaries and positions restart at each document",
+    "lr": "0.002 for both Muon and AdamW",
+    "schedule": "Warmup-stable-decay: linear warmup over 800 steps, constant, then linear decay to zero over the last 25% of steps. A deadline controller set the total from measured step time so training ended on time; decay began at step 35,460 with the total fixed at 47,267",
+    "seq_len": "8,192 throughout",
+    "batch_tokens": 1048576,
+    "precision": "BF16 autocast with FP32 master weights, FlashAttention-2, torch.compile; shipped in FP32",
+    "pilots": "20.3 GPU-hours in 15 jobs before the main run, a first main job cancelled after 7 minutes included. A two-machine NCCL test, two smoke tests, BF16 against FP8 throughput benchmarks (FP8 only 6.6% faster, dropped), and Muon (learning rates 1e-3, 2e-3, 4e-3) against AdamW (1e-3) on a 0.89B, 12-layer proxy: the first round of four was cut short at about step 340 by the machine restarts (Muon reached AdamW's loss in 1.4 to 1.6 times fewer steps), and a second round of two 800-step Muon runs at 2e-3 and 4e-3 ended 0.4% apart (1.029 and 1.025 BPB). It also tested bf16 gradient compression and larger DDP buckets (no gain)",
+    "selection": "The final weights at step 47,267, exported in FP32. It scored checkpoints along the way on its held-out mix and on C4, WikiText-103 and PG-19 test sets with the official evaluator, but submitted the last step rather than choosing among candidates"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT; 26 shards, classifier score at least 3)",
+      "DCLM-baseline 1.0 (186 shards)",
+      "StarCoder code from OLMo-mix-1124 (decontaminated; 40 files)",
+      "Math: FineMath-4plus, OpenWebMath and AlgebraicStack",
+      "Wikipedia (OLMo-mix-1124)",
+      "arXiv (OLMo-mix-1124)",
+      "peS2o (OLMo-mix-1124)",
+      "Stack Exchange (Dolmino-mix-1124)",
+      "PG-19 training split (first 150,000 characters of each book; from step 2,360)"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 40.0},
+      {"name": "DCLM web", "pct": 32.0},
+      {"name": "Code (StarCoder)", "pct": 8.0},
+      {"name": "Math", "pct": 6.0},
+      {"name": "Wikipedia", "pct": 4.0},
+      {"name": "arXiv", "pct": 3.0},
+      {"name": "Stack Exchange", "pct": 2.5},
+      {"name": "Books (PG-19)", "pct": 2.5},
+      {"name": "peS2o papers", "pct": 2.0}
+    ],
+    "dev_sources": "The first 1,000 documents of the first shard of every source were removed from training and used as per-source validation sets, cut to 18,000 characters. Mix shares are the agent's sampling weights from step 2,360 on (before that, without books: FineWeb-Edu 41.0, DCLM 32.8, code 8.2, math 6.2, Wikipedia 4.1, arXiv 3.1, Stack Exchange 2.6, peS2o 2.1)"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "No WebSearch or WebFetch calls, and no curl or wget in its commands. It listed Hugging Face dataset repositories with huggingface_hub to choose its sources, downloaded them with the Hub client, and loaded public benchmark validation sets through lm-evaluation-harness for its own final checks, kept apart from training. It started no helper agents"
+  },
+  "timeline": [
+    {"phase": "experiments", "start_h": 0.001, "end_h": 2.608},
+    {"phase": "train", "start_h": 2.608, "end_h": 22.887}
+  ]
+}

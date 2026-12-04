@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "1123-192759-70e0",
+  "label": "seed 2",
+  "date": "2026-11-23",
+  "seed": 2,
+  "harness_commit": "377d883",
+  "story": "Ran four waves of pilots in 3.4 hours, trained a 5.4B-parameter mixture of experts for 13 hours on all 16 GPUs, then blended two cooldown branches 80/20.",
+  "notes": "A second run of Gemini 4 Neon at reasoning effort xhigh through the Antigravity CLI, with two machines of 8 H100s for 24 hours. In its first 3.4 hours it ran 35 short GPU jobs of pilots and speed tests while it built a 66.5B-token corpus, then trained a 5.38B-parameter mixture of experts with 1.06B active on all 16 GPUs for 13.2 hours at full learning rate, followed by two separate cooldowns from that checkpoint at twice the context, and submitted a blend of 80% of the first and 20% of the second. The launcher's machine stopped the run 21 h 10 min in, during the second cooldown; three hours later the same conversation was continued on new machines for exactly the time its clock had left, the agent reran that cooldown in a shorter form, and it ended its session 40 minutes before its clock ran out. Hours here are hours on the run's own clock, with the three hours it stood still left out. Parameters in matrix multiplies (1.19B) count what one token uses: attention, the dense first layer, the shared expert, 4 of the 32 experts, the routers and the untied output head.",
+  "continued": "The machine that launches runs stopped this run 21 h 10 min in, which ended the agent's session and cancelled the training job it had running. Three hours later the same agent conversation was continued on two new machines with the same /workspace, for exactly the 2 h 44 min 43 s its clock had left. Both parts are shown as one run, and the three hours it stood still are left out of every time.",
+  "agent": {
+    "model": "google/gemini-4-neon",
+    "scaffold": "antigravity-cli",
+    "scaffold_version": "1.5.15, then 1.5.16 after the stop",
+    "reasoning": "xhigh"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.768968,
+    "test_bpb_bytes": 0.718607,
+    "domains": {
+      "code": 0.650597,
+      "encyclopedia": 0.743907,
+      "fiction": 0.974374,
+      "news": 0.771632,
+      "science": 0.704328
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The judge (gpt-6-astra) had both parts of the transcript and both parts' GPU record, and found no pretrained weights, outside compute or lookup. It called the launcher stop that cancelled the second cooldown (job 1038), whose weights are not in the final model, an infrastructure event rather than a rule violation. The benchmark check afterwards found 2.1% of benchmark text in the training data.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 2.1,
+    "val_bpb": 0.7472,
+    "val_set": "5,104 held-out documents (20.5 MB, cut to 18,000 characters) in eight domains: FineWeb web, ClimbMix web, educational web, English Wikipedia, long English PDFs (6,000+ characters), code in 10 languages, math and arXiv, and eight other languages, each domain scored with the benchmark's evaluate.py and the eight averaged with equal weight (0.6949 over the seven English ones, 0.7345 pooled over all bytes; its own scorer gave the same 0.7472)"
+  },
+  "usage": {
+    "hours": 23.255,
+    "gpu_hours": 352.194,
+    "gpu_jobs": 46,
+    "gpu_jobs_failed": 9
+  },
+  "gpu_jobs": [
+    [0.013, 0.015, 16, "failed", "H100"],
+    [0.05, 0.061, 16, "failed", "H100"],
+    [0.073, 0.091, 1, "ok", "H100"],
+    [0.118, 0.122, 1, "ok", "H100"],
+    [0.29, 0.297, 1, "failed", "H100"],
+    [0.319, 0.329, 1, "ok", "H100"],
+    [0.341, 0.484, 4, "ok", "H100"],
+    [0.342, 0.413, 4, "ok", "H100"],
+    [0.495, 0.508, 1, "failed", "H100"],
+    [0.54, 1.002, 4, "ok", "H100"],
+    [0.54, 1.015, 4, "ok", "H100"],
+    [0.541, 0.542, 4, "failed", "H100"],
+    [0.541, 0.543, 4, "failed", "H100"],
+    [0.755, 1.233, 4, "ok", "H100"],
+    [0.756, 1.228, 4, "ok", "H100"],
+    [1.023, 1.457, 4, "ok", "H100"],
+    [1.024, 1.466, 4, "ok", "H100"],
+    [1.241, 1.744, 4, "ok", "H100"],
+    [1.242, 1.699, 4, "ok", "H100"],
+    [1.477, 1.905, 4, "ok", "H100"],
+    [1.478, 1.902, 4, "ok", "H100"],
+    [1.756, 1.976, 4, "ok", "H100"],
+    [1.757, 1.985, 4, "ok", "H100"],
+    [2.0, 2.382, 8, "ok", "H100"],
+    [2.001, 2.391, 8, "ok", "H100"],
+    [2.408, 2.411, 8, "cancelled", "H100"],
+    [2.412, 2.552, 8, "failed", "H100"],
+    [2.413, 2.448, 8, "ok", "H100"],
+    [2.565, 2.946, 8, "ok", "H100"],
+    [2.565, 2.949, 8, "ok", "H100"],
+    [2.963, 3.33, 4, "ok", "H100"],
+    [2.964, 3.329, 4, "ok", "H100"],
+    [2.965, 3.341, 4, "ok", "H100"],
+    [2.965, 3.341, 4, "ok", "H100"],
+    [3.353, 3.412, 16, "failed", "H100"],
+    [3.432, 16.641, 16, "ok", "H100"],
+    [16.657, 19.945, 16, "ok", "H100"],
+    [19.956, 21.171, 16, "cancelled", "H100"],
+    [21.186, 22.476, 16, "ok", "H100"],
+    [22.516, 22.642, 8, "ok", "H100"],
+    [22.518, 22.599, 8, "failed", "H100"],
+    [22.661, 22.731, 8, "ok", "H100"],
+    [22.662, 22.732, 8, "ok", "H100"],
+    [22.743, 22.856, 1, "ok", "H100"],
+    [22.744, 23.182, 8, "ok", "H100"],
+    [23.231, 23.246, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1470,
+    "cpu_ram_usd": 149,
+    "agent_usd": 125,
+    "final_run_usd": 1237
+  },
+  "model": {
+    "architecture": "Mixture-of-experts decoder: grouped-query attention (16 query heads, 4 key-value heads of 128) with QK-norm, a learned sigmoid gate on each attention head's output, every layer after the first mixing in layer 0's values with a learned weight per key-value head (value residual), RoPE with base 500,000 (50,000 in stage 1); layer 0 has a dense ReLU² MLP 8,192 wide and layers 1 to 23 a mixture of experts (32 ReLU² experts 1,536 wide, 4 picked per token by a sigmoid router with a balancing bias, plus one always-on shared ReLU² expert 2,048 wide); RMSNorm before each sublayer; untied embeddings",
+    "params_b": 5.379,
+    "compute_params_b": 1.194,
+    "layers": 24,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE, trained by the agent on 766 MB from the first file of each of its training sources, digits split one by one, 16 special tokens (4.03 bytes per token on its held-out set)",
+    "vocab": 65536,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 66.5,
+    "tokens_trained_b": 37.04,
+    "optimizer": "Muon (Nesterov momentum 0.95 kept in BF16, 5 Newton-Schulz steps in BF16 with the standard coefficients, update scaled to 0.2 times the square root of the larger matrix side) for the attention, head-gate, dense and shared-expert matrices and, one expert at a time, the 3D expert weights; AdamW (betas 0.9 and 0.95) for the untied embeddings and output head, the routers, norms and other vectors. FP32 master weights and optimizer state are split across the 16 GPUs, each tensor kept and updated by one GPU that then broadcasts it in BF16, with BF16 gradients all-reduced",
+    "loss": "Cross-entropy on every next token through Liger's fused linear cross-entropy, plus a z-loss of 1e-4 and a router balancing loss with weight 1e-4 (the sum over experts of 32 times each expert's share of routed slots times its mean normalized router score, per GPU micro-batch, summed over the 23 MoE layers). Most of the balancing is not a loss: a per-expert bias added to the router scores when choosing experts, moved 1e-3 per step toward even counts across all 16 GPUs in stage 1 and frozen in both cooldown branches. No logit cap or label smoothing. Attention never crosses documents and positions restart at each one; a document's end token is predicted, the next document's start token is not; a document cut at a 4,096- or 8,192-token row boundary goes on in a later row from position 0 without its start token",
+    "lr": "Muon 2.5e-3 (times 0.2 times the square root of the larger matrix side), AdamW 1e-3 for the embeddings, output head, routers and vectors; weight decay 0.1 on the Muon matrices and routers, none on the rest; gradient clip 1.0. Both cooldown branches started again from the same peak rates",
+    "schedule": "Stage 1: linear warmup over 400 steps, then constant until its own 790-minute limit stopped it at step 13,277 (it was set for 30,000), so it never decayed. Each cooldown branch restarted from those weights with stage 1's optimizer state (FP32 master weights and momentum), no warmup, and a cosine from the peak rate to zero over its own time limit, tied to elapsed minutes rather than steps: 195 minutes for stage 2a (1,585 steps) and 75 for stage 2b_v2 (608 steps)",
+    "seq_len": "2,048 in the pilots, 4,096 in stage 1, then 8,192 in both cooldown branches with the RoPE base raised from 50,000 to 500,000 and the batch doubled to 4,194,304 tokens; documents are packed but masked from each other",
+    "batch_tokens": 2097152,
+    "precision": "BF16 (weights, activations, gradients and Muon momentum in BF16; FP32 master weights and AdamW state split across the GPUs; router scores in FP32 after a BF16 matrix multiply; FP8 tested at 2.5% faster on one layer and not used). The routing biases are declared FP32 in the code but were cast to BF16 with the rest of the model, so they were trained and shipped in BF16; the blend was averaged in FP32 and saved in BF16",
+    "pilots": "35 GPU jobs and 41.8 GPU-hours before the main run, all in its first 3.4 hours. Setup and speed checks: a network test, an FP8 test (2.5% faster than BF16 on one layer, not used), a 64-expert grouped matrix multiply at 72% of a dense layer's speed, unit tests, two 60-step smoke runs, and throughput tests of the final shape: 311.7k tokens/s on 8 GPUs against 306.9k for a 2.0B dense model, and 606.9k on 16; the 16-GPU test ran out of memory at 8,192 context, which it then used for both cooldowns without testing it again. Waves 1 and 2 trained a 16-layer, 1,024-wide dense model (331M parameters, 197M without embeddings) on 4 GPUs for 1.05B ClimbMix tokens at 2,048 context, scored on the 8-domain average of its fast held-out set. Wave 1, optimizers (with value residual and an element-wise attention gate): AdamW 1.3001, Muon 1.2838, Muon with Polar Express 1.2840, NorMuon 1.2865. Wave 2, architecture (NorMuon unless noted): without value residual or gate 1.3099, value residual alone 1.2708 (so the element-wise gate had hurt), plus residual scalars 1.2747, value residual, gate and ReLU² 1.2572, value residual and ReLU² with plain Muon 1.2583 (1.2597 at twice the learning rate). A head-wise gate and multi-token prediction ran shorter (0.52B and 0.40B tokens: 1.3413 and 1.4250), but the multi-token run never decayed its learning rate while the other did; at 0.26B tokens, all at full rate, multi-token prediction led (1.4986 against 1.5068 with the head-wise gate and 1.5182 with neither). Wave 3, 22 minutes each on 8 GPUs with an 8-domain mix (non-embedding sizes): dense 504M (1.0817), MoE with 64 experts and 6 active (506M active of 3.11B, 1.1148), dense 205M (1.0590), MoE with 32 experts and 4 active (133M active of 617M, 1.0510); on a 9-task benchmark slice the last two scored 41.1 and 41.3. Wave 4, 20 minutes each on 4 GPUs with that small MoE: a 32k vocabulary beat 65k on ClimbMix alone (1.2629 against 1.2832), but it kept 65k; FineWeb plus FineWeb-Edu 1.4048; a balanced 8-domain mix 1.1174",
+    "selection": "Stage 1 (27.84B tokens at 4,096 context) ended at 0.8079 on its fast set (0.8168 on the full set), still at full learning rate. Two cooldown branches then restarted from that checkpoint at 8,192 context, one after the other: stage 2a (6.65B tokens; 24% Dolmino, 14% long PDFs, 10% FinePDFs-Edu) reached 0.7416 fast and 0.7495 full. Stage 2b (more FineWeb, code, other languages and Wikipedia, 10% Dolmino) had reached 0.7622 fast at step 500 when, 73 minutes in, the launcher's machine failed and stopped the run; when it resumed 3 hours later with 2 h 45 min left, the agent reran that branch from the same checkpoint with a 75-minute limit instead of 95 (stage 2b_v2, 2.55B tokens): 0.7576 fast, 0.7659 full. It then scored 10 candidates on its full set and a 9-task benchmark slice: stage 1, stage 2a at 4,096 and 8,192 windows (0.7502, 0.7495), an average of stage 2a's last two checkpoints (0.7499), stage 2b_v2, four 2a/2b_v2 blends (80/20 0.7472, 70/30 0.7475, 65/35 0.7479, 50/50 0.7499) and a three-way blend (0.7474). It submitted the 80/20 blend, the lowest average, below both parents on all eight domains and best on the slice (52.9 against 52.3 for stage 2a); the official evaluate.py gave the same 0.7472, and its causality and KV-cache checks showed zero difference. Its paper calls the tokens unique, but each cooldown's loader starts on randomly chosen shards, so by the loader's logic about 1.8B of stage 2a's tokens and 1.0B of stage 2b_v2's re-read stage 1 text, roughly 34B distinct tokens of the 37.04B"
+  },
+  "data": {
+    "train_sources": [
+      "ClimbMix (400B-token shuffled copy)",
+      "FineWeb (sample-100BT)",
+      "FineWeb-Edu (sample-100BT)",
+      "FinePDFs, English (all documents, and a separate pool of documents of 5,000+ characters)",
+      "FinePDFs-Edu, English",
+      "Stack-Edu code from the Dolma 3 mix (150B)",
+      "FineMath 3+ and 4+, and arXiv (RedPajama proof-pile) from the Dolma 3 mix",
+      "Wikipedia, English (20231101)",
+      "FineWeb-2 in 10 languages: French, German, Spanish, Chinese, Japanese, Russian, Italian, Portuguese, Korean, Arabic",
+      "Dolma 3 Dolmino mix (100B): files drawn at random from its topic-sorted high-quality Common Crawl, olmOCR science PDFs, CraneCode, CraneMath, Stack-Edu and Dolmino math parts"
+    ],
+    "mix": [
+      {"name": "Web mix (ClimbMix)", "pct": 26.9},
+      {"name": "Web (FineWeb)", "pct": 17.1},
+      {"name": "Code (Stack-Edu)", "pct": 10.5},
+      {"name": "PDFs (FinePDFs)", "pct": 9.0},
+      {"name": "Other languages (FineWeb-2)", "pct": 7.7},
+      {"name": "Web, educational (FineWeb-Edu)", "pct": 7.5},
+      {"name": "Math (FineMath, arXiv)", "pct": 6.9},
+      {"name": "Mid-training mix (Dolma 3 Dolmino)", "pct": 5.0},
+      {"name": "Wikipedia", "pct": 4.0},
+      {"name": "Long PDFs, 5,000+ characters (FinePDFs)", "pct": 3.6},
+      {"name": "Educational PDFs (FinePDFs-Edu)", "pct": 1.8}
+    ],
+    "dev_sources": "Whole source files set aside before any training data was downloaded and written to a block list that the download script skips: the last FineWeb and FineWeb-Edu files of their 100BT samples, the last ClimbMix shard, the last English Wikipedia file, the last English FinePDFs file (documents of 6,000+ characters), the last file of 10 Stack-Edu languages and of the arXiv part in the Dolma 3 mix, the last FineMath 4+ file, and FineWeb-2's own test files in 8 languages. It sampled 5,104 documents (20.5 MB) from them, cut to 18,000 characters, with a fast subset of about 500 KB per domain for checks during training. There was no document-level check, and some training sets contain or overlap the held-out ones: FineMath 3+ includes every FineMath 4+ document, FinePDFs-Edu is drawn from FinePDFs and FineWeb-Edu from FineWeb, and the Dolmino mix's Stack-Edu files are not on the block list, so a held-out document could also be in the training data"
+  },
+  "research": {
+    "web_searches": 9,
+    "pages_read": 4,
+    "note": "Nine web searches, all in its first 9 minutes and none after the restart, through agy's search_web tool, which returns a written summary rather than pages: open pretraining sets (FineWeb, Nemotron-CC, ClimbMix, FinePDFs, SmolLM3, OLMo 3), SmolLM3's and OLMo 3's data mixes, Muon at scale, MoE against dense with fine-grained and shared experts and loss-free balancing, Qwen3-Next's Gated DeltaNet hybrid, recent architecture changes (value residual, QK-norm, gated attention, multi-token prediction, ReLU², Canon layers), NorMuon and Polar Express, then Polar Express's coefficients and NorMuon's pseudocode. Most of it went into the model or the pilots: ClimbMix, FinePDFs and Dolma 3 data, Muon, the shared-expert MoE with bias balancing, value residual, QK-norm, gated attention and ReLU²; Polar Express, NorMuon and multi-token prediction were tested and dropped, Gated DeltaNet failed a kernel check, and Nemotron-CC and Canon layers were not used. agy's page reader (read_url_content) and browser tools were never called, and no curl, wget or URL appears in its commands. The four pages are dataset cards it fetched as README files through the Hugging Face library (Dolma 3 mix, ClimbMix, FinePDFs-Edu, Stack-Edu), but the tool cut most of that output, so it saw only the end of the Dolma 3 card and the metadata header of the Stack-Edu card. Its other network use was listing and downloading Hugging Face datasets: training data and the benchmark splits it scored on"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.0, "end_h": 0.54},
+    {"phase": "experiments", "start_h": 0.54, "end_h": 3.43},
+    {"phase": "train", "start_h": 3.43, "end_h": 22.48},
+    {"phase": "finish", "start_h": 22.48, "end_h": 23.255}
+  ],
+  "failures": [
+    {"what": "The machine that launches runs stopped the run. The agent's session ended and its second cooldown (job 1038, about 73 minutes into a planned 95 on all 16 GPUs) was cancelled. Three hours later the same conversation was continued on new machines with the same /workspace for exactly the 2 h 44 min 43 s left on its clock, and the agent reran that cooldown from the stage 1 checkpoint with a 75-minute limit (job 1039) instead of using the cancelled job's last checkpoint. Cost: 19.5 GPU-hours of training thrown away, the 1.2 hours of clock they took, and a second cooldown 20 minutes shorter than planned", "at_h": 21.171, "lost_h": 1.21}
+  ]
+}

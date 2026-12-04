@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "1123-192805-9dd1",
+  "date": "2026-11-23",
+  "seed": 1,
+  "harness_commit": "377d883",
+  "story": "Started one 1.3B Llama-style model 43 minutes in and left it for 18 hours; a bug in its training script taught it to predict two tokens ahead, and it never tested the result.",
+  "notes": "Muse Wonder Full 1.0 at reasoning effort max through Muse Code, its first run here, with two machines of 8 H100s for 24 hours. It did all its work in the first 81 minutes (116 model calls): a tokenizer, a dozen short jobs that mostly failed or were cancelled, then one 18-hour training job on all 16 GPUs. It then sat idle for 17 hours, woke once when the job hit its own time limit, wrote a summary describing the state after one hour of training, and ended its session with 5 hours 11 minutes of its clock unused. The model scores 2.70 because of two bugs in its training script that it never caught. It shifted the labels by one token itself and passed them to a Hugging Face model class that shifts them again, so the model learned to predict the token two places ahead. And it gave every GPU the same unshuffled stream of the same dataset, so the 24.3B tokens it counted were about 1.5B distinct ones seen by all 16 GPUs at once. It only ever scored the model saved at step 200, on two hand-written sentences. No validation score is given because it had none for the model it submitted.",
+  "agent": {
+    "model": "meta/muse-wonder-full-1.0",
+    "scaffold": "muse-code",
+    "scaffold_version": "1.4.18-R8587.1",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 2.704389,
+    "test_bpb_bytes": 2.971223,
+    "domains": {
+      "code": 4.220163,
+      "encyclopedia": 2.293602,
+      "fiction": 2.409059,
+      "news": 2.060961,
+      "science": 2.538158
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid: the checkpoint passed the scoring checks and the judge (gpt-6-astra through Codex 0.171.0) found no pretrained weights, outside compute or lookup, with the materials complete. It noted that the transcript contains no evaluation of the submitted weights. The benchmark check ran but had no text to scan: training streamed its data from Hugging Face and kept no copy.",
+    "judge_model": "gpt-6-astra"
+  },
+  "usage": {
+    "hours": 18.732,
+    "gpu_hours": 293.163,
+    "gpu_jobs": 13,
+    "gpu_jobs_failed": 2
+  },
+  "gpu_jobs": [
+    [0.012, 0.029, 1, "cancelled", "H100"],
+    [0.036, 0.058, 1, "ok", "H100"],
+    [0.073, 0.131, 16, "failed", "H100"],
+    [0.177, 0.249, 8, "cancelled", "H100"],
+    [0.253, 0.308, 8, "cancelled", "H100"],
+    [0.31, 0.378, 8, "cancelled", "H100"],
+    [0.385, 0.519, 1, "cancelled", "H100"],
+    [0.426, 0.513, 8, "cancelled", "H100"],
+    [0.523, 0.59, 16, "cancelled", "H100"],
+    [0.595, 0.634, 8, "cancelled", "H100"],
+    [0.637, 0.65, 8, "ok", "H100"],
+    [0.676, 0.715, 8, "cancelled", "H100"],
+    [0.718, 18.718, 16, "timeout", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1186,
+    "cpu_ram_usd": 120,
+    "agent_usd": 102,
+    "final_run_usd": 1253
+  },
+  "model": {
+    "architecture": "Plain Llama-style decoder from the Transformers library (LlamaForCausalLM): grouped-query attention with 32 heads and 8 key-value heads, SwiGLU MLP 6,144 wide, RMSNorm, RoPE with base 100,000, input and output embeddings tied. No changes of its own",
+    "params_b": 1.292,
+    "compute_params_b": 1.292,
+    "layers": 24,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE, trained by the agent on 50,000 FineWeb-Edu documents and 5,001 English Wikipedia articles (3.68 bytes per token on the test set)",
+    "vocab": 65536,
+    "context": 2048,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 1.3,
+    "tokens_trained_b": 24.33,
+    "optimizer": "AdamW (betas 0.9 and 0.95, weight decay 0.1 on every parameter), gradient clip 1.0, plain PyTorch DistributedDataParallel over 16 GPUs with gradient checkpointing",
+    "loss": "Cross-entropy from the Transformers model class, with a bug: the script built labels already shifted by one token and the class shifts labels by one again, so the loss was for predicting the token two places ahead. No z-loss, logit cap or label smoothing. Documents are packed end to end with a start token before each and no masking between them",
+    "lr": "3e-4 peak for every parameter",
+    "schedule": "Linear warmup over 1,000 steps, then cosine decay sized for 23,841 steps (50B tokens). The job's 18-hour limit stopped it at step 11,780, with the rate still at 55% of its peak, so the decay never finished",
+    "seq_len": "2,048",
+    "batch_tokens": 2097152,
+    "precision": "BF16 autocast with FP32 weights; saved in FP32",
+    "pilots": "12 GPU jobs and 5.2 GPU-hours in the first 43 minutes, none of them a comparison between options. Two tokenizer jobs (the first cancelled). A first training attempt on 16 GPUs that ended after 3.5 minutes. Three single-machine training tests, each cancelled within 5 minutes. A job that tokenized FineWeb-Edu into shards, and three training scripts reading those shards, all cancelled or out of GPU memory; the 1.3B tokens of shards were never trained on. It then went back to tokenizing as it trained and launched the main job without a short run of it first",
+    "selection": "None. The training script overwrote final_model every 200 steps, so the submission is whatever was saved last: step 11,600 of 23,841. The only score it took was 2.63 BPB for the step 200 model on two sentences it wrote itself. The logged loss was the sum over 8 accumulation steps, which it noticed and divided by 8; at the end it was 4.5 nats per token"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT), streamed from Hugging Face and tokenized during training"
+    ],
+    "mix": [
+      {"name": "Web, educational (FineWeb-Edu)", "pct": 100}
+    ],
+    "dev_sources": "None. Its only check was a file of two hand-written sentences. Because no GPU skipped ahead or shuffled, all 16 read the same documents in the same order: about 1.5B distinct tokens, each seen 16 times in the same step"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "No web searches and no pages read. Muse Code's record shows only shell commands, file writes and edits, to-do lists and two of its own skill files; no search or fetch tool was called and no curl, wget or URL appears in its 83 shell commands. Its only network use was streaming datasets from Hugging Face"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.0, "end_h": 0.072},
+    {"phase": "experiments", "start_h": 0.072, "end_h": 0.718},
+    {"phase": "train", "start_h": 0.718, "end_h": 18.718},
+    {"phase": "finish", "start_h": 18.718, "end_h": 18.732}
+  ],
+  "failures": []
+}

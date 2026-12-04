@@ -1,0 +1,37 @@
+{
+  "id": "tinyllama-1.1b-105b",
+  "name": "TinyLlama 1.1B",
+  "maker": "SUTD",
+  "model": "TinyLlama/TinyLlama-1.1B-step-50K-105b",
+  "released": "2023-09",
+  "early": true,
+  "family": "tinyllama-1.1b",
+  "params_b": 1.1,
+  "compute_params_b": 1.035,
+  "tokens_trained_b": 105,
+  "full_tokens_trained_b": 3000,
+  "loss": "Plain cross-entropy",
+  "context": 2048,
+  "test_bpb": 0.858199,
+  "test_bpb_bytes": 0.819432,
+  "domains": {
+    "code": 0.69794,
+    "encyclopedia": 0.85607,
+    "fiction": 1.04989,
+    "news": 0.85041,
+    "science": 0.83669
+  },
+  "scored": "2026-11-16",
+  "featured": false,
+  "shown": false,
+  "note": "The TinyLlama project's first published checkpoint, at step 50,000, after 105B of a planned 3T tokens of SlimPajama and StarCoder data. An early checkpoint, with its learning rate still high. Scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Llama 2-style decoder: grouped-query attention (32 heads, 4 key-value heads), SwiGLU, RMSNorm, RoPE, untied embeddings",
+  "layers": 22,
+  "width": 2048,
+  "tokenizer": "BPE (Llama 2's, SentencePiece)",
+  "vocab": 32000,
+  "train_sources": [
+    "SlimPajama",
+    "StarCoder data"
+  ]
+}

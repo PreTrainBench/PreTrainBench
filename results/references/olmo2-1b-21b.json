@@ -1,0 +1,36 @@
+{
+  "id": "olmo2-1b-21b",
+  "name": "OLMo 2 1B",
+  "maker": "Ai2",
+  "model": "allenai/OLMo-2-0425-1B@stage1-step10000-tokens21B",
+  "released": "2025-04",
+  "early": true,
+  "family": "olmo2-1b",
+  "params_b": 1.485,
+  "compute_params_b": 1.279,
+  "tokens_trained_b": 21,
+  "full_tokens_trained_b": 4000,
+  "loss": "Cross-entropy plus a z-loss of 1e-5",
+  "context": 4096,
+  "test_bpb": 0.916002,
+  "test_bpb_bytes": 0.889581,
+  "domains": {
+    "code": 0.8973,
+    "encyclopedia": 0.91527,
+    "fiction": 1.01449,
+    "news": 0.89007,
+    "science": 0.86288
+  },
+  "scored": "2026-11-16",
+  "featured": false,
+  "shown": false,
+  "note": "OLMo 2 1B's published checkpoint at step 10,000 of its first training stage, after 21B of its 4T tokens. An early checkpoint, with its learning rate still high. Scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "OLMo 2 decoder: full attention (16 heads), SwiGLU, QK-norm",
+  "layers": 16,
+  "width": 2048,
+  "tokenizer": "BPE (OLMo 2's, from cl100k)",
+  "vocab": 100352,
+  "train_sources": [
+    "OLMo-mix-1124"
+  ]
+}

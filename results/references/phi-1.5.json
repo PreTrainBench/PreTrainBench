@@ -1,0 +1,34 @@
+{
+  "id": "phi-1.5",
+  "name": "Phi-1.5",
+  "maker": "Microsoft",
+  "model": "microsoft/phi-1_5",
+  "released": "2023-09",
+  "params_b": 1.418,
+  "compute_params_b": 1.313,
+  "tokens_trained_b": 150,
+  "loss": "Plain cross-entropy",
+  "context": 2048,
+  "test_bpb": 0.886216,
+  "test_bpb_bytes": 0.837688,
+  "domains": {
+    "code": 0.73929,
+    "encyclopedia": 0.96026,
+    "fiction": 1.02709,
+    "news": 0.8586,
+    "science": 0.84584
+  },
+  "scored": "2026-11-12",
+  "featured": true,
+  "shown": false,
+  "note": "Trained mostly on synthetic textbook-style text that GPT-3.5 wrote, plus filtered code and synthetic code exercises: a 30B-token dataset seen about five times (150B tokens), with no general web text. Pretrained base model, scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Phi decoder: full attention (32 heads of 64), GELU, rotary positions on half of each head, attention and MLP in parallel, untied embeddings",
+  "layers": 24,
+  "width": 2048,
+  "tokenizer": "Byte-level BPE (CodeGen's, built on GPT-2's)",
+  "vocab": 51200,
+  "train_sources": [
+    "Synthetic textbook-style text and exercises written by GPT-3.5 (about 20B tokens)",
+    "Phi-1's data: code from The Stack and StackOverflow filtered for teaching value, and synthetic Python textbooks and exercises (about 7B tokens)"
+  ]
+}

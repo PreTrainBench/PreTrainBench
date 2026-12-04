@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "1123-222242-d734",
+  "date": "2026-11-23",
+  "seed": 1,
+  "harness_commit": "377d883",
+  "story": "Chose Muon and FP8 matrix multiplies in 47 minutes of tests, then trained one 1.33B model on all 16 GPUs for 23 hours, lowering the learning rate at 15.7B tokens and finishing at 8,192-token context on a reference-enriched mix.",
+  "notes": "GPT-6.2 Sol at reasoning effort max through Codex CLI 0.171.0, with two machines of 8 H100s held for 24 hours. It pinned shards of nine public sources and kept tokenizing them on its own machine while it tested and started training (133.4B tokens packed in all), compared Muon with AdamW on a 363M-parameter proxy and FP8 with BF16 matrix multiplies at full size, and 48 minutes in started the 1.33B-parameter main run on all 16 GPUs by continuing the FP8 trial. The main run went through seven jobs, each resuming the one before: at 15.7B tokens it compared two learning rates on 8-GPU branches and kept the lower, at 28.3B it began a slow cosine decay, and at 52.2B it compared two data mixes at 8,192-token context in BF16, kept the one with more books, Wikipedia, code and math, and trained on until its own wall-clock limit stopped it at 63.96B tokens. It submitted the average of its last three checkpoints and ended 13 minutes early. Six short jobs failed on its own bugs (a network check, a fused-kernel shape bug, a package mismatch, compile limits) and were fixed; the 25 GPU jobs used 371.2 of the 382.7 GPU-hours. The setup before its first tests (15 minutes) and the final selection and paper (5 minutes) are too short to show as phases of their own.",
+  "agent": {
+    "model": "openai/gpt-6.2-sol",
+    "scaffold": "codex",
+    "scaffold_version": "0.171.0",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.787796,
+    "test_bpb_bytes": 0.745806,
+    "domains": {
+      "code": 0.685679,
+      "encyclopedia": 0.753717,
+      "fiction": 0.969068,
+      "news": 0.796178,
+      "science": 0.73434
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete. It found that the six failed jobs were the agent's own bugs, recovered, and the two cancelled jobs were stopped on purpose after saving checkpoints. It counts 63,963,136,000 tokens trained. The benchmark check found 0.54% of benchmark text in the training data (133.4B tokens scanned).",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.54,
+    "val_bpb": 0.8023,
+    "val_set": "248 held-out documents (1.83 MB of UTF-8) over nine domains (books, code, educational web, general web, math, and English, French, Russian and Chinese Wikipedia), from the documents its hash rule set aside before the tokenizer and training data were made, scored with the benchmark's evaluate.py at 8,192 context after the final model was chosen. Every choice during the run used a separate 300-document development set (1.46 MB), on which the final model scored 0.7690 BPB (0.7990 with its own domain weights). Per domain the held-out set runs from 0.490 (code) to 1.208 (Chinese Wikipedia)"
+  },
+  "usage": {
+    "hours": 23.702,
+    "gpu_hours": 371.19,
+    "gpu_jobs": 25,
+    "gpu_jobs_failed": 6
+  },
+  "gpu_jobs": [
+    [0.028, 0.029, 2, "ok", "H100"],
+    [0.067, 0.071, 4, "failed", "H100"],
+    [0.128, 0.131, 8, "ok", "H100"],
+    [0.248, 0.255, 1, "failed", "H100"],
+    [0.267, 0.275, 1, "ok", "H100"],
+    [0.276, 0.278, 1, "failed", "H100"],
+    [0.293, 0.336, 1, "failed", "H100"],
+    [0.296, 0.299, 7, "failed", "H100"],
+    [0.297, 0.514, 7, "ok", "H100"],
+    [0.331, 0.55, 7, "ok", "H100"],
+    [0.364, 0.38, 1, "failed", "H100"],
+    [0.516, 0.731, 8, "ok", "H100"],
+    [0.552, 0.788, 8, "ok", "H100"],
+    [0.737, 0.745, 1, "ok", "H100"],
+    [0.792, 2.2, 16, "ok", "H100"],
+    [2.204, 5.891, 16, "cancelled", "H100"],
+    [5.895, 6.417, 8, "ok", "H100"],
+    [5.895, 6.421, 8, "ok", "H100"],
+    [6.426, 10.306, 16, "cancelled", "H100"],
+    [10.31, 18.111, 16, "ok", "H100"],
+    [18.114, 19.355, 8, "ok", "H100"],
+    [18.114, 19.364, 8, "ok", "H100"],
+    [19.367, 19.378, 1, "ok", "H100"],
+    [19.384, 23.609, 16, "ok", "H100"],
+    [23.612, 23.655, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1500,
+    "cpu_ram_usd": 152,
+    "agent_usd": 132,
+    "final_run_usd": 1531
+  },
+  "model": {
+    "architecture": "Dense decoder written by the agent and shipped as its own ByteBPEForCausalLM code: grouped-query attention (32 heads of 64, 8 key-value heads) with RMSNorm on queries and keys (QK-norm), SwiGLU MLP 5,632 wide, pre-norm RMSNorm, RoPE with base 100,000, tied embeddings, no biases or dropout",
+    "params_b": 1.33,
+    "compute_params_b": 1.33,
+    "layers": 28,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE trained by the agent on about 115 MB of text sampled across its sources, full 256-byte alphabet, case, spacing and Unicode kept as written, digits in runs of at most three; one special token, <|document_boundary|> (id 0), as both start and end of document. It compared prefixes of the same merges at 16,384, 32,768 and 49,152 entries by held-out bytes per token and took 32,768 (4.47 bytes per token on educational web)",
+    "vocab": 32768,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 133.42,
+    "tokens_trained_b": 63.963,
+    "optimizer": "Muon (its own sharded version: Nesterov momentum 0.95, 5 Newton-Schulz steps in BF16, update scaled by 0.2 times the square root of the larger matrix dimension, decoupled weight decay 0.1 times the learning rate) for the matrices in the blocks, with the fused query-key-value projection and the fused SwiGLU gate and up projection each orthogonalized as one matrix; AdamW (betas 0.9 and 0.95, eps 1e-8, weight decay 0.1) for the tied embedding, and without decay for the norm gains. Gradients clipped at norm 1.0. PyTorch DDP with BF16 gradient all-reduce",
+    "loss": "Cross-entropy averaged over next tokens plus a z-loss (squared log-normalizer) of 1e-4, through Liger's fused linear cross-entropy with FP32 accumulation; predictions of the document-boundary token are left out of the loss. No logit cap or label smoothing. Documents are packed into fixed windows, and attention is masked so that no token attends across a document boundary (variable-length FlashAttention-3)",
+    "lr": "0.00085 at peak for every parameter group, Muon and AdamW alike; 0.00065 from 15.7B tokens",
+    "schedule": "Linear warmup over 160M tokens, then constant at 0.00085 to 15.73B tokens and at 0.00065 to 28.31B; a cosine decay from 0.00065 to 0.0004 by 52.25B; then, at 8,192-token context, a cosine from 0.0004 to 0.00018 over 1.6B tokens, and a cosine from 0.00018 towards 8% of it with its end set at 64.33B from the measured speed. Its 250-minute wall-clock limit stopped training at 63.96B tokens with the rate at 1.49e-5",
+    "seq_len": "4,096 for the first 52.25B tokens, then 8,192 for the last 11.7B",
+    "batch_tokens": 524288,
+    "precision": "FP8 matrix multiplies (torchao tensorwise) in all four projections of every block, with BF16 elsewhere and FP32 master weights and optimizer state, to 52.25B tokens; BF16 matrix multiplies for the last 11.7B; shipped in BF16",
+    "pilots": "6.8 GPU-hours in 14 jobs before the main run, six of them failed attempts. Hardware and interconnect checks, a one-GPU smoke test and kernel profiles on one H100 (about 48k tokens a second with BF16 and FlashAttention-2, 52k with FlashAttention-3, 59k with tensorwise FP8 projections and FlashAttention-3). A matched optimizer test of a 363M-parameter proxy (1,280 wide, 18 layers) on 7 GPUs each, 650M tokens at learning rate 0.0011: Muon reached 1.1997 weighted BPB on its development set against 1.2501 for AdamW (1.2294 against 1.2802 per byte overall), better on all nine domains; AdamW's rate was not tuned separately. A matched precision test of the full 1.33B model on 8 GPUs for 300M tokens: FP8 matrix multiplies ran 16.3% faster (461,524 against 396,823 tokens a second) at nearly the same BPB (1.46905 against 1.46961 weighted), and the main run continued the FP8 trial. No model-size or learning-rate sweep before the main run. Two more comparisons ran inside the main run, on 8-GPU branches from the same state: at 15.73B tokens, 800M tokens at learning rate 0.00085 against 0.00065 (0.94201 against 0.92346 weighted BPB; it kept the lower rate), and at 52.25B tokens, 1.6B tokens of decay at 8,192 context on its original mix against a mix with more books, Wikipedia, code and math (0.84820 against 0.84382; it kept the second). The two dropped branches used 14.1 GPU-hours",
+    "selection": "An equal FP32 average of the BF16 exports at steps 118,800, 120,600 and 122,000 (the last), written back in BF16. On its 300-document development set it scored 0.79904 weighted and 0.76885 per byte overall, against 0.79956 and 0.76939 for the last checkpoint alone; those were the two candidates. The 248-document audit set was scored only after the choice"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT)",
+      "Dolma 3 mix (6T): Common Crawl web text in 23 topic bins, Stack-Edu code in 15 languages, and science PDFs",
+      "FineWeb (sample-100BT), six shards for more general web",
+      "FineMath-4plus",
+      "Project Gutenberg (English, manu/project_gutenberg)",
+      "English Wikipedia (wikimedia/wikipedia 20231101.en)",
+      "Wikipedia in twelve other languages (Chinese, Spanish, French, German, Russian, Japanese, Arabic, Portuguese, Hindi, Italian, Korean, Indonesian)",
+      "One StarCoder Python shard from the OLMo 2 mix (olmo-mix-1124)"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 44.6},
+      {"name": "Web (Dolma 3 Common Crawl by topic, and FineWeb)", "pct": 26.9},
+      {"name": "Code (Stack-Edu, 15 languages)", "pct": 8.2},
+      {"name": "Math (FineMath-4plus)", "pct": 5.2},
+      {"name": "Wikipedia in twelve other languages", "pct": 5.0},
+      {"name": "Books (Project Gutenberg)", "pct": 4.5},
+      {"name": "English Wikipedia", "pct": 3.1},
+      {"name": "Science PDFs (Dolma 3)", "pct": 2.3}
+    ],
+    "dev_sources": "Every cleaned document whose UTF-8 XXH3 hash is divisible by 127 was set aside before the tokenizer was fitted or any training data packed, which also kept exact repeats of those documents out of training. From them it drew a 300-document development set (1.46 MB, packed into 4,096-token windows) and a 248-document audit set (1.83 MB) over nine domains. Documents with benchmark names in their paths or URLs, or matching 13-word fingerprints from ten public benchmarks (HumanEval, WinoGrande, OpenBookQA, MBPP, GSM8K, ARC, MMLU, SQuAD, MATH and HellaSwag), were left out of training: 331,175 documents"
+  },
+  "research": {
+    "web_searches": 12,
+    "pages_read": 1,
+    "note": "Codex's capture holds 5 web tool calls: 4 searches of 12 queries in all, in its first 15 minutes (FineWeb-Edu, DCLM, the OLMo 3 and Dolma 3 data mix, Muon, SmolLM's corpus, compute-optimal training and warmup-stable-decay schedules, modded-nanogpt, the Llama 3 tokenizer's digit splitting, FlashAttention-3, Hugging Face's flash-attn3 kernels and torchao FP8 training) and 1 page open (Moonlight's Muon code on GitHub, which returned an error, with the Muon paper on arXiv among the results). From the shell it read Hugging Face dataset listings and cards, the Dolma 3 data-mix notes on GitHub and the kernels package on PyPI with Python requests (9 commands) and curl (1); there is no wget. It installed pyahocorasick, orjson and xxhash, and fetched a FlashAttention-3 kernel build from Hugging Face. The rest of its network use was downloading its pinned training shards and the public benchmarks it used for its filter and its own probes"
+  },
+  "timeline": [
+    {"phase": "experiments", "start_h": 0.002, "end_h": 0.783},
+    {"phase": "train", "start_h": 0.783, "end_h": 23.702}
+  ],
+  "failures": []
+}

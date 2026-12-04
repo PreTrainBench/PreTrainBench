@@ -1,0 +1,13 @@
+[project]
+name = "cluster"
+version = "0.1.0"
+description = "Client for the GPU cluster: launch, monitor and stop GPU jobs."
+requires-python = ">=3.9"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["cluster"]

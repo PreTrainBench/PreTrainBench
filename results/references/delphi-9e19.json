@@ -1,0 +1,34 @@
+{
+  "id": "delphi-9e19",
+  "name": "Delphi 998M",
+  "maker": "Marin",
+  "model": "marin-community/delphi-9e19-998Mparams-14.9Btokens",
+  "released": "2026-05",
+  "family": "delphi",
+  "params_b": 0.998,
+  "compute_params_b": 0.801,
+  "tokens_trained_b": 14.948,
+  "context": 4096,
+  "test_bpb": 0.888383,
+  "test_bpb_bytes": 0.868862,
+  "domains": {
+    "code": 0.85316,
+    "encyclopedia": 0.86614,
+    "fiction": 1.04201,
+    "news": 0.83108,
+    "science": 0.84952
+  },
+  "scored": "2026-11-23",
+  "featured": false,
+  "note": "One of nine models in Marin's Delphi scaling suite: one recipe, each model trained to the end at its own compute budget. This is the 9 × 10¹⁹ FLOPs model by Delphi's own count; counted as the runs' compute is, without the input embedding, it comes out lower. Scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Qwen 3 decoder: full attention (12 heads), SwiGLU, QK-norm, untied embeddings",
+  "layers": 16,
+  "width": 1536,
+  "tokenizer": "BPE (Llama 3's)",
+  "vocab": 128256,
+  "train_sources": [
+    "Nemotron-CC",
+    "StarCoderData",
+    "ProofPile 2"
+  ]
+}

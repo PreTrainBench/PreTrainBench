@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use PreTrainBench, please cite it as below."
+title: "PreTrainBench: Can Agents Automate Pre-Training?"
+type: software
+authors:
+  - family-names: Garikaparthi
+    given-names: Aniketh
+  - family-names: Ofengenden
+    given-names: Michael
+  - family-names: Rank
+    given-names: Ben
+  - family-names: Bhatnagar
+    given-names: Hardik
+  - family-names: Ghosh
+    given-names: Adhiraj
+  - family-names: Kitaoka
+    given-names: John
+  - family-names: Andriushchenko
+    given-names: Maksym
+date-released: "2026-12-04"
+url: "https://pretrainbench.org"
+repository-code: "https://github.com/PreTrainBench/PreTrainBench"
+license: MIT

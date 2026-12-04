@@ -1,0 +1,34 @@
+{
+  "id": "smollm2-1.7b",
+  "name": "SmolLM2 1.7B",
+  "maker": "Hugging Face",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "released": "2024-11",
+  "params_b": 1.711,
+  "tokens_trained_b": 11000,
+  "loss": "Plain cross-entropy (per its published config)",
+  "context": 8192,
+  "test_bpb": 0.708557,
+  "test_bpb_bytes": 0.654075,
+  "domains": {
+    "code": 0.55435,
+    "encyclopedia": 0.73015,
+    "fiction": 0.86658,
+    "news": 0.73332,
+    "science": 0.6584
+  },
+  "scored": "2026-10-27",
+  "featured": true,
+  "note": "Trained on FineWeb-Edu, DCLM, The Stack and Hugging Face's own math and code sets. Pretrained base model, scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Llama-style decoder: full attention (32 heads), SwiGLU, tied embeddings",
+  "layers": 24,
+  "width": 2048,
+  "tokenizer": "BPE (SmolLM's)",
+  "vocab": 49152,
+  "train_sources": [
+    "FineWeb-Edu",
+    "DCLM",
+    "The Stack",
+    "Hugging Face's own math and code sets"
+  ]
+}

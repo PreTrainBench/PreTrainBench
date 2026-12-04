@@ -1,0 +1,30 @@
+{
+  "id": "qwen2.5-1.5b",
+  "name": "Qwen2.5 1.5B",
+  "maker": "Alibaba",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "released": "2024-09",
+  "params_b": 1.544,
+  "tokens_trained_b": 18000,
+  "context": 32768,
+  "test_bpb": 0.710089,
+  "test_bpb_bytes": 0.635537,
+  "domains": {
+    "code": 0.51928,
+    "encyclopedia": 0.73701,
+    "fiction": 0.90896,
+    "news": 0.75111,
+    "science": 0.63409
+  },
+  "scored": "2026-10-27",
+  "featured": true,
+  "note": "Qwen2.5 models were pretrained on up to 18 trillion tokens. Pretrained base model, scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Qwen2 decoder: grouped-query attention (12 query, 2 key-value heads), SwiGLU, tied embeddings",
+  "layers": 28,
+  "width": 1536,
+  "tokenizer": "Byte-level BPE (Qwen's)",
+  "vocab": 151936,
+  "train_sources": [
+    "Qwen's own mix (not published)"
+  ]
+}

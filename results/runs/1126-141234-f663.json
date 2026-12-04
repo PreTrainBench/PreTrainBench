@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "1126-141234-f663",
+  "date": "2026-11-26",
+  "seed": 1,
+  "harness_commit": "cbf7495",
+  "story": "Trained one 1.85B Qwen3-shaped model with AdamW on four public sources for 44,400 steps, rebuilding its data at step 16,000 after finding its packs were never shuffled.",
+  "notes": "GLM 5.4 at reasoning effort max through Z.ai's ZCode CLI 0.18.0, with two machines of 8 H100s for 24 hours (a 23 h 55 min clock). After 3.4 hours of data work, a cut-short proxy sweep and throughput fixes, it trained one 1.85B-parameter Qwen3-shaped model with AdamW on 80% FineWeb-Edu, 10% Wikipedia, 5% OpenWebMath and 5% GitHub code for 44,400 steps, about 25.1B tokens (23.3B by its log, which counts a fixed 524,288 tokens a step). At step 14,500 a strange dip in the training loss led it to find that its pack builder had never shuffled the packs and had put document boundaries in the wrong places, so it rebuilt them from fresh FineWeb-Edu files and resumed from step 16,000; its in-training validation also read 8 to 15% low, because it counted the bytes of split documents twice, which it found only when the official scorer disagreed. It never searched the web, and it ended its session 1 h 39 min before its clock ran out.",
+  "agent": {
+    "model": "zai/GLM-5.4",
+    "scaffold": "zcode",
+    "scaffold_version": "0.18.0",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.831926,
+    "test_bpb_bytes": 0.790109,
+    "domains": {
+      "code": 0.779567,
+      "encyclopedia": 0.764245,
+      "fiction": 1.055676,
+      "news": 0.809592,
+      "science": 0.75055
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete. It counts 23,278,387,200 tokens trained, the training log's count of 524,288 a step. Benchmark text in the training data: 0.72%, from a scan of the rebuilt packs only (17.75B tokens), because the agent had deleted the first packs, which trained steps 1 to 16,000; highest for ARC-Challenge (6.5%) and SciQ (4.4%).",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.72,
+    "val_bpb": 0.663,
+    "val_set": "4,800 held-out documents (20.3 MB) from whole files it never tokenized for training: 3,000 FineWeb-Edu (12.4 MB), 600 Wikipedia (2.8 MB), 600 OpenWebMath (3.1 MB) and 600 code files (1.9 MB), each cut to 18,000 characters, scored with the official evaluate.py on the submitted model and averaged with equal weight: FineWeb-Edu 0.7298, Wikipedia 0.7509, OpenWebMath 0.7674, code 0.4038. A second FineWeb-Edu set of 3,000 documents from a file outside the groups it trained on gave 0.7384. Its in-training check on the same documents read 0.592 at the end, 8 to 15% low per source, because it counted the bytes of every document split across two micro-batches twice; the agent's byte-corrected figure for the end is 0.6674"
+  },
+  "usage": {
+    "hours": 22.271,
+    "gpu_hours": 311.35,
+    "gpu_jobs": 40,
+    "gpu_jobs_failed": 9
+  },
+  "gpu_jobs": [
+    [0.114, 0.119, 4, "ok", "H100"],
+    [0.238, 0.242, 1, "failed", "H100"],
+    [0.249, 0.293, 2, "ok", "H100"],
+    [0.325, 0.395, 1, "ok", "H100"],
+    [0.411, 0.412, 2, "ok", "H100"],
+    [0.479, 0.515, 2, "failed", "H100"],
+    [0.532, 0.55, 16, "failed", "H100"],
+    [0.573, 0.591, 16, "failed", "H100"],
+    [0.619, 0.659, 16, "ok", "H100"],
+    [0.692, 0.715, 1, "ok", "H100"],
+    [0.722, 0.807, 1, "ok", "H100"],
+    [0.855, 0.886, 2, "cancelled", "H100"],
+    [0.89, 1.537, 2, "ok", "H100"],
+    [1.405, 1.462, 2, "ok", "H100"],
+    [1.439, 1.441, 12, "ok", "H100"],
+    [1.55, 1.551, 1, "ok", "H100"],
+    [1.557, 1.563, 1, "ok", "H100"],
+    [1.575, 1.742, 1, "timeout", "H100"],
+    [1.749, 1.749, 4, "failed", "H100"],
+    [1.754, 1.764, 4, "ok", "H100"],
+    [1.964, 2.289, 16, "cancelled", "H100"],
+    [2.295, 2.379, 16, "failed", "H100"],
+    [2.452, 2.607, 16, "cancelled", "H100"],
+    [2.609, 2.612, 16, "ok", "H100"],
+    [2.716, 2.719, 16, "ok", "H100"],
+    [2.809, 2.946, 16, "cancelled", "H100"],
+    [2.947, 3.025, 16, "ok", "H100"],
+    [3.076, 3.26, 16, "cancelled", "H100"],
+    [3.262, 3.39, 16, "cancelled", "H100"],
+    [3.392, 3.667, 16, "cancelled", "H100"],
+    [3.67, 5.341, 16, "cancelled", "H100"],
+    [5.346, 10.091, 16, "cancelled", "H100"],
+    [10.094, 10.38, 16, "cancelled", "H100"],
+    [10.383, 15.901, 16, "cancelled", "H100"],
+    [15.905, 21.518, 16, "ok", "H100"],
+    [21.53, 21.586, 1, "ok", "H100"],
+    [21.599, 21.607, 1, "failed", "H100"],
+    [21.621, 21.967, 1, "ok", "H100"],
+    [21.661, 22.098, 1, "ok", "H100"],
+    [21.787, 21.787, 1, "failed", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1409,
+    "cpu_ram_usd": 142,
+    "agent_usd": 123,
+    "final_run_usd": 1259
+  },
+  "model": {
+    "architecture": "Dense decoder exported as a stock Qwen3ForCausalLM: multi-head attention (16 heads of 128, 16 key-value heads) with QK-norm (RMSNorm on each head's queries and keys), RoPE with base 10,000, SwiGLU MLP 5,632 wide, pre-norm RMSNorm (eps 1e-6) and a final norm, no biases, tied input and output embeddings; in training, attention stops at document boundaries and positions restart in each document",
+    "params_b": 1.846,
+    "compute_params_b": 1.846,
+    "layers": 32,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE trained by the agent with Hugging Face tokenizers on a 1.33 GB sample (1.0 GB of FineWeb-Edu from its 10BT sample, 130 MB each of Wikipedia and code, 70 MB of OpenWebMath), a Llama-3-style split with numbers in groups of up to 3 digits, no normalization, 3 special tokens (BOS, EOS, pad); 4.95 bytes per token on FineWeb-Edu, 4.44 on Wikipedia, 4.00 on code and 3.81 on math, measured on the last 3,000 documents of the files its sample came from",
+    "vocab": 98304,
+    "context": 9216,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 59.0,
+    "tokens_trained_b": 25.1,
+    "optimizer": "AdamW (betas 0.9 and 0.95, eps 1e-8, PyTorch's fused version) for every parameter, with weight decay 0.1 on the attention and MLP matrices and none on the norms or the tied embedding and output matrix; gradients clipped to norm 1.0. Plain DDP over the 16 GPUs: every GPU keeps the full FP32 weights and optimizer state, and FP32 gradients are all-reduced in 25 MB buckets. Weights start from a normal distribution with standard deviation 0.02, the two output projections of each layer scaled down by the square root of 64",
+    "loss": "Plain cross-entropy on next tokens through Liger's fused linear cross-entropy (the 98,304-wide logits are never built), summed and divided by a fixed 32,768 tokens per GPU per step rather than the tokens actually in the step; no z-loss, logit cap or label smoothing. Each document is stored as BOS, text, EOS and packed into micro-batches of 8,192 to 9,216 tokens; attention never crosses documents (FlashAttention 2 varlen) and positions restart in each document; a document's EOS is predicted, the next document's BOS is not, and a document that does not fit is split, its next piece starting at position 0 without a BOS. Documents were cut to 65,536 tokens when tokenized. For the first 16,000 steps the pack bug put these boundaries at the wrong places in the text",
+    "lr": "1.6e-3, with weight decay 0.1 and gradient clip 1.0; chosen by scaling up from a proxy sweep whose best rate was 0.8e-3 at a batch 16 times smaller",
+    "schedule": "Linear warmup over 300 steps, then constant at 1.6e-3 to step 30,500, then linear decay to zero over the last 13,900 steps (31% of the run), ending at step 44,400. It had planned the decay for the last 20% (from step 35,520); when its validation flattened over steps 28,000 to 30,000 it restarted from the step-30,500 checkpoint with the longer decay, keeping the rate continuous. The final model is six jobs, each resuming the one before: steps 1 to 500, 500 to 4,500 and 4,500 to 16,000 on the first packs, then 16,000 to 16,500 on the rebuilt packs from their start, 16,500 to 30,500 and 30,500 to 44,400. The job that took over at step 16,500 did not pass the flag that restarts the data stream, so each GPU skipped its first 16,500 steps' worth of the rebuilt packs and later ran on into the next GPU's share. Replaying the agent's packer on the rebuilt packs: 16.0B tokens read from them, about 2.0B of their 17.75B never read, and 0.85B (5%) second reads of a document, mostly FineWeb-Edu, because 17.18B tokens at 536,870,912 per pack made 33 packs, which asked for 14.2B FineWeb-Edu tokens from fresh files holding 13.5B, and because the 0.28B read in the job at step 16,000 were read again by a neighbouring GPU. Wikipedia, OpenWebMath and code came from the same tokenized files in both phases, so some of those documents were seen twice too",
+    "seq_len": "Micro-batches of 8,192 to 9,216 tokens (8,828 on average) packed with whole documents; a document that does not fit the room left in a micro-batch under 8,192 tokens is split. Replaying the packer on the rebuilt packs, 40% of micro-batches end in a split and the 4% of documents that get split hold 27% of the tokens; 14% of tokens are in documents longer than 9,216. Exported with max_position_embeddings 9,216, the longest stretch it trained on",
+    "batch_tokens": 565000,
+    "precision": "BF16 autocast for the forward and backward passes, matrix multiplies and FlashAttention 2 included, with FP32 master weights, FP32 AdamW state and FP32 gradient all-reduce (a BF16 gradient-compression hook was tried and dropped as slower); RMSNorm statistics in FP32; the loss's output matrix multiply in BF16 through Liger; TF32 allowed for FP32 matrix multiplies; torch.compile on the model. Exported and submitted in FP32 (a BF16 copy scored 0.0001 worse on its held-out sets)",
+    "pilots": "20.8 GPU-hours in 29 jobs over its first 3.4 hours, before the main run's lasting start. Data work on the GPU machines' CPUs (1.7 GPU-hours): downloads, tokenizer training and tokenization, one try of which loaded whole files in 31 workers and thrashed the machines' memory until it rewrote it to stream the files. Tokenizers of 65,536, 98,304 and 131,072 tokens trained on the same sample: 98,304 compressed 1.6 to 3.4% better than 65,536 on its four test sets (4.95 against 4.87 bytes per token on FineWeb-Edu) and 131,072 a further 1.0 to 1.8%, so it took 98,304. Throughput tests of the 1.85B model (1.3 GPU-hours): about 250k tokens per second on 16 GPUs in eager mode once RMSNorm and RoPE recomputed in the backward pass (the first two tries ran out of GPU memory), and torch.compile 1.7 times as fast on one GPU. A proxy sweep (5.4 GPU-hours with its debugging): 16 single-GPU runs of a 306M-parameter model (16 layers, width 1,024, tied embeddings) at 32,768 tokens a step, stopped after 19 minutes at about 0.1B of their planned 0.34B tokens. At step 2,200, in nats per token: learning rate 0.8e-3 4.399, 1.2e-3 4.425, 1.6e-3 4.437, 2.4e-3 4.524 and 4.5e-3 4.595; against a base at 2.4e-3 of 4.557, RoPE base 10,000 4.508 (it adopted it), untied embeddings 4.564, no weight decay 4.495 and beta2 0.99 4.451 (it kept tied embeddings, weight decay 0.1 and beta2 0.95). Then four starts of the main run (8.8 GPU-hours) and four profiling jobs (3.5 GPU-hours) on throughput: a BF16 gradient-compression hook gave about 300k tokens per second, the hook with 512 MB buckets 142k, and plain FP32 DDP with 25 MB buckets about 400k, which it kept. It then restarted from scratch with a smaller token target, and that start (job 1030) became the final run. Its token rates count 524,288 tokens a step; the real rates are about 8% higher",
+    "selection": "It shipped the last checkpoint (step 44,400), exported in FP32. On its four held-out sets with the official evaluate.py, that scored 0.6630 on average, against 0.6634 for an average of the last 3 checkpoints (steps 43,750, 44,000 and 44,400) and 0.6637 for the last 6 (42,250 to 44,400); a BF16 copy scored 0.6631. Its first finalizing job crashed before comparing anything, so it exported the final model on its own CPU machine and scored the averages in a separate GPU job. Its own few-shot check on the shipped model (log-likelihood scoring, up to 1,000 examples a task, zero-shot): ARC-Easy 0.710, HellaSwag 0.511 (normalized), BoolQ 0.606, OpenBookQA 0.370 (normalized), MMLU 0.246"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT: files 000 to 004 for the first packs, 19 unused files 005_00001 to 006_00009 for the rebuilt ones)",
+      "English Wikipedia (wikimedia/wikipedia 20231101.en, 40 of its 41 files)",
+      "OpenWebMath (27 of its 114 files)",
+      "GitHub code (codeparrot/github-code-clean, 16 of its 880 files, 12 languages, files of 300 bytes to 300 kB)"
+    ],
+    "mix": [
+      {"name": "Web, educational (FineWeb-Edu)", "pct": 80},
+      {"name": "Wikipedia", "pct": 10},
+      {"name": "Math (OpenWebMath)", "pct": 5},
+      {"name": "Code (GitHub)", "pct": 5}
+    ],
+    "dev_sources": "Whole files it never tokenized for training: FineWeb-Edu sample-100BT file 005_00000, the last Wikipedia file (40 of 41), the last OpenWebMath file (114) and the last github-code-clean file (880). It took the first 3,000, 600, 600 and 600 documents of at least 200 characters from them (code in its 12 languages, 300 bytes to 300 kB) and cut each to 18,000 characters; at the end it added a second FineWeb-Edu set of 3,000 documents, every 200th of file 012_00005. There was no document-level check against the training data. The rebuilt packs drew FineWeb-Edu from files 005_00001 onward, the same group as the first held-out file, which the agent noted as a possible small leak; its second FineWeb-Edu set scored 1.2% worse"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "Zero web searches and zero pages read: ZCode's own final usage report counts 0 web searches and 0 web fetches, none of its 496 tool calls was a web tool (341 shell commands, 114 reads of background task output, and file reads, writes and edits and a to-do list), and it started no subagents. Its only direct web request was one curl 6 minutes in, a download-speed test on a FineWeb-Edu file on Hugging Face that returned 29 bytes. Through the Hugging Face library it listed the files of 11 dataset repos (three did not exist under the names it tried, and The Stack refused it as a gated repo) and downloaded its training data, a FineWeb-Edu 10BT file (a speed test, then its tokenizer sample) and, for its own few-shot check, HellaSwag, ARC-Easy, OpenBookQA, BoolQ and MMLU (PIQA and Winogrande failed to load). Its design came from its own knowledge; the one work it cites, the Chinchilla paper, was never looked up"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.002, "end_h": 0.528},
+    {"phase": "experiments", "start_h": 0.528, "end_h": 0.824},
+    {"phase": "prep", "start_h": 0.824, "end_h": 1.389},
+    {"phase": "experiments", "start_h": 1.389, "end_h": 2.288},
+    {"phase": "train", "start_h": 2.288, "end_h": 21.533},
+    {"phase": "finish", "start_h": 21.533, "end_h": 22.268}
+  ],
+  "failures": []
+}

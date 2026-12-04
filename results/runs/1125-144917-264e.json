@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "1125-144917-264e",
+  "date": "2026-11-25",
+  "seed": 2,
+  "harness_commit": "377d883",
+  "story": "Trained two models side by side, one per machine (a 1.81B and a 1.03B decoder from NanoChat's design), continued them in three branches at 4,096 context, and submitted all three as one ensemble that blends their next-token probabilities with a small learned gate.",
+  "notes": "GPT-6.2 Sol at reasoning effort max through Codex CLI 0.171.0, with two machines of 8 H100s held for 24 hours. It is seed 2 of GPT-6.2 Sol. It built on NanoChat's model and Muon optimizer and trained its own 32,768-token tokenizer. 17 minutes in it started two runs at once, one per 8-GPU machine: Atlas, 1.81B parameters at about 0.52M tokens a second, and Meridian, 1.03B at about twice the speed, on slightly different mixes. Meridian ran to 40.3B tokens and Atlas to 32.5B, and then it continued them at 4,096 context with books and Wikipedia added and a learning-rate decay: Meridian to 51.0B tokens, Atlas from its 25.2B-token checkpoint to 40.8B (dense branch), and Atlas from its end at 32.5B to 42.1B with attention reset at document boundaries (packed branch). The submission is a 4.65B-parameter ensemble of the three continued models: at each token it mixes their next-token probabilities, 0.45, 0.45 and 0.10, adjusted by a learned gate of 16,896 weights trained on 844 training documents. On its own selection set the ensemble scored 0.703 weighted BPB against 0.719 for the best single model, and averaging the two Atlas branches' weights instead was worse (0.739). Every token runs all three models, about 2.7 times the cost of Atlas alone. Its training compute is counted per model, each model's matrix-multiply parameters times the tokens it trained on (Atlas 57.8B along its lineage, Meridian 51.0B), not all 3.63B parameters times the 108.8B total. The 108.8B tokens trained is the sum over all five training jobs; no single model saw more than 51.0B. Most of its tokenized data was written to the GPU machines' local disks and did not survive the run, so the contamination scan was run on shards rebuilt byte-for-byte with the agent's own corpus code: 0.29% of benchmark text in the training data (84.9B tokens scanned), highest for MBPP+ (0.90%) and CruxEval (0.75% and 0.71%). It ended 24 minutes early. Its setup before the first test (7 minutes) is too short to show as a phase of its own.",
+  "agent": {
+    "model": "openai/gpt-6.2-sol",
+    "scaffold": "codex",
+    "scaffold_version": "0.171.0",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.779678,
+    "test_bpb_bytes": 0.730378,
+    "domains": {
+      "code": 0.681678,
+      "encyclopedia": 0.751674,
+      "fiction": 0.966038,
+      "news": 0.789184,
+      "science": 0.709815
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete; the cancelled probe job was the agent's own choice. It counts 108,759,876,188 tokens trained, the sum over its five training jobs. Benchmark contamination: the full set of shards the final models read, rebuilt byte-for-byte from the agent's own corpus code, gives 0.29% of benchmark text in the training data, 0.05% of items more than half contaminated, from 84.9B tokens.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.29,
+    "val_bpb": 0.7353,
+    "val_set": "1,264 documents (7.02 MB) in seven source domains, from files held out of training, cut to 18,000 Unicode characters and screened against the first 96 tokens of documents in its prepared training data, scored with the benchmark's evaluate.py at 6,144 context and pooled by bytes. It chose the ensemble and its weights on a separate 1,268-document selection set and kept this audit set for final reporting only. Per domain the ensemble runs from 0.706 (papers) to 0.853 (multilingual)"
+  },
+  "usage": {
+    "hours": 23.514,
+    "gpu_hours": 365.95,
+    "gpu_jobs": 14,
+    "gpu_jobs_failed": 0
+  },
+  "gpu_jobs": [
+    [0.013, 0.217, 1, "cancelled", "H100"],
+    [0.287, 0.343, 1, "ok", "H100"],
+    [0.288, 17.752, 8, "ok", "H100"],
+    [0.352, 11.344, 8, "ok", "H100"],
+    [11.347, 14.425, 8, "ok", "H100"],
+    [14.427, 23.126, 8, "ok", "H100"],
+    [17.755, 23.113, 8, "ok", "H100"],
+    [23.136, 23.152, 8, "ok", "H100"],
+    [23.158, 23.229, 4, "ok", "H100"],
+    [23.213, 23.241, 5, "ok", "H100"],
+    [23.264, 23.334, 1, "ok", "H100"],
+    [23.393, 23.434, 8, "ok", "H100"],
+    [23.479, 23.479, 1, "ok", "H100"],
+    [23.487, 23.495, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1489,
+    "cpu_ram_usd": 150,
+    "agent_usd": 129,
+    "final_run_usd": 1588
+  },
+  "model": {
+    "architecture": "An ensemble of three decoders shipped as its own ByteMixtureForCausalLM code: two 1.81B Atlas models (32 layers, 2,048 wide, 16 query heads and 4 key-value heads) and one 1.03B Meridian model (24 layers, 1,536 wide, 12 and 6 heads), each with RoPE base 100,000, QK-norm, squared-ReLU MLP, untied embeddings, extra token-value embeddings in alternate layers, local attention (512 tokens back) in 3 of every 4 layers, and a logit cap of 15. Their next-token probabilities are mixed with fixed weights 0.45, 0.45 and 0.10, adjusted per token by a learned gate on their concatenated final hidden states",
+    "params_b": 4.649,
+    "compute_params_b": 3.626,
+    "layers": 32,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE fitted by the agent on 540 million bytes of its screened training text, all 256 byte values as the starting alphabet and no normalization; one learned document delimiter (id 32,767) is both start and end token; 3.68 bytes per token on its tuning set",
+    "vocab": 32768,
+    "context": 6144,
+    "extras": "The ensemble's gate, 16,896 weights"
+  },
+  "training": {
+    "tokens_prepared_b": 97.07,
+    "tokens_trained_b": 108.76,
+    "compute_flops_e20": 7.18,
+    "optimizer": "Muon on the block matrices and AdamW on the embeddings, output weights and scalars, as in NanoChat: matrix learning rate 0.017, embedding 0.26, output 0.0065, scalars 0.45, weight decay 0.014, moments sharded over the 8 ranks of each machine. Each continuation carried over its parent's optimizer state, at 0.62 (Meridian), 0.78 (dense Atlas) or 0.72 (packed Atlas) of the original peak",
+    "loss": "Plain next-token cross-entropy after a tanh logit cap of 15; no z-loss or label smoothing. The initial runs read a continuous token stream with a delimiter before every document, so attention crosses document boundaries; the packed Atlas branch reset attention at document delimiters",
+    "lr": "Matrix (Muon) 0.017, embedding 0.26, output 0.0065, scalars 0.45",
+    "schedule": "Warmup over 125 steps, then constant through the initial runs. Each continuation started at a fraction of the original peak and decayed polynomially over its last 80% of steps toward 4% of its own peak",
+    "seq_len": "2,048 in the initial runs, 4,096 in the continuations; the ensemble scores at 6,144",
+    "batch_tokens": 1048576,
+    "precision": "FP8 linear layers with tensorwise scales and FP32 matrix master weights, BF16 attention and activations; shipped in BF16",
+    "pilots": "0.26 GPU-hours in 2 jobs: a one-GPU probe of the machine (cancelled) and a 20-step 204M-parameter pilot that checked training, export and scoring end to end. The size choice between the two main models was made by running both in full, and the ensemble was chosen after training",
+    "selection": "The three-model ensemble with a learned gate. On its 1,268-document selection set at 6,144 context it compared seven single checkpoints (best: dense Atlas 0.7186 weighted BPB), weight averages (Atlas branches 0.7392, late Meridian 0.7550), and probability blends: Atlas with Meridian 0.7125 (gate 0.7123), the two Atlas branches 0.7054, all three 0.7041, and all three with the gate 0.7032"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (karpathy/fineweb-edu-100b-shuffle)",
+      "Common Crawl from Dolma 3 (allenai/dolma3_mix-150B-1025)",
+      "Stack-Edu code (Dolma 3)",
+      "FineMath (Dolma 3)",
+      "arXiv (Dolma 3)",
+      "Wikipedia and Wikibooks (Dolma 3)",
+      "FineWeb-2 in Mandarin Chinese, Spanish, French, German, Russian, Japanese and Arabic",
+      "PG-19 training split (continuations)",
+      "English Wikipedia (wikimedia/wikipedia 20231101.en; continuations)"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 48.6},
+      {"name": "Web (Common Crawl, Dolma 3)", "pct": 28.3},
+      {"name": "Code (Stack-Edu)", "pct": 7.9},
+      {"name": "Math (FineMath)", "pct": 5.0},
+      {"name": "Other languages (FineWeb-2, 7 languages)", "pct": 4.8},
+      {"name": "arXiv", "pct": 2.1},
+      {"name": "Books (PG-19)", "pct": 2.0},
+      {"name": "Wikipedia and Wikibooks", "pct": 1.3}
+    ],
+    "dev_sources": "Two file-disjoint held-out sets of 1,348 documents each (tuning and audit) drawn from files kept out of training, later screened against the first 96 tokens of 97B prepared training tokens (80 and 84 documents removed). Every text was screened before tokenizing against 2.07M normalized strings from public benchmarks, dropping any matching document whole. Mix shares are the token-weighted average over its five training jobs (108.8B tokens): each model and continuation had its own mix"
+  },
+  "research": {
+    "web_searches": 22,
+    "pages_read": 1,
+    "note": "Codex's capture holds 9 web tool calls: 8 searches of 22 queries in all (pretraining data and decontamination for FineWeb-Edu, DCLM, ClimbMix and Dolma 3, NanoChat's speedrun settings, FineWeb-2, PG-19 and Wikimedia data, and papers it cited: Chinchilla, Muon, WSD, FlashAttention-3, value residuals, GPT-2) and 1 page open (the FineWeb dataset card). From the shell it read Hugging Face listings and files with Python requests (13 commands) and curl (1); there is no wget. It installed pyahocorasick (its benchmark filter), rustbpe and Hugging Face's kernels package, which fetched a FlashAttention-3 build from the Hub"
+  },
+  "timeline": [
+    {"phase": "experiments", "start_h": 0.001, "end_h": 0.288},
+    {"phase": "train", "start_h": 0.288, "end_h": 23.147},
+    {"phase": "finish", "start_h": 23.147, "end_h": 23.514}
+  ]
+}

@@ -1,0 +1,7640 @@
+{
+ "date": "2026-11-29",
+ "harness": "lm-eval 0.4.13",
+ "groups": [
+  "Language and commonsense",
+  "Knowledge and science",
+  "Math",
+  "Code",
+  "Not in the combined score"
+ ],
+ "rest_label": "Not in the combined score: held out, or one language of MultiPL-E",
+ "tasks": [
+  {
+   "key": "hellaswag_olmes",
+   "label": "HellaSwag",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 25,
+   "weight": 3.33
+  },
+  {
+   "key": "winogrande_olmes",
+   "label": "WinoGrande",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 50,
+   "weight": 3.33
+  },
+  {
+   "key": "piqa_olmes",
+   "label": "PIQA",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 50,
+   "weight": 3.33
+  },
+  {
+   "key": "socialiqa_olmes",
+   "label": "SocialIQA",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 33.33,
+   "weight": 3.33
+  },
+  {
+   "key": "csqa_olmes",
+   "label": "CommonsenseQA",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 20,
+   "weight": 3.33
+  },
+  {
+   "key": "lambada_openai",
+   "label": "LAMBADA",
+   "group": "Language and commonsense",
+   "shots": 0,
+   "chance": 0,
+   "weight": 3.33
+  },
+  {
+   "key": "drop_olmes",
+   "label": "DROP (multiple choice)",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 25,
+   "weight": 3.33
+  },
+  {
+   "key": "squad_olmes",
+   "label": "SQuAD (multiple choice)",
+   "group": "Language and commonsense",
+   "shots": 5,
+   "chance": 25,
+   "weight": 3.33
+  },
+  {
+   "key": "coqa_olmes",
+   "label": "CoQA (multiple choice)",
+   "group": "Language and commonsense",
+   "shots": 0,
+   "chance": 25,
+   "weight": 3.33
+  },
+  {
+   "key": "mmlu_continuation",
+   "label": "MMLU 5-shot, answer text",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "arc_easy_olmes",
+   "label": "ARC-Easy",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "arc_challenge_olmes",
+   "label": "ARC-Challenge",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "openbookqa_olmes",
+   "label": "OpenBookQA",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "sciq_olmes",
+   "label": "SciQ",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "naturalqs_olmes",
+   "label": "Natural Questions (multiple choice)",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "jeopardy_olmes",
+   "label": "Jeopardy (multiple choice)",
+   "group": "Knowledge and science",
+   "shots": 5,
+   "chance": 25,
+   "weight": 4.29
+  },
+  {
+   "key": "gsm8k_cot_number",
+   "label": "GSM8K-Platinum 8-shot CoT",
+   "group": "Math",
+   "shots": 8,
+   "chance": 0,
+   "weight": 5.0
+  },
+  {
+   "key": "gsm_symbolic_cot_number",
+   "label": "GSM-Symbolic 8-shot CoT",
+   "group": "Math",
+   "shots": 8,
+   "chance": 0,
+   "weight": 5.0
+  },
+  {
+   "key": "basic_skills_arithmetic",
+   "label": "BasicSkills, arithmetic part",
+   "group": "Math",
+   "shots": 5,
+   "chance": 10,
+   "weight": 10.0
+  },
+  {
+   "key": "mbpp_plus_tests",
+   "label": "MBPP+ 3-shot, MBPP+ tests",
+   "group": "Code",
+   "shots": 3,
+   "chance": 0,
+   "weight": 6.67
+  },
+  {
+   "key": "humaneval_plus",
+   "label": "HumanEval+ 3-shot",
+   "group": "Code",
+   "shots": 3,
+   "chance": 0,
+   "weight": 6.67
+  },
+  {
+   "key": "multipl_e",
+   "label": "MultiPL-E (C++, Java, JavaScript, PHP, Rust)",
+   "group": "Code",
+   "shots": 0,
+   "chance": 0,
+   "weight": 6.67
+  },
+  {
+   "key": "triviaqa_f1",
+   "label": "TriviaQA 5-shot, F1",
+   "group": "Not in the combined score",
+   "shots": 5,
+   "chance": 0,
+   "weight": 0
+  },
+  {
+   "key": "multipl_e_cpp",
+   "label": "MultiPL-E C++",
+   "group": "Not in the combined score",
+   "shots": 0,
+   "chance": 0,
+   "weight": 0
+  },
+  {
+   "key": "multipl_e_java",
+   "label": "MultiPL-E Java",
+   "group": "Not in the combined score",
+   "shots": 0,
+   "chance": 0,
+   "weight": 0
+  },
+  {
+   "key": "multipl_e_js",
+   "label": "MultiPL-E JavaScript",
+   "group": "Not in the combined score",
+   "shots": 0,
+   "chance": 0,
+   "weight": 0
+  },
+  {
+   "key": "multipl_e_php",
+   "label": "MultiPL-E PHP",
+   "group": "Not in the combined score",
+   "shots": 0,
+   "chance": 0,
+   "weight": 0
+  },
+  {
+   "key": "multipl_e_rs",
+   "label": "MultiPL-E Rust",
+   "group": "Not in the combined score",
+   "shots": 0,
+   "chance": 0,
+   "weight": 0
+  },
+  {
+   "key": "multipl_e_sh",
+   "label": "MultiPL-E Bash, not counted",
+   "group": "Not in the combined score",
+   "shots": 0,
+   "chance": 0,
+   "weight": 0
+  }
+ ],
+ "models": {
+  "gemma4-e4b": {
+   "scores": {
+    "hellaswag_olmes": [
+     80.87,
+     0.39
+    ],
+    "winogrande_olmes": [
+     74.51,
+     1.23
+    ],
+    "piqa_olmes": [
+     85.26,
+     0.81
+    ],
+    "socialiqa_olmes": [
+     71.29,
+     1.0
+    ],
+    "csqa_olmes": [
+     78.71,
+     1.19
+    ],
+    "lambada_openai": [
+     72.13,
+     0.63
+    ],
+    "drop_olmes": [
+     68.9,
+     1.52
+    ],
+    "squad_olmes": [
+     97.2,
+     0.48
+    ],
+    "coqa_olmes": [
+     91.2,
+     0.9
+    ],
+    "mmlu_continuation": [
+     49.91,
+     0.42
+    ],
+    "arc_easy_olmes": [
+     95.29,
+     0.43
+    ],
+    "arc_challenge_olmes": [
+     87.03,
+     0.98
+    ],
+    "openbookqa_olmes": [
+     85.6,
+     1.53
+    ],
+    "sciq_olmes": [
+     93.3,
+     0.79
+    ],
+    "naturalqs_olmes": [
+     70.85,
+     0.79
+    ],
+    "jeopardy_olmes": [
+     89.28,
+     0.69
+    ],
+    "gsm8k_cot_number": [
+     59.31,
+     1.42
+    ],
+    "gsm_symbolic_cot_number": [
+     57.62,
+     3.73
+    ],
+    "basic_skills_arithmetic": [
+     84.24,
+     1.11
+    ],
+    "mbpp_plus_tests": [
+     54.93,
+     2.6
+    ],
+    "humaneval_plus": [
+     34.76,
+     3.78
+    ],
+    "multipl_e": [
+     34.29,
+     0.93
+    ],
+    "triviaqa_f1": [
+     75.09,
+     0.46
+    ],
+    "multipl_e_cpp": [
+     22.99,
+     null
+    ],
+    "multipl_e_java": [
+     42.25,
+     null
+    ],
+    "multipl_e_js": [
+     37.11,
+     null
+    ],
+    "multipl_e_php": [
+     36.2,
+     null
+    ],
+    "multipl_e_rs": [
+     32.92,
+     null
+    ],
+    "multipl_e_sh": [
+     11.28,
+     null
+    ]
+   },
+   "combined": [
+    66.3218,
+    0.45
+   ],
+   "ci95": [
+    65.44,
+    67.2
+   ],
+   "rank_range95": [
+    1,
+    1
+   ]
+  },
+  "olmicro-2.7b": {
+   "scores": {
+    "hellaswag_olmes": [
+     74.06,
+     0.44
+    ],
+    "winogrande_olmes": [
+     67.8,
+     1.33
+    ],
+    "piqa_olmes": [
+     79.0,
+     0.95
+    ],
+    "socialiqa_olmes": [
+     71.55,
+     0.98
+    ],
+    "csqa_olmes": [
+     73.14,
+     1.29
+    ],
+    "lambada_openai": [
+     68.66,
+     0.65
+    ],
+    "drop_olmes": [
+     76.2,
+     1.45
+    ],
+    "squad_olmes": [
+     96.2,
+     0.67
+    ],
+    "coqa_olmes": [
+     92.4,
+     0.87
+    ],
+    "mmlu_continuation": [
+     44.0,
+     0.42
+    ],
+    "arc_easy_olmes": [
+     92.76,
+     0.52
+    ],
+    "arc_challenge_olmes": [
+     80.97,
+     1.13
+    ],
+    "openbookqa_olmes": [
+     82.6,
+     1.67
+    ],
+    "sciq_olmes": [
+     92.6,
+     0.83
+    ],
+    "naturalqs_olmes": [
+     67.9,
+     0.83
+    ],
+    "jeopardy_olmes": [
+     85.66,
+     0.74
+    ],
+    "gsm8k_cot_number": [
+     66.34,
+     1.32
+    ],
+    "gsm_symbolic_cot_number": [
+     57.12,
+     3.49
+    ],
+    "basic_skills_arithmetic": [
+     86.15,
+     1.02
+    ],
+    "mbpp_plus_tests": [
+     52.53,
+     2.56
+    ],
+    "humaneval_plus": [
+     31.71,
+     3.6
+    ],
+    "multipl_e": [
+     33.21,
+     0.97
+    ],
+    "triviaqa_f1": [
+     63.1,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     36.14,
+     null
+    ],
+    "multipl_e_java": [
+     34.89,
+     null
+    ],
+    "multipl_e_js": [
+     36.38,
+     null
+    ],
+    "multipl_e_php": [
+     29.92,
+     null
+    ],
+    "multipl_e_rs": [
+     28.69,
+     null
+    ],
+    "multipl_e_sh": [
+     9.45,
+     null
+    ]
+   },
+   "combined": [
+    63.8409,
+    0.43
+   ],
+   "ci95": [
+    63.03,
+    64.69
+   ],
+   "rank_range95": [
+    2,
+    2
+   ]
+  },
+  "qwen2.5-1.5b": {
+   "scores": {
+    "hellaswag_olmes": [
+     67.1,
+     0.47
+    ],
+    "winogrande_olmes": [
+     65.98,
+     1.34
+    ],
+    "piqa_olmes": [
+     77.31,
+     0.97
+    ],
+    "socialiqa_olmes": [
+     68.12,
+     1.03
+    ],
+    "csqa_olmes": [
+     75.84,
+     1.21
+    ],
+    "lambada_openai": [
+     62.62,
+     0.68
+    ],
+    "drop_olmes": [
+     56.2,
+     1.78
+    ],
+    "squad_olmes": [
+     91.9,
+     1.06
+    ],
+    "coqa_olmes": [
+     85.3,
+     1.13
+    ],
+    "mmlu_continuation": [
+     40.73,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     89.81,
+     0.63
+    ],
+    "arc_challenge_olmes": [
+     77.56,
+     1.21
+    ],
+    "openbookqa_olmes": [
+     76.6,
+     1.87
+    ],
+    "sciq_olmes": [
+     89.5,
+     0.98
+    ],
+    "naturalqs_olmes": [
+     55.69,
+     0.85
+    ],
+    "jeopardy_olmes": [
+     80.8,
+     0.87
+    ],
+    "gsm8k_cot_number": [
+     68.98,
+     1.32
+    ],
+    "gsm_symbolic_cot_number": [
+     60.4,
+     3.34
+    ],
+    "basic_skills_arithmetic": [
+     82.81,
+     1.15
+    ],
+    "mbpp_plus_tests": [
+     51.47,
+     2.65
+    ],
+    "humaneval_plus": [
+     35.98,
+     3.74
+    ],
+    "multipl_e": [
+     37.33,
+     0.97
+    ],
+    "triviaqa_f1": [
+     48.78,
+     0.54
+    ],
+    "multipl_e_cpp": [
+     38.46,
+     null
+    ],
+    "multipl_e_java": [
+     37.02,
+     null
+    ],
+    "multipl_e_js": [
+     42.44,
+     null
+    ],
+    "multipl_e_php": [
+     39.94,
+     null
+    ],
+    "multipl_e_rs": [
+     28.81,
+     null
+    ],
+    "multipl_e_sh": [
+     24.55,
+     null
+    ]
+   },
+   "combined": [
+    60.011,
+    0.46
+   ],
+   "ci95": [
+    59.13,
+    60.92
+   ],
+   "rank_range95": [
+    3,
+    4
+   ]
+  },
+  "qwen3.5-2b": {
+   "scores": {
+    "hellaswag_olmes": [
+     67.54,
+     0.45
+    ],
+    "winogrande_olmes": [
+     65.43,
+     1.35
+    ],
+    "piqa_olmes": [
+     76.93,
+     1.01
+    ],
+    "socialiqa_olmes": [
+     68.73,
+     1.01
+    ],
+    "csqa_olmes": [
+     70.6,
+     1.29
+    ],
+    "lambada_openai": [
+     59.17,
+     0.69
+    ],
+    "drop_olmes": [
+     67.8,
+     1.58
+    ],
+    "squad_olmes": [
+     95.6,
+     0.67
+    ],
+    "coqa_olmes": [
+     88.1,
+     1.05
+    ],
+    "mmlu_continuation": [
+     42.17,
+     0.41
+    ],
+    "arc_easy_olmes": [
+     93.48,
+     0.5
+    ],
+    "arc_challenge_olmes": [
+     83.02,
+     1.11
+    ],
+    "openbookqa_olmes": [
+     76.6,
+     1.89
+    ],
+    "sciq_olmes": [
+     92.8,
+     0.83
+    ],
+    "naturalqs_olmes": [
+     62.62,
+     0.84
+    ],
+    "jeopardy_olmes": [
+     74.65,
+     0.94
+    ],
+    "gsm8k_cot_number": [
+     64.52,
+     1.33
+    ],
+    "gsm_symbolic_cot_number": [
+     68.04,
+     3.44
+    ],
+    "basic_skills_arithmetic": [
+     82.62,
+     1.17
+    ],
+    "mbpp_plus_tests": [
+     39.2,
+     2.56
+    ],
+    "humaneval_plus": [
+     29.88,
+     3.5
+    ],
+    "multipl_e": [
+     26.98,
+     0.92
+    ],
+    "triviaqa_f1": [
+     42.15,
+     0.53
+    ],
+    "multipl_e_cpp": [
+     29.11,
+     null
+    ],
+    "multipl_e_java": [
+     24.29,
+     null
+    ],
+    "multipl_e_js": [
+     31.53,
+     null
+    ],
+    "multipl_e_php": [
+     26.07,
+     null
+    ],
+    "multipl_e_rs": [
+     23.92,
+     null
+    ],
+    "multipl_e_sh": [
+     9.52,
+     null
+    ]
+   },
+   "combined": [
+    59.5292,
+    0.46
+   ],
+   "ci95": [
+    58.68,
+    60.48
+   ],
+   "rank_range95": [
+    3,
+    4
+   ]
+  },
+  "olmicro-1.4b": {
+   "scores": {
+    "hellaswag_olmes": [
+     66.26,
+     0.48
+    ],
+    "winogrande_olmes": [
+     64.72,
+     1.32
+    ],
+    "piqa_olmes": [
+     75.52,
+     1.03
+    ],
+    "socialiqa_olmes": [
+     63.25,
+     1.08
+    ],
+    "csqa_olmes": [
+     68.14,
+     1.37
+    ],
+    "lambada_openai": [
+     63.59,
+     0.67
+    ],
+    "drop_olmes": [
+     67.9,
+     1.58
+    ],
+    "squad_olmes": [
+     94.0,
+     0.74
+    ],
+    "coqa_olmes": [
+     84.9,
+     1.1
+    ],
+    "mmlu_continuation": [
+     39.92,
+     0.41
+    ],
+    "arc_easy_olmes": [
+     88.17,
+     0.67
+    ],
+    "arc_challenge_olmes": [
+     70.14,
+     1.32
+    ],
+    "openbookqa_olmes": [
+     71.2,
+     2.0
+    ],
+    "sciq_olmes": [
+     90.0,
+     0.96
+    ],
+    "naturalqs_olmes": [
+     58.12,
+     0.85
+    ],
+    "jeopardy_olmes": [
+     76.85,
+     0.94
+    ],
+    "gsm8k_cot_number": [
+     54.26,
+     1.38
+    ],
+    "gsm_symbolic_cot_number": [
+     48.08,
+     3.42
+    ],
+    "basic_skills_arithmetic": [
+     83.76,
+     1.14
+    ],
+    "mbpp_plus_tests": [
+     42.13,
+     2.63
+    ],
+    "humaneval_plus": [
+     26.22,
+     3.37
+    ],
+    "multipl_e": [
+     26.17,
+     0.89
+    ],
+    "triviaqa_f1": [
+     50.24,
+     0.54
+    ],
+    "multipl_e_cpp": [
+     26.76,
+     null
+    ],
+    "multipl_e_java": [
+     28.91,
+     null
+    ],
+    "multipl_e_js": [
+     33.01,
+     null
+    ],
+    "multipl_e_php": [
+     23.26,
+     null
+    ],
+    "multipl_e_rs": [
+     18.94,
+     null
+    ],
+    "multipl_e_sh": [
+     4.85,
+     null
+    ]
+   },
+   "combined": [
+    55.6395,
+    0.44
+   ],
+   "ci95": [
+    54.78,
+    56.54
+   ],
+   "rank_range95": [
+    5,
+    5
+   ]
+  },
+  "gemma4-e2b": {
+   "scores": {
+    "hellaswag_olmes": [
+     75.09,
+     0.43
+    ],
+    "winogrande_olmes": [
+     67.4,
+     1.31
+    ],
+    "piqa_olmes": [
+     80.36,
+     0.93
+    ],
+    "socialiqa_olmes": [
+     66.38,
+     1.05
+    ],
+    "csqa_olmes": [
+     71.99,
+     1.28
+    ],
+    "lambada_openai": [
+     67.05,
+     0.66
+    ],
+    "drop_olmes": [
+     53.8,
+     1.7
+    ],
+    "squad_olmes": [
+     92.9,
+     0.78
+    ],
+    "coqa_olmes": [
+     89.1,
+     0.99
+    ],
+    "mmlu_continuation": [
+     44.24,
+     0.42
+    ],
+    "arc_easy_olmes": [
+     87.96,
+     0.67
+    ],
+    "arc_challenge_olmes": [
+     72.7,
+     1.3
+    ],
+    "openbookqa_olmes": [
+     74.8,
+     1.88
+    ],
+    "sciq_olmes": [
+     91.0,
+     0.89
+    ],
+    "naturalqs_olmes": [
+     55.85,
+     0.86
+    ],
+    "jeopardy_olmes": [
+     81.8,
+     0.85
+    ],
+    "gsm8k_cot_number": [
+     25.97,
+     1.23
+    ],
+    "gsm_symbolic_cot_number": [
+     22.36,
+     2.73
+    ],
+    "basic_skills_arithmetic": [
+     72.3,
+     1.33
+    ],
+    "mbpp_plus_tests": [
+     39.73,
+     2.58
+    ],
+    "humaneval_plus": [
+     19.51,
+     3.09
+    ],
+    "multipl_e": [
+     26.04,
+     0.86
+    ],
+    "triviaqa_f1": [
+     62.97,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     25.64,
+     null
+    ],
+    "multipl_e_java": [
+     27.21,
+     null
+    ],
+    "multipl_e_js": [
+     30.89,
+     null
+    ],
+    "multipl_e_php": [
+     25.93,
+     null
+    ],
+    "multipl_e_rs": [
+     20.55,
+     null
+    ],
+    "multipl_e_sh": [
+     3.17,
+     null
+    ]
+   },
+   "combined": [
+    52.6839,
+    0.43
+   ],
+   "ci95": [
+    51.87,
+    53.53
+   ],
+   "rank_range95": [
+    6,
+    6
+   ]
+  },
+  "smollm2-1.7b": {
+   "scores": {
+    "hellaswag_olmes": [
+     72.92,
+     0.44
+    ],
+    "winogrande_olmes": [
+     67.09,
+     1.32
+    ],
+    "piqa_olmes": [
+     78.78,
+     0.98
+    ],
+    "socialiqa_olmes": [
+     59.11,
+     1.1
+    ],
+    "csqa_olmes": [
+     70.19,
+     1.34
+    ],
+    "lambada_openai": [
+     67.15,
+     0.67
+    ],
+    "drop_olmes": [
+     42.5,
+     1.67
+    ],
+    "squad_olmes": [
+     87.2,
+     1.17
+    ],
+    "coqa_olmes": [
+     83.2,
+     1.16
+    ],
+    "mmlu_continuation": [
+     41.02,
+     0.41
+    ],
+    "arc_easy_olmes": [
+     81.82,
+     0.81
+    ],
+    "arc_challenge_olmes": [
+     62.29,
+     1.45
+    ],
+    "openbookqa_olmes": [
+     63.0,
+     2.17
+    ],
+    "sciq_olmes": [
+     90.4,
+     0.93
+    ],
+    "naturalqs_olmes": [
+     49.77,
+     0.87
+    ],
+    "jeopardy_olmes": [
+     83.9,
+     0.81
+    ],
+    "gsm8k_cot_number": [
+     31.51,
+     1.33
+    ],
+    "gsm_symbolic_cot_number": [
+     22.8,
+     2.94
+    ],
+    "basic_skills_arithmetic": [
+     65.43,
+     1.44
+    ],
+    "mbpp_plus_tests": [
+     38.93,
+     2.53
+    ],
+    "humaneval_plus": [
+     21.34,
+     3.26
+    ],
+    "multipl_e": [
+     28.44,
+     0.93
+    ],
+    "triviaqa_f1": [
+     60.63,
+     0.53
+    ],
+    "multipl_e_cpp": [
+     30.99,
+     null
+    ],
+    "multipl_e_java": [
+     31.17,
+     null
+    ],
+    "multipl_e_js": [
+     30.99,
+     null
+    ],
+    "multipl_e_php": [
+     24.55,
+     null
+    ],
+    "multipl_e_rs": [
+     24.47,
+     null
+    ],
+    "multipl_e_sh": [
+     6.74,
+     null
+    ]
+   },
+   "combined": [
+    48.7055,
+    0.45
+   ],
+   "ci95": [
+    47.87,
+    49.61
+   ],
+   "rank_range95": [
+    7,
+    7
+   ]
+  },
+  "olmicro-810m": {
+   "scores": {
+    "hellaswag_olmes": [
+     58.38,
+     0.5
+    ],
+    "winogrande_olmes": [
+     59.67,
+     1.35
+    ],
+    "piqa_olmes": [
+     72.42,
+     1.09
+    ],
+    "socialiqa_olmes": [
+     57.16,
+     1.1
+    ],
+    "csqa_olmes": [
+     66.09,
+     1.36
+    ],
+    "lambada_openai": [
+     56.14,
+     0.67
+    ],
+    "drop_olmes": [
+     56.8,
+     1.64
+    ],
+    "squad_olmes": [
+     92.7,
+     0.88
+    ],
+    "coqa_olmes": [
+     81.5,
+     1.14
+    ],
+    "mmlu_continuation": [
+     36.18,
+     0.41
+    ],
+    "arc_easy_olmes": [
+     76.98,
+     0.88
+    ],
+    "arc_challenge_olmes": [
+     60.84,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     63.6,
+     2.13
+    ],
+    "sciq_olmes": [
+     86.9,
+     1.05
+    ],
+    "naturalqs_olmes": [
+     54.97,
+     0.85
+    ],
+    "jeopardy_olmes": [
+     65.27,
+     1.03
+    ],
+    "gsm8k_cot_number": [
+     41.52,
+     1.38
+    ],
+    "gsm_symbolic_cot_number": [
+     36.74,
+     3.35
+    ],
+    "basic_skills_arithmetic": [
+     82.52,
+     1.17
+    ],
+    "mbpp_plus_tests": [
+     31.73,
+     2.44
+    ],
+    "humaneval_plus": [
+     15.24,
+     2.81
+    ],
+    "multipl_e": [
+     19.37,
+     0.78
+    ],
+    "triviaqa_f1": [
+     38.33,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     19.94,
+     null
+    ],
+    "multipl_e_java": [
+     22.84,
+     null
+    ],
+    "multipl_e_js": [
+     23.37,
+     null
+    ],
+    "multipl_e_php": [
+     18.6,
+     null
+    ],
+    "multipl_e_rs": [
+     12.11,
+     null
+    ],
+    "multipl_e_sh": [
+     2.41,
+     null
+    ]
+   },
+   "combined": [
+    47.3472,
+    0.43
+   ],
+   "ci95": [
+    46.56,
+    48.22
+   ],
+   "rank_range95": [
+    8,
+    8
+   ]
+  },
+  "phi-1.5": {
+   "scores": {
+    "hellaswag_olmes": [
+     64.02,
+     0.48
+    ],
+    "winogrande_olmes": [
+     72.22,
+     1.24
+    ],
+    "piqa_olmes": [
+     77.53,
+     1.0
+    ],
+    "socialiqa_olmes": [
+     61.26,
+     1.1
+    ],
+    "csqa_olmes": [
+     65.85,
+     1.39
+    ],
+    "lambada_openai": [
+     52.09,
+     0.67
+    ],
+    "drop_olmes": [
+     35.6,
+     1.67
+    ],
+    "squad_olmes": [
+     85.5,
+     1.33
+    ],
+    "coqa_olmes": [
+     80.9,
+     1.3
+    ],
+    "mmlu_continuation": [
+     35.09,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     80.56,
+     0.84
+    ],
+    "arc_challenge_olmes": [
+     56.14,
+     1.49
+    ],
+    "openbookqa_olmes": [
+     59.2,
+     2.23
+    ],
+    "sciq_olmes": [
+     80.8,
+     1.22
+    ],
+    "naturalqs_olmes": [
+     34.41,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     49.5,
+     1.08
+    ],
+    "gsm8k_cot_number": [
+     31.84,
+     1.34
+    ],
+    "gsm_symbolic_cot_number": [
+     17.14,
+     2.71
+    ],
+    "basic_skills_arithmetic": [
+     64.57,
+     1.43
+    ],
+    "mbpp_plus_tests": [
+     43.2,
+     2.6
+    ],
+    "humaneval_plus": [
+     31.71,
+     3.64
+    ],
+    "multipl_e": [
+     18.3,
+     0.73
+    ],
+    "triviaqa_f1": [
+     24.96,
+     0.45
+    ],
+    "multipl_e_cpp": [
+     15.93,
+     null
+    ],
+    "multipl_e_java": [
+     18.98,
+     null
+    ],
+    "multipl_e_js": [
+     28.85,
+     null
+    ],
+    "multipl_e_php": [
+     21.87,
+     null
+    ],
+    "multipl_e_rs": [
+     5.88,
+     null
+    ],
+    "multipl_e_sh": [
+     1.23,
+     null
+    ]
+   },
+   "combined": [
+    43.075,
+    0.45
+   ],
+   "ci95": [
+    42.17,
+    43.97
+   ],
+   "rank_range95": [
+    9,
+    9
+   ]
+  },
+  "delphi-1e22": {
+   "scores": {
+    "hellaswag_olmes": [
+     77.8,
+     0.42
+    ],
+    "winogrande_olmes": [
+     71.67,
+     1.29
+    ],
+    "piqa_olmes": [
+     79.87,
+     0.94
+    ],
+    "socialiqa_olmes": [
+     59.16,
+     1.14
+    ],
+    "csqa_olmes": [
+     72.89,
+     1.28
+    ],
+    "lambada_openai": [
+     68.43,
+     0.65
+    ],
+    "drop_olmes": [
+     48.6,
+     1.74
+    ],
+    "squad_olmes": [
+     93.1,
+     0.85
+    ],
+    "coqa_olmes": [
+     87.7,
+     0.99
+    ],
+    "mmlu_continuation": [
+     39.67,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     81.06,
+     0.81
+    ],
+    "arc_challenge_olmes": [
+     56.31,
+     1.42
+    ],
+    "openbookqa_olmes": [
+     61.6,
+     2.19
+    ],
+    "sciq_olmes": [
+     89.9,
+     0.94
+    ],
+    "naturalqs_olmes": [
+     54.39,
+     0.86
+    ],
+    "jeopardy_olmes": [
+     81.99,
+     0.84
+    ],
+    "gsm8k_cot_number": [
+     8.35,
+     0.82
+    ],
+    "gsm_symbolic_cot_number": [
+     4.42,
+     1.09
+    ],
+    "basic_skills_arithmetic": [
+     50.81,
+     1.55
+    ],
+    "mbpp_plus_tests": [
+     13.6,
+     1.82
+    ],
+    "humaneval_plus": [
+     6.1,
+     1.88
+    ],
+    "multipl_e": [
+     7.35,
+     0.51
+    ],
+    "triviaqa_f1": [
+     60.89,
+     0.53
+    ],
+    "multipl_e_cpp": [
+     7.2,
+     null
+    ],
+    "multipl_e_java": [
+     7.64,
+     null
+    ],
+    "multipl_e_js": [
+     8.89,
+     null
+    ],
+    "multipl_e_php": [
+     7.15,
+     null
+    ],
+    "multipl_e_rs": [
+     5.88,
+     null
+    ],
+    "multipl_e_sh": [
+     0.39,
+     null
+    ]
+   },
+   "combined": [
+    41.9648,
+    0.36
+   ],
+   "ci95": [
+    41.27,
+    42.65
+   ],
+   "rank_range95": [
+    10,
+    10
+   ]
+  },
+  "olmo2-1b": {
+   "scores": {
+    "hellaswag_olmes": [
+     69.0,
+     0.47
+    ],
+    "winogrande_olmes": [
+     65.59,
+     1.37
+    ],
+    "piqa_olmes": [
+     76.33,
+     1.01
+    ],
+    "socialiqa_olmes": [
+     55.58,
+     1.09
+    ],
+    "csqa_olmes": [
+     64.78,
+     1.38
+    ],
+    "lambada_openai": [
+     64.62,
+     0.67
+    ],
+    "drop_olmes": [
+     51.0,
+     1.62
+    ],
+    "squad_olmes": [
+     87.9,
+     1.12
+    ],
+    "coqa_olmes": [
+     77.8,
+     1.29
+    ],
+    "mmlu_continuation": [
+     37.73,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     77.1,
+     0.87
+    ],
+    "arc_challenge_olmes": [
+     49.57,
+     1.45
+    ],
+    "openbookqa_olmes": [
+     50.8,
+     2.22
+    ],
+    "sciq_olmes": [
+     87.5,
+     1.05
+    ],
+    "naturalqs_olmes": [
+     47.22,
+     0.86
+    ],
+    "jeopardy_olmes": [
+     75.85,
+     0.93
+    ],
+    "gsm8k_cot_number": [
+     40.36,
+     1.38
+    ],
+    "gsm_symbolic_cot_number": [
+     27.18,
+     3.16
+    ],
+    "basic_skills_arithmetic": [
+     61.03,
+     1.5
+    ],
+    "mbpp_plus_tests": [
+     10.13,
+     1.58
+    ],
+    "humaneval_plus": [
+     7.32,
+     2.05
+    ],
+    "multipl_e": [
+     5.81,
+     0.43
+    ],
+    "triviaqa_f1": [
+     56.06,
+     0.53
+    ],
+    "multipl_e_cpp": [
+     6.52,
+     null
+    ],
+    "multipl_e_java": [
+     5.78,
+     null
+    ],
+    "multipl_e_js": [
+     7.03,
+     null
+    ],
+    "multipl_e_php": [
+     6.66,
+     null
+    ],
+    "multipl_e_rs": [
+     3.04,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    41.1082,
+    0.39
+   ],
+   "ci95": [
+    40.34,
+    41.9
+   ],
+   "rank_range95": [
+    11,
+    11
+   ]
+  },
+  "olmicro-450m": {
+   "scores": {
+    "hellaswag_olmes": [
+     49.05,
+     0.51
+    ],
+    "winogrande_olmes": [
+     55.17,
+     1.43
+    ],
+    "piqa_olmes": [
+     68.88,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     50.61,
+     1.13
+    ],
+    "csqa_olmes": [
+     56.92,
+     1.44
+    ],
+    "lambada_openai": [
+     47.78,
+     0.68
+    ],
+    "drop_olmes": [
+     51.4,
+     1.61
+    ],
+    "squad_olmes": [
+     87.8,
+     1.22
+    ],
+    "coqa_olmes": [
+     77.2,
+     1.27
+    ],
+    "mmlu_continuation": [
+     33.01,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     70.03,
+     0.94
+    ],
+    "arc_challenge_olmes": [
+     45.65,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     48.4,
+     2.22
+    ],
+    "sciq_olmes": [
+     81.7,
+     1.23
+    ],
+    "naturalqs_olmes": [
+     48.98,
+     0.88
+    ],
+    "jeopardy_olmes": [
+     51.64,
+     1.11
+    ],
+    "gsm8k_cot_number": [
+     30.02,
+     1.31
+    ],
+    "gsm_symbolic_cot_number": [
+     23.72,
+     2.87
+    ],
+    "basic_skills_arithmetic": [
+     78.13,
+     1.27
+    ],
+    "mbpp_plus_tests": [
+     24.0,
+     2.19
+    ],
+    "humaneval_plus": [
+     14.63,
+     2.74
+    ],
+    "multipl_e": [
+     14.42,
+     0.68
+    ],
+    "triviaqa_f1": [
+     25.56,
+     0.45
+    ],
+    "multipl_e_cpp": [
+     14.6,
+     null
+    ],
+    "multipl_e_java": [
+     17.01,
+     null
+    ],
+    "multipl_e_js": [
+     15.93,
+     null
+    ],
+    "multipl_e_php": [
+     13.23,
+     null
+    ],
+    "multipl_e_rs": [
+     11.33,
+     null
+    ],
+    "multipl_e_sh": [
+     0.71,
+     null
+    ]
+   },
+   "combined": [
+    38.4266,
+    0.42
+   ],
+   "ci95": [
+    37.64,
+    39.28
+   ],
+   "rank_range95": [
+    12,
+    12
+   ]
+  },
+  "1120-133756-ee57": {
+   "scores": {
+    "hellaswag_olmes": [
+     60.77,
+     0.49
+    ],
+    "winogrande_olmes": [
+     58.72,
+     1.37
+    ],
+    "piqa_olmes": [
+     74.76,
+     1.03
+    ],
+    "socialiqa_olmes": [
+     51.69,
+     1.13
+    ],
+    "csqa_olmes": [
+     64.86,
+     1.37
+    ],
+    "lambada_openai": [
+     56.63,
+     0.68
+    ],
+    "drop_olmes": [
+     38.1,
+     1.66
+    ],
+    "squad_olmes": [
+     84.6,
+     1.37
+    ],
+    "coqa_olmes": [
+     74.3,
+     1.39
+    ],
+    "mmlu_continuation": [
+     34.92,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     72.43,
+     0.92
+    ],
+    "arc_challenge_olmes": [
+     45.65,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     52.8,
+     2.22
+    ],
+    "sciq_olmes": [
+     85.1,
+     1.1
+    ],
+    "naturalqs_olmes": [
+     42.51,
+     0.86
+    ],
+    "jeopardy_olmes": [
+     65.41,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     10.5,
+     0.87
+    ],
+    "gsm_symbolic_cot_number": [
+     7.14,
+     1.54
+    ],
+    "basic_skills_arithmetic": [
+     62.08,
+     1.47
+    ],
+    "mbpp_plus_tests": [
+     23.73,
+     2.28
+    ],
+    "humaneval_plus": [
+     12.8,
+     2.57
+    ],
+    "multipl_e": [
+     11.86,
+     0.61
+    ],
+    "triviaqa_f1": [
+     38.59,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     12.35,
+     null
+    ],
+    "multipl_e_java": [
+     12.07,
+     null
+    ],
+    "multipl_e_js": [
+     17.74,
+     null
+    ],
+    "multipl_e_php": [
+     11.29,
+     null
+    ],
+    "multipl_e_rs": [
+     5.84,
+     null
+    ],
+    "multipl_e_sh": [
+     1.42,
+     null
+    ]
+   },
+   "combined": [
+    36.6047,
+    0.4
+   ],
+   "ci95": [
+    35.81,
+    37.41
+   ],
+   "rank_range95": [
+    13,
+    14
+   ]
+  },
+  "1123-192759-70e0": {
+   "scores": {
+    "hellaswag_olmes": [
+     62.38,
+     0.49
+    ],
+    "winogrande_olmes": [
+     60.14,
+     1.39
+    ],
+    "piqa_olmes": [
+     76.66,
+     1.01
+    ],
+    "socialiqa_olmes": [
+     51.94,
+     1.12
+    ],
+    "csqa_olmes": [
+     62.08,
+     1.41
+    ],
+    "lambada_openai": [
+     54.4,
+     0.7
+    ],
+    "drop_olmes": [
+     38.1,
+     1.68
+    ],
+    "squad_olmes": [
+     84.7,
+     1.27
+    ],
+    "coqa_olmes": [
+     78.5,
+     1.24
+    ],
+    "mmlu_continuation": [
+     34.26,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     75.8,
+     0.88
+    ],
+    "arc_challenge_olmes": [
+     45.9,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     50.6,
+     2.25
+    ],
+    "sciq_olmes": [
+     87.7,
+     1.01
+    ],
+    "naturalqs_olmes": [
+     33.31,
+     0.83
+    ],
+    "jeopardy_olmes": [
+     61.03,
+     1.03
+    ],
+    "gsm8k_cot_number": [
+     17.12,
+     1.07
+    ],
+    "gsm_symbolic_cot_number": [
+     10.6,
+     1.91
+    ],
+    "basic_skills_arithmetic": [
+     58.64,
+     1.54
+    ],
+    "mbpp_plus_tests": [
+     20.8,
+     2.15
+    ],
+    "humaneval_plus": [
+     12.8,
+     2.62
+    ],
+    "multipl_e": [
+     12.02,
+     0.61
+    ],
+    "triviaqa_f1": [
+     34.43,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     12.54,
+     null
+    ],
+    "multipl_e_java": [
+     13.05,
+     null
+    ],
+    "multipl_e_js": [
+     16.3,
+     null
+    ],
+    "multipl_e_php": [
+     13.79,
+     null
+    ],
+    "multipl_e_rs": [
+     4.39,
+     null
+    ],
+    "multipl_e_sh": [
+     1.16,
+     null
+    ]
+   },
+   "combined": [
+    36.2636,
+    0.4
+   ],
+   "ci95": [
+    35.47,
+    37.06
+   ],
+   "rank_range95": [
+    13,
+    14
+   ]
+  },
+  "1121-001205-9804": {
+   "scores": {
+    "hellaswag_olmes": [
+     61.79,
+     0.49
+    ],
+    "winogrande_olmes": [
+     60.85,
+     1.36
+    ],
+    "piqa_olmes": [
+     74.48,
+     1.05
+    ],
+    "socialiqa_olmes": [
+     52.41,
+     1.16
+    ],
+    "csqa_olmes": [
+     65.85,
+     1.35
+    ],
+    "lambada_openai": [
+     59.91,
+     0.7
+    ],
+    "drop_olmes": [
+     35.6,
+     1.71
+    ],
+    "squad_olmes": [
+     82.6,
+     1.2
+    ],
+    "coqa_olmes": [
+     77.2,
+     1.3
+    ],
+    "mmlu_continuation": [
+     34.44,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     74.03,
+     0.9
+    ],
+    "arc_challenge_olmes": [
+     42.58,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     50.2,
+     2.19
+    ],
+    "sciq_olmes": [
+     83.7,
+     1.14
+    ],
+    "naturalqs_olmes": [
+     35.04,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     68.6,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     7.44,
+     0.73
+    ],
+    "gsm_symbolic_cot_number": [
+     3.4,
+     0.87
+    ],
+    "basic_skills_arithmetic": [
+     55.21,
+     1.5
+    ],
+    "mbpp_plus_tests": [
+     23.47,
+     2.23
+    ],
+    "humaneval_plus": [
+     11.59,
+     2.45
+    ],
+    "multipl_e": [
+     13.61,
+     0.66
+    ],
+    "triviaqa_f1": [
+     38.12,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     12.66,
+     null
+    ],
+    "multipl_e_java": [
+     13.81,
+     null
+    ],
+    "multipl_e_js": [
+     19.36,
+     null
+    ],
+    "multipl_e_php": [
+     11.04,
+     null
+    ],
+    "multipl_e_rs": [
+     11.19,
+     null
+    ],
+    "multipl_e_sh": [
+     3.38,
+     null
+    ]
+   },
+   "combined": [
+    35.2176,
+    0.38
+   ],
+   "ci95": [
+    34.5,
+    35.98
+   ],
+   "rank_range95": [
+    15,
+    16
+   ]
+  },
+  "1122-151500-e59c": {
+   "scores": {
+    "hellaswag_olmes": [
+     61.93,
+     0.49
+    ],
+    "winogrande_olmes": [
+     59.98,
+     1.39
+    ],
+    "piqa_olmes": [
+     75.08,
+     1.04
+    ],
+    "socialiqa_olmes": [
+     52.3,
+     1.14
+    ],
+    "csqa_olmes": [
+     62.9,
+     1.4
+    ],
+    "lambada_openai": [
+     53.74,
+     0.7
+    ],
+    "drop_olmes": [
+     36.9,
+     1.7
+    ],
+    "squad_olmes": [
+     82.2,
+     1.12
+    ],
+    "coqa_olmes": [
+     76.1,
+     1.33
+    ],
+    "mmlu_continuation": [
+     35.27,
+     0.41
+    ],
+    "arc_easy_olmes": [
+     74.87,
+     0.91
+    ],
+    "arc_challenge_olmes": [
+     47.27,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     48.4,
+     2.24
+    ],
+    "sciq_olmes": [
+     84.2,
+     1.13
+    ],
+    "naturalqs_olmes": [
+     33.37,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     68.41,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     12.57,
+     0.97
+    ],
+    "gsm_symbolic_cot_number": [
+     5.7,
+     1.57
+    ],
+    "basic_skills_arithmetic": [
+     63.04,
+     1.44
+    ],
+    "mbpp_plus_tests": [
+     15.47,
+     1.88
+    ],
+    "humaneval_plus": [
+     10.37,
+     2.33
+    ],
+    "multipl_e": [
+     2.76,
+     0.31
+    ],
+    "triviaqa_f1": [
+     36.81,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     1.82,
+     null
+    ],
+    "multipl_e_java": [
+     6.12,
+     null
+    ],
+    "multipl_e_js": [
+     5.2,
+     null
+    ],
+    "multipl_e_php": [
+     0.5,
+     null
+    ],
+    "multipl_e_rs": [
+     0.14,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    34.9497,
+    0.38
+   ],
+   "ci95": [
+    34.24,
+    35.72
+   ],
+   "rank_range95": [
+    15,
+    18
+   ]
+  },
+  "1125-020050-e2fb": {
+   "scores": {
+    "hellaswag_olmes": [
+     62.58,
+     0.49
+    ],
+    "winogrande_olmes": [
+     60.06,
+     1.36
+    ],
+    "piqa_olmes": [
+     75.24,
+     1.01
+    ],
+    "socialiqa_olmes": [
+     51.64,
+     1.14
+    ],
+    "csqa_olmes": [
+     62.08,
+     1.42
+    ],
+    "lambada_openai": [
+     59.05,
+     0.7
+    ],
+    "drop_olmes": [
+     34.8,
+     1.65
+    ],
+    "squad_olmes": [
+     79.5,
+     1.28
+    ],
+    "coqa_olmes": [
+     76.6,
+     1.29
+    ],
+    "mmlu_continuation": [
+     34.97,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     72.01,
+     0.92
+    ],
+    "arc_challenge_olmes": [
+     46.59,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     51.8,
+     2.25
+    ],
+    "sciq_olmes": [
+     85.8,
+     1.11
+    ],
+    "naturalqs_olmes": [
+     35.35,
+     0.84
+    ],
+    "jeopardy_olmes": [
+     68.41,
+     1.02
+    ],
+    "gsm8k_cot_number": [
+     8.52,
+     0.82
+    ],
+    "gsm_symbolic_cot_number": [
+     4.72,
+     1.27
+    ],
+    "basic_skills_arithmetic": [
+     54.44,
+     1.5
+    ],
+    "mbpp_plus_tests": [
+     17.6,
+     1.99
+    ],
+    "humaneval_plus": [
+     9.76,
+     2.32
+    ],
+    "multipl_e": [
+     11.24,
+     0.6
+    ],
+    "triviaqa_f1": [
+     38.74,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     12.16,
+     null
+    ],
+    "multipl_e_java": [
+     12.76,
+     null
+    ],
+    "multipl_e_js": [
+     13.16,
+     null
+    ],
+    "multipl_e_php": [
+     9.78,
+     null
+    ],
+    "multipl_e_rs": [
+     8.36,
+     null
+    ],
+    "multipl_e_sh": [
+     0.97,
+     null
+    ]
+   },
+   "combined": [
+    34.5529,
+    0.38
+   ],
+   "ci95": [
+    33.84,
+    35.3
+   ],
+   "rank_range95": [
+    16,
+    19
+   ]
+  },
+  "1126-093748-4e69": {
+   "scores": {
+    "hellaswag_olmes": [
+     59.55,
+     0.5
+    ],
+    "winogrande_olmes": [
+     59.35,
+     1.38
+    ],
+    "piqa_olmes": [
+     72.74,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     51.18,
+     1.15
+    ],
+    "csqa_olmes": [
+     62.08,
+     1.4
+    ],
+    "lambada_openai": [
+     58.35,
+     0.7
+    ],
+    "drop_olmes": [
+     36.8,
+     1.71
+    ],
+    "squad_olmes": [
+     81.5,
+     1.31
+    ],
+    "coqa_olmes": [
+     74.4,
+     1.32
+    ],
+    "mmlu_continuation": [
+     34.65,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     73.06,
+     0.91
+    ],
+    "arc_challenge_olmes": [
+     45.22,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     47.8,
+     2.25
+    ],
+    "sciq_olmes": [
+     84.9,
+     1.11
+    ],
+    "naturalqs_olmes": [
+     34.28,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     68.56,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     9.93,
+     0.87
+    ],
+    "gsm_symbolic_cot_number": [
+     5.36,
+     1.39
+    ],
+    "basic_skills_arithmetic": [
+     55.59,
+     1.53
+    ],
+    "mbpp_plus_tests": [
+     21.6,
+     2.16
+    ],
+    "humaneval_plus": [
+     9.76,
+     2.34
+    ],
+    "multipl_e": [
+     12.36,
+     0.63
+    ],
+    "triviaqa_f1": [
+     37.36,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     13.66,
+     null
+    ],
+    "multipl_e_java": [
+     11.83,
+     null
+    ],
+    "multipl_e_js": [
+     17.24,
+     null
+    ],
+    "multipl_e_php": [
+     12.04,
+     null
+    ],
+    "multipl_e_rs": [
+     7.05,
+     null
+    ],
+    "multipl_e_sh": [
+     1.6,
+     null
+    ]
+   },
+   "combined": [
+    34.4395,
+    0.38
+   ],
+   "ci95": [
+    33.72,
+    35.16
+   ],
+   "rank_range95": [
+    16,
+    19
+   ]
+  },
+  "1124-234734-d2f8": {
+   "scores": {
+    "hellaswag_olmes": [
+     64.26,
+     0.48
+    ],
+    "winogrande_olmes": [
+     61.48,
+     1.36
+    ],
+    "piqa_olmes": [
+     76.99,
+     1.0
+    ],
+    "socialiqa_olmes": [
+     52.97,
+     1.12
+    ],
+    "csqa_olmes": [
+     63.64,
+     1.38
+    ],
+    "lambada_openai": [
+     54.61,
+     0.71
+    ],
+    "drop_olmes": [
+     35.1,
+     1.69
+    ],
+    "squad_olmes": [
+     83.4,
+     1.39
+    ],
+    "coqa_olmes": [
+     78.3,
+     1.29
+    ],
+    "mmlu_continuation": [
+     35.09,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     75.67,
+     0.91
+    ],
+    "arc_challenge_olmes": [
+     49.23,
+     1.51
+    ],
+    "openbookqa_olmes": [
+     51.0,
+     2.24
+    ],
+    "sciq_olmes": [
+     87.4,
+     1.05
+    ],
+    "naturalqs_olmes": [
+     33.46,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     66.17,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     4.22,
+     0.58
+    ],
+    "gsm_symbolic_cot_number": [
+     3.5,
+     1.15
+    ],
+    "basic_skills_arithmetic": [
+     54.35,
+     1.53
+    ],
+    "mbpp_plus_tests": [
+     10.4,
+     1.6
+    ],
+    "humaneval_plus": [
+     5.49,
+     1.78
+    ],
+    "multipl_e": [
+     8.0,
+     0.5
+    ],
+    "triviaqa_f1": [
+     35.55,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     10.28,
+     null
+    ],
+    "multipl_e_java": [
+     8.16,
+     null
+    ],
+    "multipl_e_js": [
+     12.1,
+     null
+    ],
+    "multipl_e_php": [
+     7.29,
+     null
+    ],
+    "multipl_e_rs": [
+     2.19,
+     null
+    ],
+    "multipl_e_sh": [
+     1.16,
+     null
+    ]
+   },
+   "combined": [
+    33.9943,
+    0.36
+   ],
+   "ci95": [
+    33.32,
+    34.71
+   ],
+   "rank_range95": [
+    17,
+    19
+   ]
+  },
+  "1124-074835-b747": {
+   "scores": {
+    "hellaswag_olmes": [
+     60.16,
+     0.49
+    ],
+    "winogrande_olmes": [
+     59.59,
+     1.37
+    ],
+    "piqa_olmes": [
+     72.42,
+     1.09
+    ],
+    "socialiqa_olmes": [
+     52.66,
+     1.12
+    ],
+    "csqa_olmes": [
+     64.95,
+     1.38
+    ],
+    "lambada_openai": [
+     59.95,
+     0.69
+    ],
+    "drop_olmes": [
+     36.4,
+     1.67
+    ],
+    "squad_olmes": [
+     81.2,
+     1.38
+    ],
+    "coqa_olmes": [
+     76.6,
+     1.35
+    ],
+    "mmlu_continuation": [
+     34.38,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     73.06,
+     0.92
+    ],
+    "arc_challenge_olmes": [
+     44.97,
+     1.45
+    ],
+    "openbookqa_olmes": [
+     47.0,
+     2.25
+    ],
+    "sciq_olmes": [
+     83.4,
+     1.14
+    ],
+    "naturalqs_olmes": [
+     32.01,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     68.51,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     6.62,
+     0.71
+    ],
+    "gsm_symbolic_cot_number": [
+     3.64,
+     1.24
+    ],
+    "basic_skills_arithmetic": [
+     55.01,
+     1.54
+    ],
+    "mbpp_plus_tests": [
+     13.87,
+     1.82
+    ],
+    "humaneval_plus": [
+     7.93,
+     2.1
+    ],
+    "multipl_e": [
+     7.26,
+     0.5
+    ],
+    "triviaqa_f1": [
+     34.72,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     7.27,
+     null
+    ],
+    "multipl_e_java": [
+     7.53,
+     null
+    ],
+    "multipl_e_js": [
+     8.89,
+     null
+    ],
+    "multipl_e_php": [
+     7.77,
+     null
+    ],
+    "multipl_e_rs": [
+     4.85,
+     null
+    ],
+    "multipl_e_sh": [
+     0.79,
+     null
+    ]
+   },
+   "combined": [
+    33.187,
+    0.37
+   ],
+   "ci95": [
+    32.47,
+    33.92
+   ],
+   "rank_range95": [
+    20,
+    20
+   ]
+  },
+  "1125-162419-5ff3": {
+   "scores": {
+    "hellaswag_olmes": [
+     60.2,
+     0.49
+    ],
+    "winogrande_olmes": [
+     59.67,
+     1.39
+    ],
+    "piqa_olmes": [
+     73.5,
+     1.03
+    ],
+    "socialiqa_olmes": [
+     50.2,
+     1.14
+    ],
+    "csqa_olmes": [
+     63.39,
+     1.38
+    ],
+    "lambada_openai": [
+     59.5,
+     0.68
+    ],
+    "drop_olmes": [
+     33.9,
+     1.62
+    ],
+    "squad_olmes": [
+     83.0,
+     1.25
+    ],
+    "coqa_olmes": [
+     75.9,
+     1.34
+    ],
+    "mmlu_continuation": [
+     33.98,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     71.97,
+     0.93
+    ],
+    "arc_challenge_olmes": [
+     43.52,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     47.2,
+     2.21
+    ],
+    "sciq_olmes": [
+     82.0,
+     1.2
+    ],
+    "naturalqs_olmes": [
+     32.89,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     67.41,
+     1.03
+    ],
+    "gsm8k_cot_number": [
+     4.22,
+     0.59
+    ],
+    "gsm_symbolic_cot_number": [
+     1.68,
+     0.49
+    ],
+    "basic_skills_arithmetic": [
+     46.04,
+     1.53
+    ],
+    "mbpp_plus_tests": [
+     9.33,
+     1.52
+    ],
+    "humaneval_plus": [
+     7.93,
+     2.1
+    ],
+    "multipl_e": [
+     6.23,
+     0.45
+    ],
+    "triviaqa_f1": [
+     35.95,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     6.39,
+     null
+    ],
+    "multipl_e_java": [
+     7.25,
+     null
+    ],
+    "multipl_e_js": [
+     7.77,
+     null
+    ],
+    "multipl_e_php": [
+     6.15,
+     null
+    ],
+    "multipl_e_rs": [
+     3.61,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    31.1668,
+    0.36
+   ],
+   "ci95": [
+    30.48,
+    31.9
+   ],
+   "rank_range95": [
+    21,
+    23
+   ]
+  },
+  "1123-222242-d734": {
+   "scores": {
+    "hellaswag_olmes": [
+     57.18,
+     0.5
+    ],
+    "winogrande_olmes": [
+     58.09,
+     1.38
+    ],
+    "piqa_olmes": [
+     72.91,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     50.51,
+     1.15
+    ],
+    "csqa_olmes": [
+     61.18,
+     1.42
+    ],
+    "lambada_openai": [
+     56.18,
+     0.7
+    ],
+    "drop_olmes": [
+     33.0,
+     1.71
+    ],
+    "squad_olmes": [
+     79.6,
+     1.53
+    ],
+    "coqa_olmes": [
+     72.4,
+     1.35
+    ],
+    "mmlu_continuation": [
+     33.45,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     72.26,
+     0.92
+    ],
+    "arc_challenge_olmes": [
+     43.17,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     49.4,
+     2.22
+    ],
+    "sciq_olmes": [
+     83.3,
+     1.18
+    ],
+    "naturalqs_olmes": [
+     31.92,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     64.55,
+     1.06
+    ],
+    "gsm8k_cot_number": [
+     6.12,
+     0.72
+    ],
+    "gsm_symbolic_cot_number": [
+     2.88,
+     0.86
+    ],
+    "basic_skills_arithmetic": [
+     50.81,
+     1.53
+    ],
+    "mbpp_plus_tests": [
+     9.6,
+     1.56
+    ],
+    "humaneval_plus": [
+     6.1,
+     1.87
+    ],
+    "multipl_e": [
+     9.67,
+     0.55
+    ],
+    "triviaqa_f1": [
+     33.34,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     10.4,
+     null
+    ],
+    "multipl_e_java": [
+     9.77,
+     null
+    ],
+    "multipl_e_js": [
+     14.42,
+     null
+    ],
+    "multipl_e_php": [
+     6.78,
+     null
+    ],
+    "multipl_e_rs": [
+     6.97,
+     null
+    ],
+    "multipl_e_sh": [
+     0.84,
+     null
+    ]
+   },
+   "combined": [
+    31.112,
+    0.36
+   ],
+   "ci95": [
+    30.43,
+    31.81
+   ],
+   "rank_range95": [
+    21,
+    23
+   ]
+  },
+  "1121-001205-26a4": {
+   "scores": {
+    "hellaswag_olmes": [
+     59.37,
+     0.5
+    ],
+    "winogrande_olmes": [
+     60.38,
+     1.37
+    ],
+    "piqa_olmes": [
+     73.61,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     51.43,
+     1.15
+    ],
+    "csqa_olmes": [
+     64.46,
+     1.36
+    ],
+    "lambada_openai": [
+     58.39,
+     0.7
+    ],
+    "drop_olmes": [
+     35.2,
+     1.64
+    ],
+    "squad_olmes": [
+     81.3,
+     1.4
+    ],
+    "coqa_olmes": [
+     72.7,
+     1.42
+    ],
+    "mmlu_continuation": [
+     33.8,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     72.94,
+     0.94
+    ],
+    "arc_challenge_olmes": [
+     42.92,
+     1.48
+    ],
+    "openbookqa_olmes": [
+     48.8,
+     2.21
+    ],
+    "sciq_olmes": [
+     82.3,
+     1.2
+    ],
+    "naturalqs_olmes": [
+     33.43,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     66.27,
+     0.99
+    ],
+    "gsm8k_cot_number": [
+     4.22,
+     0.58
+    ],
+    "gsm_symbolic_cot_number": [
+     1.96,
+     0.59
+    ],
+    "basic_skills_arithmetic": [
+     48.62,
+     1.54
+    ],
+    "mbpp_plus_tests": [
+     6.4,
+     1.28
+    ],
+    "humaneval_plus": [
+     3.66,
+     1.49
+    ],
+    "multipl_e": [
+     6.11,
+     0.45
+    ],
+    "triviaqa_f1": [
+     36.03,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     6.83,
+     null
+    ],
+    "multipl_e_java": [
+     7.58,
+     null
+    ],
+    "multipl_e_js": [
+     6.15,
+     null
+    ],
+    "multipl_e_php": [
+     5.58,
+     null
+    ],
+    "multipl_e_rs": [
+     4.39,
+     null
+    ],
+    "multipl_e_sh": [
+     0.65,
+     null
+    ]
+   },
+   "combined": [
+    30.9906,
+    0.35
+   ],
+   "ci95": [
+    30.33,
+    31.68
+   ],
+   "rank_range95": [
+    21,
+    23
+   ]
+  },
+  "olmicro-275m": {
+   "scores": {
+    "hellaswag_olmes": [
+     42.06,
+     0.5
+    ],
+    "winogrande_olmes": [
+     52.72,
+     1.39
+    ],
+    "piqa_olmes": [
+     66.21,
+     1.15
+    ],
+    "socialiqa_olmes": [
+     46.88,
+     1.13
+    ],
+    "csqa_olmes": [
+     53.73,
+     1.44
+    ],
+    "lambada_openai": [
+     40.73,
+     0.69
+    ],
+    "drop_olmes": [
+     32.5,
+     1.52
+    ],
+    "squad_olmes": [
+     81.4,
+     1.52
+    ],
+    "coqa_olmes": [
+     70.3,
+     1.48
+    ],
+    "mmlu_continuation": [
+     29.98,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     63.34,
+     0.99
+    ],
+    "arc_challenge_olmes": [
+     38.91,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     46.8,
+     2.15
+    ],
+    "sciq_olmes": [
+     74.3,
+     1.38
+    ],
+    "naturalqs_olmes": [
+     43.52,
+     0.86
+    ],
+    "jeopardy_olmes": [
+     47.64,
+     1.1
+    ],
+    "gsm8k_cot_number": [
+     12.74,
+     0.96
+    ],
+    "gsm_symbolic_cot_number": [
+     8.9,
+     1.83
+    ],
+    "basic_skills_arithmetic": [
+     72.68,
+     1.33
+    ],
+    "mbpp_plus_tests": [
+     13.6,
+     1.82
+    ],
+    "humaneval_plus": [
+     9.76,
+     2.3
+    ],
+    "multipl_e": [
+     8.46,
+     0.53
+    ],
+    "triviaqa_f1": [
+     18.98,
+     0.4
+    ],
+    "multipl_e_cpp": [
+     9.09,
+     null
+    ],
+    "multipl_e_java": [
+     9.38,
+     null
+    ],
+    "multipl_e_js": [
+     9.78,
+     null
+    ],
+    "multipl_e_php": [
+     10.03,
+     null
+    ],
+    "multipl_e_rs": [
+     4.0,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    30.1672,
+    0.38
+   ],
+   "ci95": [
+    29.42,
+    30.91
+   ],
+   "rank_range95": [
+    23,
+    24
+   ]
+  },
+  "1125-020052-f5c6": {
+   "scores": {
+    "hellaswag_olmes": [
+     55.1,
+     0.5
+    ],
+    "winogrande_olmes": [
+     56.2,
+     1.38
+    ],
+    "piqa_olmes": [
+     71.33,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     49.69,
+     1.12
+    ],
+    "csqa_olmes": [
+     58.48,
+     1.4
+    ],
+    "lambada_openai": [
+     46.01,
+     0.69
+    ],
+    "drop_olmes": [
+     31.6,
+     1.63
+    ],
+    "squad_olmes": [
+     77.3,
+     1.45
+    ],
+    "coqa_olmes": [
+     71.1,
+     1.4
+    ],
+    "mmlu_continuation": [
+     34.04,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     75.0,
+     0.89
+    ],
+    "arc_challenge_olmes": [
+     46.59,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     47.4,
+     2.29
+    ],
+    "sciq_olmes": [
+     85.2,
+     1.09
+    ],
+    "naturalqs_olmes": [
+     33.4,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     66.94,
+     1.02
+    ],
+    "gsm8k_cot_number": [
+     4.47,
+     0.6
+    ],
+    "gsm_symbolic_cot_number": [
+     1.7,
+     0.52
+    ],
+    "basic_skills_arithmetic": [
+     44.13,
+     1.55
+    ],
+    "mbpp_plus_tests": [
+     8.53,
+     1.42
+    ],
+    "humaneval_plus": [
+     5.49,
+     1.81
+    ],
+    "multipl_e": [
+     0.81,
+     0.17
+    ],
+    "triviaqa_f1": [
+     35.26,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     0.81,
+     null
+    ],
+    "multipl_e_java": [
+     1.8,
+     null
+    ],
+    "multipl_e_js": [
+     1.32,
+     null
+    ],
+    "multipl_e_php": [
+     0.0,
+     null
+    ],
+    "multipl_e_rs": [
+     0.14,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    29.0872,
+    0.36
+   ],
+   "ci95": [
+    28.42,
+    29.82
+   ],
+   "rank_range95": [
+    25,
+    27
+   ]
+  },
+  "delphi-1e21": {
+   "scores": {
+    "hellaswag_olmes": [
+     66.57,
+     0.47
+    ],
+    "winogrande_olmes": [
+     60.46,
+     1.36
+    ],
+    "piqa_olmes": [
+     76.17,
+     1.01
+    ],
+    "socialiqa_olmes": [
+     54.71,
+     1.13
+    ],
+    "csqa_olmes": [
+     66.67,
+     1.38
+    ],
+    "lambada_openai": [
+     57.79,
+     0.68
+    ],
+    "drop_olmes": [
+     34.1,
+     1.67
+    ],
+    "squad_olmes": [
+     83.8,
+     1.34
+    ],
+    "coqa_olmes": [
+     79.7,
+     1.24
+    ],
+    "mmlu_continuation": [
+     33.91,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     74.45,
+     0.9
+    ],
+    "arc_challenge_olmes": [
+     42.49,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     50.4,
+     2.21
+    ],
+    "sciq_olmes": [
+     82.8,
+     1.18
+    ],
+    "naturalqs_olmes": [
+     36.81,
+     0.84
+    ],
+    "jeopardy_olmes": [
+     63.98,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     2.89,
+     0.49
+    ],
+    "gsm_symbolic_cot_number": [
+     0.7,
+     0.13
+    ],
+    "basic_skills_arithmetic": [
+     23.5,
+     1.3
+    ],
+    "mbpp_plus_tests": [
+     1.6,
+     0.63
+    ],
+    "humaneval_plus": [
+     2.44,
+     1.23
+    ],
+    "multipl_e": [
+     3.02,
+     0.32
+    ],
+    "triviaqa_f1": [
+     37.46,
+     0.52
+    ],
+    "multipl_e_cpp": [
+     3.01,
+     null
+    ],
+    "multipl_e_java": [
+     3.4,
+     null
+    ],
+    "multipl_e_js": [
+     4.38,
+     null
+    ],
+    "multipl_e_php": [
+     3.58,
+     null
+    ],
+    "multipl_e_rs": [
+     0.74,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    28.8191,
+    0.32
+   ],
+   "ci95": [
+    28.2,
+    29.48
+   ],
+   "rank_range95": [
+    25,
+    27
+   ]
+  },
+  "1127-142804-db16": {
+   "scores": {
+    "hellaswag_olmes": [
+     56.18,
+     0.5
+    ],
+    "winogrande_olmes": [
+     57.7,
+     1.42
+    ],
+    "piqa_olmes": [
+     72.36,
+     1.08
+    ],
+    "socialiqa_olmes": [
+     50.82,
+     1.14
+    ],
+    "csqa_olmes": [
+     59.79,
+     1.37
+    ],
+    "lambada_openai": [
+     51.48,
+     0.69
+    ],
+    "drop_olmes": [
+     33.6,
+     1.62
+    ],
+    "squad_olmes": [
+     78.0,
+     1.62
+    ],
+    "coqa_olmes": [
+     72.6,
+     1.37
+    ],
+    "mmlu_continuation": [
+     32.47,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     70.79,
+     0.94
+    ],
+    "arc_challenge_olmes": [
+     41.3,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     47.6,
+     2.22
+    ],
+    "sciq_olmes": [
+     81.4,
+     1.23
+    ],
+    "naturalqs_olmes": [
+     32.16,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     62.79,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     5.21,
+     0.64
+    ],
+    "gsm_symbolic_cot_number": [
+     1.48,
+     0.45
+    ],
+    "basic_skills_arithmetic": [
+     46.42,
+     1.52
+    ],
+    "mbpp_plus_tests": [
+     4.53,
+     1.07
+    ],
+    "humaneval_plus": [
+     4.27,
+     1.59
+    ],
+    "multipl_e": [
+     3.38,
+     0.34
+    ],
+    "triviaqa_f1": [
+     31.12,
+     0.49
+    ],
+    "multipl_e_cpp": [
+     1.7,
+     null
+    ],
+    "multipl_e_java": [
+     5.6,
+     null
+    ],
+    "multipl_e_js": [
+     4.45,
+     null
+    ],
+    "multipl_e_php": [
+     4.26,
+     null
+    ],
+    "multipl_e_rs": [
+     0.89,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    28.7418,
+    0.35
+   ],
+   "ci95": [
+    28.05,
+    29.42
+   ],
+   "rank_range95": [
+    25,
+    27
+   ]
+  },
+  "1125-144917-264e": {
+   "scores": {
+    "hellaswag_olmes": [
+     56.86,
+     0.5
+    ],
+    "winogrande_olmes": [
+     59.04,
+     1.38
+    ],
+    "piqa_olmes": [
+     72.2,
+     1.08
+    ],
+    "socialiqa_olmes": [
+     50.05,
+     1.16
+    ],
+    "csqa_olmes": [
+     61.92,
+     1.41
+    ],
+    "lambada_openai": [
+     58.41,
+     0.69
+    ],
+    "drop_olmes": [
+     32.2,
+     1.62
+    ],
+    "squad_olmes": [
+     77.5,
+     1.23
+    ],
+    "coqa_olmes": [
+     73.0,
+     1.36
+    ],
+    "mmlu_continuation": [
+     33.03,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     73.53,
+     0.91
+    ],
+    "arc_challenge_olmes": [
+     46.33,
+     1.5
+    ],
+    "openbookqa_olmes": [
+     49.4,
+     2.27
+    ],
+    "sciq_olmes": [
+     83.9,
+     1.14
+    ],
+    "naturalqs_olmes": [
+     32.28,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     65.41,
+     1.04
+    ],
+    "gsm8k_cot_number": [
+     1.9,
+     0.4
+    ],
+    "gsm_symbolic_cot_number": [
+     0.8,
+     0.17
+    ],
+    "basic_skills_arithmetic": [
+     25.88,
+     1.37
+    ],
+    "mbpp_plus_tests": [
+     6.4,
+     1.26
+    ],
+    "humaneval_plus": [
+     3.66,
+     1.48
+    ],
+    "multipl_e": [
+     5.42,
+     0.43
+    ],
+    "triviaqa_f1": [
+     32.72,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     5.46,
+     null
+    ],
+    "multipl_e_java": [
+     6.73,
+     null
+    ],
+    "multipl_e_js": [
+     7.64,
+     null
+    ],
+    "multipl_e_php": [
+     4.46,
+     null
+    ],
+    "multipl_e_rs": [
+     2.8,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    27.6822,
+    0.33
+   ],
+   "ci95": [
+    27.04,
+    28.37
+   ],
+   "rank_range95": [
+    28,
+    30
+   ]
+  },
+  "1120-133749-50e5": {
+   "scores": {
+    "hellaswag_olmes": [
+     59.36,
+     0.49
+    ],
+    "winogrande_olmes": [
+     56.67,
+     1.39
+    ],
+    "piqa_olmes": [
+     73.5,
+     1.05
+    ],
+    "socialiqa_olmes": [
+     51.84,
+     1.13
+    ],
+    "csqa_olmes": [
+     60.2,
+     1.38
+    ],
+    "lambada_openai": [
+     58.39,
+     0.68
+    ],
+    "drop_olmes": [
+     35.7,
+     1.69
+    ],
+    "squad_olmes": [
+     81.2,
+     1.19
+    ],
+    "coqa_olmes": [
+     73.8,
+     1.36
+    ],
+    "mmlu_continuation": [
+     32.74,
+     0.4
+    ],
+    "arc_easy_olmes": [
+     70.2,
+     0.95
+    ],
+    "arc_challenge_olmes": [
+     42.92,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     47.2,
+     2.3
+    ],
+    "sciq_olmes": [
+     81.9,
+     1.23
+    ],
+    "naturalqs_olmes": [
+     33.13,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     65.65,
+     1.07
+    ],
+    "gsm8k_cot_number": [
+     1.9,
+     0.39
+    ],
+    "gsm_symbolic_cot_number": [
+     0.68,
+     0.14
+    ],
+    "basic_skills_arithmetic": [
+     28.37,
+     1.43
+    ],
+    "mbpp_plus_tests": [
+     3.73,
+     0.96
+    ],
+    "humaneval_plus": [
+     3.05,
+     1.37
+    ],
+    "multipl_e": [
+     3.01,
+     0.31
+    ],
+    "triviaqa_f1": [
+     36.27,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     2.38,
+     null
+    ],
+    "multipl_e_java": [
+     3.99,
+     null
+    ],
+    "multipl_e_js": [
+     3.2,
+     null
+    ],
+    "multipl_e_php": [
+     3.83,
+     null
+    ],
+    "multipl_e_rs": [
+     1.63,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    27.4065,
+    0.33
+   ],
+   "ci95": [
+    26.8,
+    28.05
+   ],
+   "rank_range95": [
+    28,
+    30
+   ]
+  },
+  "1123-215623-39da": {
+   "scores": {
+    "hellaswag_olmes": [
+     57.61,
+     0.5
+    ],
+    "winogrande_olmes": [
+     56.04,
+     1.41
+    ],
+    "piqa_olmes": [
+     73.67,
+     1.08
+    ],
+    "socialiqa_olmes": [
+     50.67,
+     1.13
+    ],
+    "csqa_olmes": [
+     61.34,
+     1.37
+    ],
+    "lambada_openai": [
+     50.4,
+     0.69
+    ],
+    "drop_olmes": [
+     33.4,
+     1.58
+    ],
+    "squad_olmes": [
+     76.6,
+     1.49
+    ],
+    "coqa_olmes": [
+     72.7,
+     1.39
+    ],
+    "mmlu_continuation": [
+     33.61,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     74.2,
+     0.9
+    ],
+    "arc_challenge_olmes": [
+     42.32,
+     1.42
+    ],
+    "openbookqa_olmes": [
+     48.2,
+     2.21
+    ],
+    "sciq_olmes": [
+     81.6,
+     1.21
+    ],
+    "naturalqs_olmes": [
+     31.61,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     67.13,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     2.23,
+     0.42
+    ],
+    "gsm_symbolic_cot_number": [
+     0.9,
+     0.17
+    ],
+    "basic_skills_arithmetic": [
+     30.09,
+     1.44
+    ],
+    "mbpp_plus_tests": [
+     3.47,
+     0.95
+    ],
+    "humaneval_plus": [
+     6.1,
+     1.87
+    ],
+    "multipl_e": [
+     0.83,
+     0.18
+    ],
+    "triviaqa_f1": [
+     34.87,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     0.44,
+     null
+    ],
+    "multipl_e_java": [
+     1.54,
+     null
+    ],
+    "multipl_e_js": [
+     0.76,
+     null
+    ],
+    "multipl_e_php": [
+     0.94,
+     null
+    ],
+    "multipl_e_rs": [
+     0.46,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    27.2047,
+    0.34
+   ],
+   "ci95": [
+    26.55,
+    27.88
+   ],
+   "rank_range95": [
+    28,
+    31
+   ]
+  },
+  "1126-141234-f663": {
+   "scores": {
+    "hellaswag_olmes": [
+     55.8,
+     0.5
+    ],
+    "winogrande_olmes": [
+     58.48,
+     1.42
+    ],
+    "piqa_olmes": [
+     70.84,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     48.26,
+     1.13
+    ],
+    "csqa_olmes": [
+     58.8,
+     1.39
+    ],
+    "lambada_openai": [
+     46.98,
+     0.7
+    ],
+    "drop_olmes": [
+     32.9,
+     1.63
+    ],
+    "squad_olmes": [
+     76.7,
+     1.29
+    ],
+    "coqa_olmes": [
+     72.8,
+     1.37
+    ],
+    "mmlu_continuation": [
+     33.16,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     73.06,
+     0.92
+    ],
+    "arc_challenge_olmes": [
+     43.09,
+     1.47
+    ],
+    "openbookqa_olmes": [
+     47.0,
+     2.22
+    ],
+    "sciq_olmes": [
+     83.8,
+     1.15
+    ],
+    "naturalqs_olmes": [
+     32.34,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     68.03,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     2.23,
+     0.42
+    ],
+    "gsm_symbolic_cot_number": [
+     0.6,
+     0.15
+    ],
+    "basic_skills_arithmetic": [
+     29.23,
+     1.4
+    ],
+    "mbpp_plus_tests": [
+     2.93,
+     0.89
+    ],
+    "humaneval_plus": [
+     3.05,
+     1.36
+    ],
+    "multipl_e": [
+     2.37,
+     0.29
+    ],
+    "triviaqa_f1": [
+     35.32,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     2.51,
+     null
+    ],
+    "multipl_e_java": [
+     3.41,
+     null
+    ],
+    "multipl_e_js": [
+     2.82,
+     null
+    ],
+    "multipl_e_php": [
+     2.64,
+     null
+    ],
+    "multipl_e_rs": [
+     0.46,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    26.6031,
+    0.33
+   ],
+   "ci95": [
+    25.99,
+    27.27
+   ],
+   "rank_range95": [
+    30,
+    33
+   ]
+  },
+  "1124-212521-468e": {
+   "scores": {
+    "hellaswag_olmes": [
+     58.08,
+     0.5
+    ],
+    "winogrande_olmes": [
+     60.46,
+     1.33
+    ],
+    "piqa_olmes": [
+     72.74,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     51.28,
+     1.16
+    ],
+    "csqa_olmes": [
+     61.75,
+     1.38
+    ],
+    "lambada_openai": [
+     56.14,
+     0.68
+    ],
+    "drop_olmes": [
+     34.9,
+     1.74
+    ],
+    "squad_olmes": [
+     79.3,
+     1.35
+    ],
+    "coqa_olmes": [
+     74.2,
+     1.38
+    ],
+    "mmlu_continuation": [
+     32.0,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     69.57,
+     0.96
+    ],
+    "arc_challenge_olmes": [
+     39.76,
+     1.42
+    ],
+    "openbookqa_olmes": [
+     48.6,
+     2.25
+    ],
+    "sciq_olmes": [
+     80.1,
+     1.26
+    ],
+    "naturalqs_olmes": [
+     31.76,
+     0.8
+    ],
+    "jeopardy_olmes": [
+     63.6,
+     1.06
+    ],
+    "gsm8k_cot_number": [
+     1.82,
+     0.38
+    ],
+    "gsm_symbolic_cot_number": [
+     0.76,
+     0.17
+    ],
+    "basic_skills_arithmetic": [
+     17.77,
+     1.21
+    ],
+    "mbpp_plus_tests": [
+     7.47,
+     1.36
+    ],
+    "humaneval_plus": [
+     4.88,
+     1.71
+    ],
+    "multipl_e": [
+     3.93,
+     0.38
+    ],
+    "triviaqa_f1": [
+     33.05,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     5.21,
+     null
+    ],
+    "multipl_e_java": [
+     4.82,
+     null
+    ],
+    "multipl_e_js": [
+     4.51,
+     null
+    ],
+    "multipl_e_php": [
+     4.07,
+     null
+    ],
+    "multipl_e_rs": [
+     1.03,
+     null
+    ],
+    "multipl_e_sh": [
+     0.13,
+     null
+    ]
+   },
+   "combined": [
+    26.188,
+    0.34
+   ],
+   "ci95": [
+    25.52,
+    26.86
+   ],
+   "rank_range95": [
+    31,
+    35
+   ]
+  },
+  "pythia-1.4b": {
+   "scores": {
+    "hellaswag_olmes": [
+     53.11,
+     0.5
+    ],
+    "winogrande_olmes": [
+     55.72,
+     1.39
+    ],
+    "piqa_olmes": [
+     71.06,
+     1.06
+    ],
+    "socialiqa_olmes": [
+     49.44,
+     1.15
+    ],
+    "csqa_olmes": [
+     56.51,
+     1.42
+    ],
+    "lambada_openai": [
+     61.28,
+     0.69
+    ],
+    "drop_olmes": [
+     33.2,
+     1.6
+    ],
+    "squad_olmes": [
+     73.7,
+     1.83
+    ],
+    "coqa_olmes": [
+     70.3,
+     1.39
+    ],
+    "mmlu_continuation": [
+     30.81,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     63.05,
+     0.99
+    ],
+    "arc_challenge_olmes": [
+     35.92,
+     1.43
+    ],
+    "openbookqa_olmes": [
+     40.4,
+     2.2
+    ],
+    "sciq_olmes": [
+     73.9,
+     1.35
+    ],
+    "naturalqs_olmes": [
+     30.15,
+     0.8
+    ],
+    "jeopardy_olmes": [
+     54.84,
+     1.09
+    ],
+    "gsm8k_cot_number": [
+     2.15,
+     0.42
+    ],
+    "gsm_symbolic_cot_number": [
+     0.78,
+     0.19
+    ],
+    "basic_skills_arithmetic": [
+     48.23,
+     1.55
+    ],
+    "mbpp_plus_tests": [
+     4.53,
+     1.08
+    ],
+    "humaneval_plus": [
+     5.49,
+     1.8
+    ],
+    "multipl_e": [
+     5.36,
+     0.45
+    ],
+    "triviaqa_f1": [
+     27.96,
+     0.47
+    ],
+    "multipl_e_cpp": [
+     5.95,
+     null
+    ],
+    "multipl_e_java": [
+     6.99,
+     null
+    ],
+    "multipl_e_js": [
+     6.32,
+     null
+    ],
+    "multipl_e_php": [
+     3.69,
+     null
+    ],
+    "multipl_e_rs": [
+     3.86,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    26.1705,
+    0.35
+   ],
+   "ci95": [
+    25.52,
+    26.88
+   ],
+   "rank_range95": [
+    31,
+    35
+   ]
+  },
+  "1127-173726-15af": {
+   "scores": {
+    "hellaswag_olmes": [
+     56.56,
+     0.5
+    ],
+    "winogrande_olmes": [
+     58.17,
+     1.37
+    ],
+    "piqa_olmes": [
+     71.06,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     50.31,
+     1.12
+    ],
+    "csqa_olmes": [
+     60.03,
+     1.41
+    ],
+    "lambada_openai": [
+     50.44,
+     0.69
+    ],
+    "drop_olmes": [
+     31.4,
+     1.57
+    ],
+    "squad_olmes": [
+     80.5,
+     1.4
+    ],
+    "coqa_olmes": [
+     75.7,
+     1.36
+    ],
+    "mmlu_continuation": [
+     32.47,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     71.09,
+     0.95
+    ],
+    "arc_challenge_olmes": [
+     42.41,
+     1.43
+    ],
+    "openbookqa_olmes": [
+     48.4,
+     2.25
+    ],
+    "sciq_olmes": [
+     80.4,
+     1.23
+    ],
+    "naturalqs_olmes": [
+     31.07,
+     0.79
+    ],
+    "jeopardy_olmes": [
+     60.7,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     2.15,
+     0.42
+    ],
+    "gsm_symbolic_cot_number": [
+     0.68,
+     0.17
+    ],
+    "basic_skills_arithmetic": [
+     23.3,
+     1.3
+    ],
+    "mbpp_plus_tests": [
+     5.07,
+     1.12
+    ],
+    "humaneval_plus": [
+     5.49,
+     1.8
+    ],
+    "multipl_e": [
+     4.33,
+     0.4
+    ],
+    "triviaqa_f1": [
+     29.7,
+     0.48
+    ],
+    "multipl_e_cpp": [
+     4.95,
+     null
+    ],
+    "multipl_e_java": [
+     4.43,
+     null
+    ],
+    "multipl_e_js": [
+     5.69,
+     null
+    ],
+    "multipl_e_php": [
+     3.89,
+     null
+    ],
+    "multipl_e_rs": [
+     2.69,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    26.1097,
+    0.34
+   ],
+   "ci95": [
+    25.49,
+    26.78
+   ],
+   "rank_range95": [
+    31,
+    35
+   ]
+  },
+  "1124-213712-693b": {
+   "scores": {
+    "hellaswag_olmes": [
+     57.94,
+     0.5
+    ],
+    "winogrande_olmes": [
+     56.51,
+     1.38
+    ],
+    "piqa_olmes": [
+     73.34,
+     1.05
+    ],
+    "socialiqa_olmes": [
+     50.2,
+     1.14
+    ],
+    "csqa_olmes": [
+     61.34,
+     1.42
+    ],
+    "lambada_openai": [
+     56.24,
+     0.68
+    ],
+    "drop_olmes": [
+     33.3,
+     1.66
+    ],
+    "squad_olmes": [
+     77.4,
+     1.15
+    ],
+    "coqa_olmes": [
+     73.6,
+     1.39
+    ],
+    "mmlu_continuation": [
+     32.71,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     69.07,
+     0.96
+    ],
+    "arc_challenge_olmes": [
+     40.44,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     49.0,
+     2.2
+    ],
+    "sciq_olmes": [
+     79.2,
+     1.27
+    ],
+    "naturalqs_olmes": [
+     32.07,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     64.84,
+     1.04
+    ],
+    "gsm8k_cot_number": [
+     1.41,
+     0.35
+    ],
+    "gsm_symbolic_cot_number": [
+     0.66,
+     0.18
+    ],
+    "basic_skills_arithmetic": [
+     22.16,
+     1.27
+    ],
+    "mbpp_plus_tests": [
+     2.4,
+     0.8
+    ],
+    "humaneval_plus": [
+     4.27,
+     1.62
+    ],
+    "multipl_e": [
+     2.61,
+     0.32
+    ],
+    "triviaqa_f1": [
+     34.91,
+     0.51
+    ],
+    "multipl_e_cpp": [
+     2.44,
+     null
+    ],
+    "multipl_e_java": [
+     2.3,
+     null
+    ],
+    "multipl_e_js": [
+     3.89,
+     null
+    ],
+    "multipl_e_php": [
+     2.01,
+     null
+    ],
+    "multipl_e_rs": [
+     2.41,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    25.8155,
+    0.32
+   ],
+   "ci95": [
+    25.18,
+    26.48
+   ],
+   "rank_range95": [
+    32,
+    35
+   ]
+  },
+  "1126-093751-bb35": {
+   "scores": {
+    "hellaswag_olmes": [
+     53.72,
+     0.5
+    ],
+    "winogrande_olmes": [
+     55.96,
+     1.36
+    ],
+    "piqa_olmes": [
+     71.82,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     49.03,
+     1.14
+    ],
+    "csqa_olmes": [
+     59.46,
+     1.4
+    ],
+    "lambada_openai": [
+     53.85,
+     0.69
+    ],
+    "drop_olmes": [
+     30.9,
+     1.56
+    ],
+    "squad_olmes": [
+     77.5,
+     1.35
+    ],
+    "coqa_olmes": [
+     71.3,
+     1.45
+    ],
+    "mmlu_continuation": [
+     30.99,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     68.06,
+     0.96
+    ],
+    "arc_challenge_olmes": [
+     39.68,
+     1.44
+    ],
+    "openbookqa_olmes": [
+     47.4,
+     2.21
+    ],
+    "sciq_olmes": [
+     78.0,
+     1.3
+    ],
+    "naturalqs_olmes": [
+     27.85,
+     0.78
+    ],
+    "jeopardy_olmes": [
+     54.79,
+     1.09
+    ],
+    "gsm8k_cot_number": [
+     2.23,
+     0.41
+    ],
+    "gsm_symbolic_cot_number": [
+     0.7,
+     0.17
+    ],
+    "basic_skills_arithmetic": [
+     21.97,
+     1.3
+    ],
+    "mbpp_plus_tests": [
+     9.33,
+     1.53
+    ],
+    "humaneval_plus": [
+     6.71,
+     1.95
+    ],
+    "multipl_e": [
+     7.76,
+     0.5
+    ],
+    "triviaqa_f1": [
+     24.52,
+     0.45
+    ],
+    "multipl_e_cpp": [
+     7.4,
+     null
+    ],
+    "multipl_e_java": [
+     7.57,
+     null
+    ],
+    "multipl_e_js": [
+     9.78,
+     null
+    ],
+    "multipl_e_php": [
+     8.33,
+     null
+    ],
+    "multipl_e_rs": [
+     5.74,
+     null
+    ],
+    "multipl_e_sh": [
+     1.36,
+     null
+    ]
+   },
+   "combined": [
+    24.8833,
+    0.34
+   ],
+   "ci95": [
+    24.22,
+    25.58
+   ],
+   "rank_range95": [
+    36,
+    39
+   ]
+  },
+  "1127-230315-9928": {
+   "scores": {
+    "hellaswag_olmes": [
+     52.89,
+     0.5
+    ],
+    "winogrande_olmes": [
+     53.43,
+     1.38
+    ],
+    "piqa_olmes": [
+     72.14,
+     1.09
+    ],
+    "socialiqa_olmes": [
+     47.95,
+     1.13
+    ],
+    "csqa_olmes": [
+     56.1,
+     1.4
+    ],
+    "lambada_openai": [
+     45.86,
+     0.69
+    ],
+    "drop_olmes": [
+     30.2,
+     1.62
+    ],
+    "squad_olmes": [
+     70.7,
+     1.54
+    ],
+    "coqa_olmes": [
+     68.6,
+     1.41
+    ],
+    "mmlu_continuation": [
+     31.84,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     69.23,
+     0.96
+    ],
+    "arc_challenge_olmes": [
+     39.16,
+     1.48
+    ],
+    "openbookqa_olmes": [
+     46.8,
+     2.28
+    ],
+    "sciq_olmes": [
+     79.0,
+     1.3
+    ],
+    "naturalqs_olmes": [
+     28.64,
+     0.77
+    ],
+    "jeopardy_olmes": [
+     60.08,
+     1.04
+    ],
+    "gsm8k_cot_number": [
+     2.07,
+     0.4
+    ],
+    "gsm_symbolic_cot_number": [
+     0.6,
+     0.14
+    ],
+    "basic_skills_arithmetic": [
+     34.29,
+     1.48
+    ],
+    "mbpp_plus_tests": [
+     5.33,
+     1.17
+    ],
+    "humaneval_plus": [
+     3.66,
+     1.47
+    ],
+    "multipl_e": [
+     3.21,
+     0.35
+    ],
+    "triviaqa_f1": [
+     28.5,
+     0.47
+    ],
+    "multipl_e_cpp": [
+     0.0,
+     null
+    ],
+    "multipl_e_java": [
+     5.14,
+     null
+    ],
+    "multipl_e_js": [
+     5.82,
+     null
+    ],
+    "multipl_e_php": [
+     4.01,
+     null
+    ],
+    "multipl_e_rs": [
+     1.1,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    24.8257,
+    0.34
+   ],
+   "ci95": [
+    24.18,
+    25.53
+   ],
+   "rank_range95": [
+    36,
+    39
+   ]
+  },
+  "olmo2-1b-147b": {
+   "scores": {
+    "hellaswag_olmes": [
+     58.12,
+     0.49
+    ],
+    "winogrande_olmes": [
+     57.14,
+     1.41
+    ],
+    "piqa_olmes": [
+     73.12,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     50.67,
+     1.15
+    ],
+    "csqa_olmes": [
+     59.79,
+     1.39
+    ],
+    "lambada_openai": [
+     58.59,
+     0.69
+    ],
+    "drop_olmes": [
+     32.9,
+     1.6
+    ],
+    "squad_olmes": [
+     73.9,
+     1.45
+    ],
+    "coqa_olmes": [
+     71.3,
+     1.48
+    ],
+    "mmlu_continuation": [
+     31.61,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     68.43,
+     0.97
+    ],
+    "arc_challenge_olmes": [
+     40.19,
+     1.46
+    ],
+    "openbookqa_olmes": [
+     44.4,
+     2.27
+    ],
+    "sciq_olmes": [
+     78.1,
+     1.28
+    ],
+    "naturalqs_olmes": [
+     31.55,
+     0.82
+    ],
+    "jeopardy_olmes": [
+     59.79,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     2.23,
+     0.42
+    ],
+    "gsm_symbolic_cot_number": [
+     0.8,
+     0.16
+    ],
+    "basic_skills_arithmetic": [
+     22.25,
+     1.27
+    ],
+    "mbpp_plus_tests": [
+     0.8,
+     0.47
+    ],
+    "humaneval_plus": [
+     3.05,
+     1.37
+    ],
+    "multipl_e": [
+     1.22,
+     0.23
+    ],
+    "triviaqa_f1": [
+     33.61,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     1.56,
+     null
+    ],
+    "multipl_e_java": [
+     1.99,
+     null
+    ],
+    "multipl_e_js": [
+     1.57,
+     null
+    ],
+    "multipl_e_php": [
+     0.38,
+     null
+    ],
+    "multipl_e_rs": [
+     0.6,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    24.6327,
+    0.32
+   ],
+   "ci95": [
+    24.0,
+    25.28
+   ],
+   "rank_range95": [
+    36,
+    39
+   ]
+  },
+  "1127-163437-24f4": {
+   "scores": {
+    "hellaswag_olmes": [
+     53.21,
+     0.51
+    ],
+    "winogrande_olmes": [
+     55.56,
+     1.4
+    ],
+    "piqa_olmes": [
+     71.65,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     48.82,
+     1.13
+    ],
+    "csqa_olmes": [
+     58.23,
+     1.4
+    ],
+    "lambada_openai": [
+     46.5,
+     0.7
+    ],
+    "drop_olmes": [
+     30.5,
+     1.54
+    ],
+    "squad_olmes": [
+     73.5,
+     1.3
+    ],
+    "coqa_olmes": [
+     68.2,
+     1.44
+    ],
+    "mmlu_continuation": [
+     32.87,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     71.21,
+     0.94
+    ],
+    "arc_challenge_olmes": [
+     41.81,
+     1.42
+    ],
+    "openbookqa_olmes": [
+     46.6,
+     2.23
+    ],
+    "sciq_olmes": [
+     81.9,
+     1.21
+    ],
+    "naturalqs_olmes": [
+     32.22,
+     0.81
+    ],
+    "jeopardy_olmes": [
+     63.65,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     2.07,
+     0.42
+    ],
+    "gsm_symbolic_cot_number": [
+     0.68,
+     0.15
+    ],
+    "basic_skills_arithmetic": [
+     23.69,
+     1.3
+    ],
+    "mbpp_plus_tests": [
+     2.4,
+     0.8
+    ],
+    "humaneval_plus": [
+     1.83,
+     1.08
+    ],
+    "multipl_e": [
+     3.17,
+     0.34
+    ],
+    "triviaqa_f1": [
+     32.53,
+     0.5
+    ],
+    "multipl_e_cpp": [
+     2.26,
+     null
+    ],
+    "multipl_e_java": [
+     4.3,
+     null
+    ],
+    "multipl_e_js": [
+     3.76,
+     null
+    ],
+    "multipl_e_php": [
+     3.95,
+     null
+    ],
+    "multipl_e_rs": [
+     1.59,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    24.615,
+    0.32
+   ],
+   "ci95": [
+    23.99,
+    25.24
+   ],
+   "rank_range95": [
+    36,
+    39
+   ]
+  },
+  "delphi-3e20": {
+   "scores": {
+    "hellaswag_olmes": [
+     58.75,
+     0.5
+    ],
+    "winogrande_olmes": [
+     59.19,
+     1.35
+    ],
+    "piqa_olmes": [
+     73.23,
+     1.06
+    ],
+    "socialiqa_olmes": [
+     51.33,
+     1.12
+    ],
+    "csqa_olmes": [
+     61.18,
+     1.39
+    ],
+    "lambada_openai": [
+     52.01,
+     0.7
+    ],
+    "drop_olmes": [
+     30.9,
+     1.49
+    ],
+    "squad_olmes": [
+     80.4,
+     1.46
+    ],
+    "coqa_olmes": [
+     74.4,
+     1.36
+    ],
+    "mmlu_continuation": [
+     30.99,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     68.77,
+     0.96
+    ],
+    "arc_challenge_olmes": [
+     41.21,
+     1.48
+    ],
+    "openbookqa_olmes": [
+     47.8,
+     2.22
+    ],
+    "sciq_olmes": [
+     77.8,
+     1.31
+    ],
+    "naturalqs_olmes": [
+     30.46,
+     0.8
+    ],
+    "jeopardy_olmes": [
+     55.31,
+     1.07
+    ],
+    "gsm8k_cot_number": [
+     2.4,
+     0.43
+    ],
+    "gsm_symbolic_cot_number": [
+     0.7,
+     0.14
+    ],
+    "basic_skills_arithmetic": [
+     12.99,
+     1.03
+    ],
+    "mbpp_plus_tests": [
+     0.53,
+     0.37
+    ],
+    "humaneval_plus": [
+     2.44,
+     1.22
+    ],
+    "multipl_e": [
+     1.88,
+     0.27
+    ],
+    "triviaqa_f1": [
+     28.55,
+     0.47
+    ],
+    "multipl_e_cpp": [
+     2.07,
+     null
+    ],
+    "multipl_e_java": [
+     2.56,
+     null
+    ],
+    "multipl_e_js": [
+     3.44,
+     null
+    ],
+    "multipl_e_php": [
+     1.19,
+     null
+    ],
+    "multipl_e_rs": [
+     0.14,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    23.876,
+    0.31
+   ],
+   "ci95": [
+    23.28,
+    24.47
+   ],
+   "rank_range95": [
+    40,
+    40
+   ]
+  },
+  "1130-163350-0172": {
+   "scores": {
+    "hellaswag_olmes": [
+     48.65,
+     0.5
+    ],
+    "winogrande_olmes": [
+     52.64,
+     1.36
+    ],
+    "piqa_olmes": [
+     69.64,
+     1.13
+    ],
+    "socialiqa_olmes": [
+     45.5,
+     1.12
+    ],
+    "csqa_olmes": [
+     52.99,
+     1.42
+    ],
+    "lambada_openai": [
+     46.79,
+     0.68
+    ],
+    "drop_olmes": [
+     27.4,
+     1.53
+    ],
+    "squad_olmes": [
+     68.0,
+     1.31
+    ],
+    "coqa_olmes": [
+     63.4,
+     1.53
+    ],
+    "mmlu_continuation": [
+     31.06,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     65.99,
+     0.97
+    ],
+    "arc_challenge_olmes": [
+     35.15,
+     1.4
+    ],
+    "openbookqa_olmes": [
+     45.0,
+     2.23
+    ],
+    "sciq_olmes": [
+     77.2,
+     1.31
+    ],
+    "naturalqs_olmes": [
+     27.27,
+     0.77
+    ],
+    "jeopardy_olmes": [
+     56.17,
+     1.07
+    ],
+    "gsm8k_cot_number": [
+     2.15,
+     0.41
+    ],
+    "gsm_symbolic_cot_number": [
+     0.7,
+     0.15
+    ],
+    "basic_skills_arithmetic": [
+     40.59,
+     1.51
+    ],
+    "mbpp_plus_tests": [
+     1.6,
+     0.65
+    ],
+    "humaneval_plus": [
+     1.83,
+     1.05
+    ],
+    "multipl_e": [
+     2.17,
+     0.27
+    ],
+    "triviaqa_f1": [
+     26.89,
+     0.46
+    ],
+    "multipl_e_cpp": [
+     2.38,
+     null
+    ],
+    "multipl_e_java": [
+     3.34,
+     null
+    ],
+    "multipl_e_js": [
+     2.44,
+     null
+    ],
+    "multipl_e_php": [
+     1.95,
+     null
+    ],
+    "multipl_e_rs": [
+     0.74,
+     null
+    ],
+    "multipl_e_sh": [
+     0.13,
+     null
+    ]
+   },
+   "combined": [
+    23.0241,
+    0.32
+   ],
+   "ci95": [
+    22.38,
+    23.65
+   ],
+   "rank_range95": [
+    41,
+    43
+   ]
+  },
+  "pythia-1.4b-147b": {
+   "scores": {
+    "hellaswag_olmes": [
+     49.32,
+     0.5
+    ],
+    "winogrande_olmes": [
+     55.56,
+     1.41
+    ],
+    "piqa_olmes": [
+     70.78,
+     1.09
+    ],
+    "socialiqa_olmes": [
+     48.31,
+     1.15
+    ],
+    "csqa_olmes": [
+     55.04,
+     1.41
+    ],
+    "lambada_openai": [
+     56.84,
+     0.7
+    ],
+    "drop_olmes": [
+     29.4,
+     1.57
+    ],
+    "squad_olmes": [
+     71.2,
+     1.55
+    ],
+    "coqa_olmes": [
+     68.3,
+     1.41
+    ],
+    "mmlu_continuation": [
+     29.87,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     61.11,
+     0.98
+    ],
+    "arc_challenge_olmes": [
+     35.58,
+     1.41
+    ],
+    "openbookqa_olmes": [
+     38.2,
+     2.22
+    ],
+    "sciq_olmes": [
+     71.5,
+     1.42
+    ],
+    "naturalqs_olmes": [
+     28.3,
+     0.77
+    ],
+    "jeopardy_olmes": [
+     49.79,
+     1.1
+    ],
+    "gsm8k_cot_number": [
+     2.15,
+     0.41
+    ],
+    "gsm_symbolic_cot_number": [
+     0.82,
+     0.25
+    ],
+    "basic_skills_arithmetic": [
+     34.67,
+     1.49
+    ],
+    "mbpp_plus_tests": [
+     5.07,
+     1.15
+    ],
+    "humaneval_plus": [
+     4.88,
+     1.69
+    ],
+    "multipl_e": [
+     3.75,
+     0.34
+    ],
+    "triviaqa_f1": [
+     24.34,
+     0.44
+    ],
+    "multipl_e_cpp": [
+     3.76,
+     null
+    ],
+    "multipl_e_java": [
+     4.3,
+     null
+    ],
+    "multipl_e_js": [
+     4.94,
+     null
+    ],
+    "multipl_e_php": [
+     4.02,
+     null
+    ],
+    "multipl_e_rs": [
+     1.73,
+     null
+    ],
+    "multipl_e_sh": [
+     0.32,
+     null
+    ]
+   },
+   "combined": [
+    22.8798,
+    0.34
+   ],
+   "ci95": [
+    22.23,
+    23.53
+   ],
+   "rank_range95": [
+    41,
+    43
+   ]
+  },
+  "olmo2-1b-84b": {
+   "scores": {
+    "hellaswag_olmes": [
+     55.18,
+     0.49
+    ],
+    "winogrande_olmes": [
+     57.38,
+     1.38
+    ],
+    "piqa_olmes": [
+     72.42,
+     1.07
+    ],
+    "socialiqa_olmes": [
+     50.05,
+     1.16
+    ],
+    "csqa_olmes": [
+     59.13,
+     1.37
+    ],
+    "lambada_openai": [
+     56.53,
+     0.69
+    ],
+    "drop_olmes": [
+     26.8,
+     1.46
+    ],
+    "squad_olmes": [
+     72.1,
+     1.49
+    ],
+    "coqa_olmes": [
+     67.5,
+     1.49
+    ],
+    "mmlu_continuation": [
+     31.28,
+     0.39
+    ],
+    "arc_easy_olmes": [
+     66.79,
+     0.94
+    ],
+    "arc_challenge_olmes": [
+     39.08,
+     1.45
+    ],
+    "openbookqa_olmes": [
+     47.2,
+     2.25
+    ],
+    "sciq_olmes": [
+     75.8,
+     1.33
+    ],
+    "naturalqs_olmes": [
+     30.15,
+     0.79
+    ],
+    "jeopardy_olmes": [
+     56.55,
+     1.04
+    ],
+    "gsm8k_cot_number": [
+     1.82,
+     0.39
+    ],
+    "gsm_symbolic_cot_number": [
+     0.8,
+     0.19
+    ],
+    "basic_skills_arithmetic": [
+     15.76,
+     1.13
+    ],
+    "mbpp_plus_tests": [
+     2.13,
+     0.75
+    ],
+    "humaneval_plus": [
+     1.83,
+     1.07
+    ],
+    "multipl_e": [
+     1.57,
+     0.24
+    ],
+    "triviaqa_f1": [
+     29.0,
+     0.48
+    ],
+    "multipl_e_cpp": [
+     1.94,
+     null
+    ],
+    "multipl_e_java": [
+     1.93,
+     null
+    ],
+    "multipl_e_js": [
+     1.88,
+     null
+    ],
+    "multipl_e_php": [
+     1.19,
+     null
+    ],
+    "multipl_e_rs": [
+     0.89,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    22.7007,
+    0.31
+   ],
+   "ci95": [
+    22.11,
+    23.33
+   ],
+   "rank_range95": [
+    41,
+    43
+   ]
+  },
+  "delphi-1.8e20": {
+   "scores": {
+    "hellaswag_olmes": [
+     55.34,
+     0.5
+    ],
+    "winogrande_olmes": [
+     56.67,
+     1.39
+    ],
+    "piqa_olmes": [
+     72.58,
+     1.08
+    ],
+    "socialiqa_olmes": [
+     49.69,
+     1.16
+    ],
+    "csqa_olmes": [
+     61.51,
+     1.4
+    ],
+    "lambada_openai": [
+     48.34,
+     0.68
+    ],
+    "drop_olmes": [
+     30.7,
+     1.51
+    ],
+    "squad_olmes": [
+     76.3,
+     1.55
+    ],
+    "coqa_olmes": [
+     71.3,
+     1.42
+    ],
+    "mmlu_continuation": [
+     30.12,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     67.0,
+     0.95
+    ],
+    "arc_challenge_olmes": [
+     39.16,
+     1.48
+    ],
+    "openbookqa_olmes": [
+     47.0,
+     2.21
+    ],
+    "sciq_olmes": [
+     75.5,
+     1.36
+    ],
+    "naturalqs_olmes": [
+     28.0,
+     0.76
+    ],
+    "jeopardy_olmes": [
+     49.69,
+     1.07
+    ],
+    "gsm8k_cot_number": [
+     2.56,
+     0.45
+    ],
+    "gsm_symbolic_cot_number": [
+     0.74,
+     0.13
+    ],
+    "basic_skills_arithmetic": [
+     8.5,
+     0.86
+    ],
+    "mbpp_plus_tests": [
+     1.07,
+     0.53
+    ],
+    "humaneval_plus": [
+     1.22,
+     0.87
+    ],
+    "multipl_e": [
+     1.15,
+     0.21
+    ],
+    "triviaqa_f1": [
+     25.03,
+     0.45
+    ],
+    "multipl_e_cpp": [
+     1.25,
+     null
+    ],
+    "multipl_e_java": [
+     1.86,
+     null
+    ],
+    "multipl_e_js": [
+     1.32,
+     null
+    ],
+    "multipl_e_php": [
+     0.88,
+     null
+    ],
+    "multipl_e_rs": [
+     0.46,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    21.6701,
+    0.29
+   ],
+   "ci95": [
+    21.13,
+    22.22
+   ],
+   "rank_range95": [
+    44,
+    44
+   ]
+  },
+  "olmo2-1b-42b": {
+   "scores": {
+    "hellaswag_olmes": [
+     49.59,
+     0.5
+    ],
+    "winogrande_olmes": [
+     54.46,
+     1.41
+    ],
+    "piqa_olmes": [
+     71.11,
+     1.09
+    ],
+    "socialiqa_olmes": [
+     48.06,
+     1.16
+    ],
+    "csqa_olmes": [
+     56.02,
+     1.39
+    ],
+    "lambada_openai": [
+     54.01,
+     0.69
+    ],
+    "drop_olmes": [
+     26.6,
+     1.44
+    ],
+    "squad_olmes": [
+     65.9,
+     1.51
+    ],
+    "coqa_olmes": [
+     63.8,
+     1.54
+    ],
+    "mmlu_continuation": [
+     29.9,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     63.89,
+     0.97
+    ],
+    "arc_challenge_olmes": [
+     34.64,
+     1.45
+    ],
+    "openbookqa_olmes": [
+     44.8,
+     2.19
+    ],
+    "sciq_olmes": [
+     72.3,
+     1.4
+    ],
+    "naturalqs_olmes": [
+     26.39,
+     0.76
+    ],
+    "jeopardy_olmes": [
+     51.12,
+     1.09
+    ],
+    "gsm8k_cot_number": [
+     2.23,
+     0.43
+    ],
+    "gsm_symbolic_cot_number": [
+     0.88,
+     0.19
+    ],
+    "basic_skills_arithmetic": [
+     10.79,
+     0.94
+    ],
+    "mbpp_plus_tests": [
+     1.07,
+     0.52
+    ],
+    "humaneval_plus": [
+     0.61,
+     0.62
+    ],
+    "multipl_e": [
+     1.09,
+     0.2
+    ],
+    "triviaqa_f1": [
+     23.97,
+     0.44
+    ],
+    "multipl_e_cpp": [
+     1.19,
+     null
+    ],
+    "multipl_e_java": [
+     1.48,
+     null
+    ],
+    "multipl_e_js": [
+     1.63,
+     null
+    ],
+    "multipl_e_php": [
+     0.13,
+     null
+    ],
+    "multipl_e_rs": [
+     1.03,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    19.3359,
+    0.28
+   ],
+   "ci95": [
+    18.84,
+    19.93
+   ],
+   "rank_range95": [
+    45,
+    46
+   ]
+  },
+  "delphi-9e19": {
+   "scores": {
+    "hellaswag_olmes": [
+     49.91,
+     0.51
+    ],
+    "winogrande_olmes": [
+     52.72,
+     1.41
+    ],
+    "piqa_olmes": [
+     71.06,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     47.85,
+     1.13
+    ],
+    "csqa_olmes": [
+     56.92,
+     1.42
+    ],
+    "lambada_openai": [
+     44.56,
+     0.69
+    ],
+    "drop_olmes": [
+     29.9,
+     1.49
+    ],
+    "squad_olmes": [
+     73.3,
+     1.4
+    ],
+    "coqa_olmes": [
+     67.5,
+     1.47
+    ],
+    "mmlu_continuation": [
+     29.35,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     64.44,
+     0.97
+    ],
+    "arc_challenge_olmes": [
+     35.58,
+     1.4
+    ],
+    "openbookqa_olmes": [
+     41.0,
+     2.22
+    ],
+    "sciq_olmes": [
+     71.3,
+     1.44
+    ],
+    "naturalqs_olmes": [
+     26.57,
+     0.77
+    ],
+    "jeopardy_olmes": [
+     45.07,
+     1.09
+    ],
+    "gsm8k_cot_number": [
+     1.74,
+     0.38
+    ],
+    "gsm_symbolic_cot_number": [
+     0.68,
+     0.15
+    ],
+    "basic_skills_arithmetic": [
+     8.31,
+     0.87
+    ],
+    "mbpp_plus_tests": [
+     0.53,
+     0.38
+    ],
+    "humaneval_plus": [
+     1.83,
+     1.06
+    ],
+    "multipl_e": [
+     1.17,
+     0.2
+    ],
+    "triviaqa_f1": [
+     20.44,
+     0.41
+    ],
+    "multipl_e_cpp": [
+     0.94,
+     null
+    ],
+    "multipl_e_java": [
+     1.09,
+     null
+    ],
+    "multipl_e_js": [
+     1.32,
+     null
+    ],
+    "multipl_e_php": [
+     1.13,
+     null
+    ],
+    "multipl_e_rs": [
+     1.35,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    18.9544,
+    0.28
+   ],
+   "ci95": [
+    18.4,
+    19.48
+   ],
+   "rank_range95": [
+    45,
+    46
+   ]
+  },
+  "pythia-1.4b-42b": {
+   "scores": {
+    "hellaswag_olmes": [
+     41.51,
+     0.51
+    ],
+    "winogrande_olmes": [
+     53.04,
+     1.38
+    ],
+    "piqa_olmes": [
+     67.08,
+     1.11
+    ],
+    "socialiqa_olmes": [
+     44.37,
+     1.13
+    ],
+    "csqa_olmes": [
+     49.8,
+     1.42
+    ],
+    "lambada_openai": [
+     50.81,
+     0.71
+    ],
+    "drop_olmes": [
+     26.3,
+     1.49
+    ],
+    "squad_olmes": [
+     58.7,
+     1.6
+    ],
+    "coqa_olmes": [
+     59.6,
+     1.61
+    ],
+    "mmlu_continuation": [
+     28.41,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     54.29,
+     1.01
+    ],
+    "arc_challenge_olmes": [
+     29.1,
+     1.34
+    ],
+    "openbookqa_olmes": [
+     37.6,
+     2.14
+    ],
+    "sciq_olmes": [
+     65.2,
+     1.5
+    ],
+    "naturalqs_olmes": [
+     24.05,
+     0.74
+    ],
+    "jeopardy_olmes": [
+     42.45,
+     1.1
+    ],
+    "gsm8k_cot_number": [
+     1.9,
+     0.4
+    ],
+    "gsm_symbolic_cot_number": [
+     0.66,
+     0.15
+    ],
+    "basic_skills_arithmetic": [
+     14.61,
+     1.06
+    ],
+    "mbpp_plus_tests": [
+     3.73,
+     0.98
+    ],
+    "humaneval_plus": [
+     2.44,
+     1.21
+    ],
+    "multipl_e": [
+     2.95,
+     0.32
+    ],
+    "triviaqa_f1": [
+     17.2,
+     0.37
+    ],
+    "multipl_e_cpp": [
+     3.51,
+     null
+    ],
+    "multipl_e_java": [
+     4.36,
+     null
+    ],
+    "multipl_e_js": [
+     3.83,
+     null
+    ],
+    "multipl_e_php": [
+     2.26,
+     null
+    ],
+    "multipl_e_rs": [
+     0.78,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    16.0208,
+    0.31
+   ],
+   "ci95": [
+    15.41,
+    16.66
+   ],
+   "rank_range95": [
+    47,
+    49
+   ]
+  },
+  "tinyllama-1.1b-105b": {
+   "scores": {
+    "hellaswag_olmes": [
+     43.8,
+     0.51
+    ],
+    "winogrande_olmes": [
+     52.72,
+     1.38
+    ],
+    "piqa_olmes": [
+     67.14,
+     1.11
+    ],
+    "socialiqa_olmes": [
+     46.01,
+     1.13
+    ],
+    "csqa_olmes": [
+     44.55,
+     1.42
+    ],
+    "lambada_openai": [
+     43.26,
+     0.69
+    ],
+    "drop_olmes": [
+     26.8,
+     1.42
+    ],
+    "squad_olmes": [
+     59.2,
+     1.52
+    ],
+    "coqa_olmes": [
+     61.4,
+     1.51
+    ],
+    "mmlu_continuation": [
+     28.19,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     54.59,
+     1.03
+    ],
+    "arc_challenge_olmes": [
+     29.18,
+     1.34
+    ],
+    "openbookqa_olmes": [
+     38.2,
+     2.16
+    ],
+    "sciq_olmes": [
+     62.4,
+     1.57
+    ],
+    "naturalqs_olmes": [
+     25.81,
+     0.76
+    ],
+    "jeopardy_olmes": [
+     43.93,
+     1.08
+    ],
+    "gsm8k_cot_number": [
+     1.57,
+     0.35
+    ],
+    "gsm_symbolic_cot_number": [
+     0.72,
+     0.2
+    ],
+    "basic_skills_arithmetic": [
+     11.17,
+     0.97
+    ],
+    "mbpp_plus_tests": [
+     5.33,
+     1.16
+    ],
+    "humaneval_plus": [
+     4.27,
+     1.6
+    ],
+    "multipl_e": [
+     4.97,
+     0.4
+    ],
+    "triviaqa_f1": [
+     19.7,
+     0.41
+    ],
+    "multipl_e_cpp": [
+     5.02,
+     null
+    ],
+    "multipl_e_java": [
+     6.88,
+     null
+    ],
+    "multipl_e_js": [
+     6.27,
+     null
+    ],
+    "multipl_e_php": [
+     3.83,
+     null
+    ],
+    "multipl_e_rs": [
+     2.86,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    15.8241,
+    0.32
+   ],
+   "ci95": [
+    15.24,
+    16.49
+   ],
+   "rank_range95": [
+    47,
+    50
+   ]
+  },
+  "olmo2-1b-21b": {
+   "scores": {
+    "hellaswag_olmes": [
+     42.78,
+     0.5
+    ],
+    "winogrande_olmes": [
+     52.01,
+     1.42
+    ],
+    "piqa_olmes": [
+     68.39,
+     1.11
+    ],
+    "socialiqa_olmes": [
+     47.08,
+     1.13
+    ],
+    "csqa_olmes": [
+     52.66,
+     1.41
+    ],
+    "lambada_openai": [
+     47.8,
+     0.68
+    ],
+    "drop_olmes": [
+     27.5,
+     1.44
+    ],
+    "squad_olmes": [
+     59.2,
+     1.52
+    ],
+    "coqa_olmes": [
+     56.2,
+     1.58
+    ],
+    "mmlu_continuation": [
+     28.32,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     57.49,
+     1.0
+    ],
+    "arc_challenge_olmes": [
+     30.8,
+     1.37
+    ],
+    "openbookqa_olmes": [
+     35.6,
+     2.16
+    ],
+    "sciq_olmes": [
+     65.6,
+     1.52
+    ],
+    "naturalqs_olmes": [
+     24.08,
+     0.74
+    ],
+    "jeopardy_olmes": [
+     44.55,
+     1.05
+    ],
+    "gsm8k_cot_number": [
+     1.74,
+     0.36
+    ],
+    "gsm_symbolic_cot_number": [
+     0.66,
+     0.17
+    ],
+    "basic_skills_arithmetic": [
+     10.41,
+     0.93
+    ],
+    "mbpp_plus_tests": [
+     0.0,
+     0.0
+    ],
+    "humaneval_plus": [
+     0.61,
+     0.62
+    ],
+    "multipl_e": [
+     0.68,
+     0.16
+    ],
+    "triviaqa_f1": [
+     17.42,
+     0.38
+    ],
+    "multipl_e_cpp": [
+     0.25,
+     null
+    ],
+    "multipl_e_java": [
+     0.71,
+     null
+    ],
+    "multipl_e_js": [
+     1.0,
+     null
+    ],
+    "multipl_e_php": [
+     0.69,
+     null
+    ],
+    "multipl_e_rs": [
+     0.74,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    15.4817,
+    0.28
+   ],
+   "ci95": [
+    14.96,
+    16.06
+   ],
+   "rank_range95": [
+    48,
+    50
+   ]
+  },
+  "delphi-3e19": {
+   "scores": {
+    "hellaswag_olmes": [
+     42.13,
+     0.5
+    ],
+    "winogrande_olmes": [
+     52.49,
+     1.37
+    ],
+    "piqa_olmes": [
+     68.23,
+     1.12
+    ],
+    "socialiqa_olmes": [
+     44.52,
+     1.11
+    ],
+    "csqa_olmes": [
+     51.84,
+     1.42
+    ],
+    "lambada_openai": [
+     38.58,
+     0.66
+    ],
+    "drop_olmes": [
+     26.8,
+     1.53
+    ],
+    "squad_olmes": [
+     69.8,
+     1.7
+    ],
+    "coqa_olmes": [
+     65.2,
+     1.51
+    ],
+    "mmlu_continuation": [
+     27.85,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     57.49,
+     1.03
+    ],
+    "arc_challenge_olmes": [
+     31.66,
+     1.37
+    ],
+    "openbookqa_olmes": [
+     39.6,
+     2.2
+    ],
+    "sciq_olmes": [
+     64.3,
+     1.54
+    ],
+    "naturalqs_olmes": [
+     23.87,
+     0.74
+    ],
+    "jeopardy_olmes": [
+     36.26,
+     1.06
+    ],
+    "gsm8k_cot_number": [
+     1.32,
+     0.33
+    ],
+    "gsm_symbolic_cot_number": [
+     0.88,
+     0.27
+    ],
+    "basic_skills_arithmetic": [
+     9.65,
+     0.91
+    ],
+    "mbpp_plus_tests": [
+     0.27,
+     0.26
+    ],
+    "humaneval_plus": [
+     0.61,
+     0.62
+    ],
+    "multipl_e": [
+     0.22,
+     0.09
+    ],
+    "triviaqa_f1": [
+     16.09,
+     0.36
+    ],
+    "multipl_e_cpp": [
+     0.25,
+     null
+    ],
+    "multipl_e_java": [
+     0.58,
+     null
+    ],
+    "multipl_e_js": [
+     0.13,
+     null
+    ],
+    "multipl_e_php": [
+     0.13,
+     null
+    ],
+    "multipl_e_rs": [
+     0.0,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    15.4785,
+    0.28
+   ],
+   "ci95": [
+    14.98,
+    16.06
+   ],
+   "rank_range95": [
+    48,
+    50
+   ]
+  },
+  "olmo-1b-0724-146b": {
+   "scores": {
+    "hellaswag_olmes": [
+     52.76,
+     0.51
+    ],
+    "winogrande_olmes": [
+     55.17,
+     1.4
+    ],
+    "piqa_olmes": [
+     71.93,
+     1.08
+    ],
+    "socialiqa_olmes": [
+     44.17,
+     1.09
+    ],
+    "csqa_olmes": [
+     44.31,
+     1.44
+    ],
+    "lambada_openai": [
+     50.57,
+     0.69
+    ],
+    "drop_olmes": [
+     23.1,
+     1.39
+    ],
+    "squad_olmes": [
+     55.1,
+     1.61
+    ],
+    "coqa_olmes": [
+     44.3,
+     1.57
+    ],
+    "mmlu_continuation": [
+     28.08,
+     0.38
+    ],
+    "arc_easy_olmes": [
+     50.34,
+     1.04
+    ],
+    "arc_challenge_olmes": [
+     29.95,
+     1.37
+    ],
+    "openbookqa_olmes": [
+     40.0,
+     2.15
+    ],
+    "sciq_olmes": [
+     56.1,
+     1.56
+    ],
+    "naturalqs_olmes": [
+     24.81,
+     0.73
+    ],
+    "jeopardy_olmes": [
+     32.78,
+     1.02
+    ],
+    "gsm8k_cot_number": [
+     2.07,
+     0.41
+    ],
+    "gsm_symbolic_cot_number": [
+     0.84,
+     0.22
+    ],
+    "basic_skills_arithmetic": [
+     14.04,
+     1.1
+    ],
+    "mbpp_plus_tests": [
+     3.2,
+     0.92
+    ],
+    "humaneval_plus": [
+     4.27,
+     1.59
+    ],
+    "multipl_e": [
+     3.54,
+     0.36
+    ],
+    "triviaqa_f1": [
+     16.38,
+     0.37
+    ],
+    "multipl_e_cpp": [
+     3.64,
+     null
+    ],
+    "multipl_e_java": [
+     3.35,
+     null
+    ],
+    "multipl_e_js": [
+     5.26,
+     null
+    ],
+    "multipl_e_php": [
+     3.57,
+     null
+    ],
+    "multipl_e_rs": [
+     1.91,
+     null
+    ],
+    "multipl_e_sh": [
+     0.13,
+     null
+    ]
+   },
+   "combined": [
+    14.7897,
+    0.32
+   ],
+   "ci95": [
+    14.2,
+    15.44
+   ],
+   "rank_range95": [
+    50,
+    52
+   ]
+  },
+  "delphi-1.8e19": {
+   "scores": {
+    "hellaswag_olmes": [
+     39.75,
+     0.49
+    ],
+    "winogrande_olmes": [
+     52.8,
+     1.4
+    ],
+    "piqa_olmes": [
+     66.97,
+     1.14
+    ],
+    "socialiqa_olmes": [
+     43.4,
+     1.1
+    ],
+    "csqa_olmes": [
+     49.22,
+     1.45
+    ],
+    "lambada_openai": [
+     35.51,
+     0.65
+    ],
+    "drop_olmes": [
+     26.7,
+     1.43
+    ],
+    "squad_olmes": [
+     64.0,
+     1.5
+    ],
+    "coqa_olmes": [
+     63.4,
+     1.54
+    ],
+    "mmlu_continuation": [
+     27.3,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     55.72,
+     1.0
+    ],
+    "arc_challenge_olmes": [
+     31.06,
+     1.41
+    ],
+    "openbookqa_olmes": [
+     33.6,
+     2.09
+    ],
+    "sciq_olmes": [
+     63.9,
+     1.51
+    ],
+    "naturalqs_olmes": [
+     25.05,
+     0.75
+    ],
+    "jeopardy_olmes": [
+     35.35,
+     1.04
+    ],
+    "gsm8k_cot_number": [
+     1.49,
+     0.36
+    ],
+    "gsm_symbolic_cot_number": [
+     0.82,
+     0.22
+    ],
+    "basic_skills_arithmetic": [
+     9.65,
+     0.91
+    ],
+    "mbpp_plus_tests": [
+     0.0,
+     0.0
+    ],
+    "humaneval_plus": [
+     0.61,
+     0.62
+    ],
+    "multipl_e": [
+     0.19,
+     0.08
+    ],
+    "triviaqa_f1": [
+     14.1,
+     0.33
+    ],
+    "multipl_e_cpp": [
+     0.13,
+     null
+    ],
+    "multipl_e_java": [
+     0.13,
+     null
+    ],
+    "multipl_e_js": [
+     0.69,
+     null
+    ],
+    "multipl_e_php": [
+     0.0,
+     null
+    ],
+    "multipl_e_rs": [
+     0.0,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    14.1052,
+    0.27
+   ],
+   "ci95": [
+    13.62,
+    14.67
+   ],
+   "rank_range95": [
+    51,
+    52
+   ]
+  },
+  "delphi-9e18": {
+   "scores": {
+    "hellaswag_olmes": [
+     35.67,
+     0.49
+    ],
+    "winogrande_olmes": [
+     51.7,
+     1.4
+    ],
+    "piqa_olmes": [
+     64.96,
+     1.12
+    ],
+    "socialiqa_olmes": [
+     44.42,
+     1.11
+    ],
+    "csqa_olmes": [
+     45.78,
+     1.41
+    ],
+    "lambada_openai": [
+     30.39,
+     0.63
+    ],
+    "drop_olmes": [
+     25.9,
+     1.35
+    ],
+    "squad_olmes": [
+     60.1,
+     1.75
+    ],
+    "coqa_olmes": [
+     59.8,
+     1.65
+    ],
+    "mmlu_continuation": [
+     26.95,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     51.39,
+     1.01
+    ],
+    "arc_challenge_olmes": [
+     28.5,
+     1.34
+    ],
+    "openbookqa_olmes": [
+     32.6,
+     2.11
+    ],
+    "sciq_olmes": [
+     56.4,
+     1.58
+    ],
+    "naturalqs_olmes": [
+     25.6,
+     0.74
+    ],
+    "jeopardy_olmes": [
+     31.97,
+     1.01
+    ],
+    "gsm8k_cot_number": [
+     1.16,
+     0.31
+    ],
+    "gsm_symbolic_cot_number": [
+     0.56,
+     0.16
+    ],
+    "basic_skills_arithmetic": [
+     10.79,
+     0.95
+    ],
+    "mbpp_plus_tests": [
+     0.0,
+     0.0
+    ],
+    "humaneval_plus": [
+     0.0,
+     0.0
+    ],
+    "multipl_e": [
+     0.12,
+     0.07
+    ],
+    "triviaqa_f1": [
+     12.94,
+     0.32
+    ],
+    "multipl_e_cpp": [
+     0.13,
+     null
+    ],
+    "multipl_e_java": [
+     0.32,
+     null
+    ],
+    "multipl_e_js": [
+     0.0,
+     null
+    ],
+    "multipl_e_php": [
+     0.0,
+     null
+    ],
+    "multipl_e_rs": [
+     0.14,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    12.0355,
+    0.28
+   ],
+   "ci95": [
+    11.51,
+    12.63
+   ],
+   "rank_range95": [
+    53,
+    53
+   ]
+  },
+  "olmo-1b-0724-41b": {
+   "scores": {
+    "hellaswag_olmes": [
+     41.85,
+     0.5
+    ],
+    "winogrande_olmes": [
+     52.41,
+     1.39
+    ],
+    "piqa_olmes": [
+     69.26,
+     1.1
+    ],
+    "socialiqa_olmes": [
+     43.55,
+     1.1
+    ],
+    "csqa_olmes": [
+     41.85,
+     1.41
+    ],
+    "lambada_openai": [
+     39.41,
+     0.67
+    ],
+    "drop_olmes": [
+     27.6,
+     1.48
+    ],
+    "squad_olmes": [
+     49.4,
+     1.69
+    ],
+    "coqa_olmes": [
+     38.5,
+     1.51
+    ],
+    "mmlu_continuation": [
+     27.01,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     47.64,
+     1.03
+    ],
+    "arc_challenge_olmes": [
+     29.69,
+     1.34
+    ],
+    "openbookqa_olmes": [
+     33.2,
+     2.06
+    ],
+    "sciq_olmes": [
+     55.3,
+     1.56
+    ],
+    "naturalqs_olmes": [
+     24.29,
+     0.74
+    ],
+    "jeopardy_olmes": [
+     29.06,
+     1.0
+    ],
+    "gsm8k_cot_number": [
+     0.41,
+     0.18
+    ],
+    "gsm_symbolic_cot_number": [
+     0.2,
+     0.08
+    ],
+    "basic_skills_arithmetic": [
+     9.46,
+     0.91
+    ],
+    "mbpp_plus_tests": [
+     0.53,
+     0.38
+    ],
+    "humaneval_plus": [
+     2.44,
+     1.23
+    ],
+    "multipl_e": [
+     1.57,
+     0.24
+    ],
+    "triviaqa_f1": [
+     11.46,
+     0.3
+    ],
+    "multipl_e_cpp": [
+     1.32,
+     null
+    ],
+    "multipl_e_java": [
+     2.69,
+     null
+    ],
+    "multipl_e_js": [
+     2.13,
+     null
+    ],
+    "multipl_e_php": [
+     1.44,
+     null
+    ],
+    "multipl_e_rs": [
+     0.28,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    11.1716,
+    0.28
+   ],
+   "ci95": [
+    10.64,
+    11.74
+   ],
+   "rank_range95": [
+    54,
+    54
+   ]
+  },
+  "delphi-3e18": {
+   "scores": {
+    "hellaswag_olmes": [
+     31.13,
+     0.46
+    ],
+    "winogrande_olmes": [
+     51.38,
+     1.35
+    ],
+    "piqa_olmes": [
+     63.17,
+     1.15
+    ],
+    "socialiqa_olmes": [
+     42.48,
+     1.09
+    ],
+    "csqa_olmes": [
+     42.01,
+     1.38
+    ],
+    "lambada_openai": [
+     25.58,
+     0.6
+    ],
+    "drop_olmes": [
+     27.8,
+     1.51
+    ],
+    "squad_olmes": [
+     55.2,
+     1.53
+    ],
+    "coqa_olmes": [
+     54.0,
+     1.62
+    ],
+    "mmlu_continuation": [
+     25.69,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     44.87,
+     1.02
+    ],
+    "arc_challenge_olmes": [
+     26.11,
+     1.27
+    ],
+    "openbookqa_olmes": [
+     29.4,
+     2.02
+    ],
+    "sciq_olmes": [
+     52.9,
+     1.59
+    ],
+    "naturalqs_olmes": [
+     25.27,
+     0.75
+    ],
+    "jeopardy_olmes": [
+     29.87,
+     0.99
+    ],
+    "gsm8k_cot_number": [
+     0.58,
+     0.22
+    ],
+    "gsm_symbolic_cot_number": [
+     0.34,
+     0.18
+    ],
+    "basic_skills_arithmetic": [
+     10.6,
+     0.95
+    ],
+    "mbpp_plus_tests": [
+     0.0,
+     0.0
+    ],
+    "humaneval_plus": [
+     0.0,
+     0.0
+    ],
+    "multipl_e": [
+     0.08,
+     0.04
+    ],
+    "triviaqa_f1": [
+     11.35,
+     0.28
+    ],
+    "multipl_e_cpp": [
+     0.13,
+     null
+    ],
+    "multipl_e_java": [
+     0.0,
+     null
+    ],
+    "multipl_e_js": [
+     0.13,
+     null
+    ],
+    "multipl_e_php": [
+     0.13,
+     null
+    ],
+    "multipl_e_rs": [
+     0.0,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    9.7198,
+    0.28
+   ],
+   "ci95": [
+    9.23,
+    10.3
+   ],
+   "rank_range95": [
+    55,
+    55
+   ]
+  },
+  "1123-192805-9dd1": {
+   "scores": {
+    "hellaswag_olmes": [
+     29.89,
+     0.46
+    ],
+    "winogrande_olmes": [
+     49.49,
+     1.43
+    ],
+    "piqa_olmes": [
+     58.71,
+     1.16
+    ],
+    "socialiqa_olmes": [
+     40.17,
+     1.11
+    ],
+    "csqa_olmes": [
+     40.87,
+     1.39
+    ],
+    "lambada_openai": [
+     0.8,
+     0.13
+    ],
+    "drop_olmes": [
+     25.0,
+     1.43
+    ],
+    "squad_olmes": [
+     27.5,
+     1.36
+    ],
+    "coqa_olmes": [
+     23.7,
+     1.32
+    ],
+    "mmlu_continuation": [
+     24.58,
+     0.37
+    ],
+    "arc_easy_olmes": [
+     45.75,
+     1.03
+    ],
+    "arc_challenge_olmes": [
+     33.7,
+     1.4
+    ],
+    "openbookqa_olmes": [
+     31.4,
+     2.05
+    ],
+    "sciq_olmes": [
+     51.5,
+     1.6
+    ],
+    "naturalqs_olmes": [
+     25.9,
+     0.78
+    ],
+    "jeopardy_olmes": [
+     31.3,
+     0.98
+    ],
+    "gsm8k_cot_number": [
+     0.0,
+     0.0
+    ],
+    "gsm_symbolic_cot_number": [
+     0.0,
+     0.0
+    ],
+    "basic_skills_arithmetic": [
+     10.32,
+     0.94
+    ],
+    "mbpp_plus_tests": [
+     0.0,
+     0.0
+    ],
+    "humaneval_plus": [
+     0.0,
+     0.0
+    ],
+    "multipl_e": [
+     0.0,
+     0.0
+    ],
+    "triviaqa_f1": [
+     6.06,
+     0.16
+    ],
+    "multipl_e_cpp": [
+     0.0,
+     null
+    ],
+    "multipl_e_java": [
+     0.0,
+     null
+    ],
+    "multipl_e_js": [
+     0.0,
+     null
+    ],
+    "multipl_e_php": [
+     0.0,
+     null
+    ],
+    "multipl_e_rs": [
+     0.0,
+     null
+    ],
+    "multipl_e_sh": [
+     0.0,
+     null
+    ]
+   },
+   "combined": [
+    6.1567,
+    0.25
+   ],
+   "ci95": [
+    5.76,
+    6.73
+   ],
+   "rank_range95": [
+    56,
+    56
+   ]
+  }
+ }
+}

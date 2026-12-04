@@ -1,0 +1,31 @@
+{
+  "id": "gemma4-e2b",
+  "name": "Gemma 4 E2B",
+  "maker": "Google",
+  "model": "google/gemma-4-E2B",
+  "released": "2026-04",
+  "params_b": 4.629,
+  "compute_params_b": 2.28,
+  "tokens_trained_b": null,
+  "context": 131072,
+  "test_bpb": 0.66433,
+  "test_bpb_bytes": 0.611519,
+  "domains": {
+    "code": 0.49613,
+    "encyclopedia": 0.66419,
+    "fiction": 0.86126,
+    "news": 0.68079,
+    "science": 0.61928
+  },
+  "scored": "2026-11-30",
+  "featured": false,
+  "note": "Google published no token count. A multimodal model (text, image and audio) scored as text only: the scorer loads the whole checkpoint (5.10B parameters), while the text model has 4.629B parameters with its per-layer embedding tables and 2.280B without them. Pretrained checkpoint at commit 433813a6 (weights from the 2 Apr 2026 release, with the 3 Nov 2026 tokenizer fix), scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Gemma 4 decoder: 4 sliding-window (512) layers per full-attention layer (8 query, 1 key-value head; 20 KV-shared layers), GeGLU, per-layer embeddings, tied token embeddings",
+  "layers": 35,
+  "width": 1536,
+  "tokenizer": "BPE with byte fallback (Gemma 4's)",
+  "vocab": 262144,
+  "train_sources": [
+    "Google's own mix (not published)"
+  ]
+}

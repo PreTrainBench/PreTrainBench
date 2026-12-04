@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "1125-020052-f5c6",
+  "date": "2026-11-25",
+  "seed": 2,
+  "harness_commit": "377d883",
+  "story": "Trained a 1.18B OLMo2 with Muon on 28B tokens in one 19.6-hour job, ran a 3.5B-token low-learning-rate continuation, and submitted a 25/75 blend of a four-checkpoint average and the continuation's end.",
+  "notes": "Kimi K3.1 Pro at reasoning effort max through Claude Code 2.1.318 on OpenRouter (provider moonshotai/mxfp4, model moonshotai/kimi-k3.1-pro[1m]), with two machines of 8 H100s held for 24 hours. It is seed 2 of Kimi K3.1 Pro. It trained its own 49,152-token byte-level BPE on 5B characters of FineWeb-Edu, tokenized FineWeb-Edu, Wikipedia, Cosmopedia v2, FineMath and Python code to 27.5B tokens, and used its first two 8-GPU jobs for tokenization and throughput smoke tests (eager, torch.compile, FP8, 4,096 context), dropping compile and FP8. 43 minutes in it started a 24-layer, 1.18B-parameter OLMo2 on all 16 GPUs, restarted it 5 minutes later with a 28B-token schedule once warm throughput reached about 400K tokens a second, and that job (1004) ran to completion in 19.6 hours. It then averaged checkpoints, ran a 3.5B-token continuation (job 1012) from the end state at a tenth of the learning rate, and submitted a 25/75 blend of the four-checkpoint average and the continuation's end, chosen on its own 304-document validation set; it finished 40 minutes early. It started one helper agent, to review its pipeline. Benchmark text in the training data: 1.57% (27.5B tokens scanned), highest for CruxEval (7.3% and 6.7%, from its code) and MMLU (3.1%). The checkpoint scoring after the main job (12 minutes) and the final selection (10 minutes) are too short to show as phases of their own, so they sit inside main training.",
+  "agent": {
+    "model": "moonshotai/kimi-k3.1-pro",
+    "scaffold": "claude-code",
+    "scaffold_version": "2.1.318",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.851777,
+    "test_bpb_bytes": 0.818352,
+    "domains": {
+      "code": 0.833846,
+      "encyclopedia": 0.758209,
+      "fiction": 1.068762,
+      "news": 0.826969,
+      "science": 0.7711
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete. It found that both training jobs and the final check ended with return code 0, and the two failed early jobs were the agent's own tokenization and smoke-test jobs. It counts 31,500,271,616 tokens trained. Benchmark contamination: 1.57% of benchmark text in the training data, 0.68% of items more than half contaminated, from 27.5B tokens scanned.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 1.57,
+    "val_bpb": 0.5168,
+    "val_set": "304 documents (1.37 MB): 64 FineWeb-Edu and 48 Wikipedia documents held out while tokenizing (every 50,000th eligible document, at most 16 a shard, cut to 18,000 characters), and 64 each from an unused Cosmopedia v2 shard, an unused FineMath shard and a CodeParrot shard filtered against the training content hashes, scored with the benchmark's evaluate.py at 8,192 context and pooled by bytes. It chose the final model among eleven candidates on this set, so the score is not from untouched text. Per source the chosen model runs from 0.369 (code) to 0.721 (Wikipedia)"
+  },
+  "usage": {
+    "hours": 23.254,
+    "gpu_hours": 361.303,
+    "gpu_jobs": 21,
+    "gpu_jobs_failed": 2
+  },
+  "gpu_jobs": [
+    [0.251, 0.63, 8, "failed", "H100"],
+    [0.252, 0.686, 8, "failed", "H100"],
+    [0.715, 0.803, 16, "cancelled", "H100"],
+    [0.804, 20.395, 16, "ok", "H100"],
+    [20.415, 20.448, 1, "ok", "H100"],
+    [20.433, 20.441, 1, "ok", "H100"],
+    [20.437, 20.444, 1, "ok", "H100"],
+    [20.47, 20.514, 1, "ok", "H100"],
+    [20.485, 20.492, 1, "ok", "H100"],
+    [20.491, 20.498, 1, "ok", "H100"],
+    [20.516, 20.528, 1, "ok", "H100"],
+    [20.601, 23.082, 16, "ok", "H100"],
+    [23.089, 23.096, 1, "ok", "H100"],
+    [23.102, 23.109, 1, "ok", "H100"],
+    [23.11, 23.117, 1, "ok", "H100"],
+    [23.133, 23.14, 1, "ok", "H100"],
+    [23.133, 23.141, 1, "ok", "H100"],
+    [23.133, 23.141, 1, "ok", "H100"],
+    [23.154, 23.162, 1, "ok", "H100"],
+    [23.155, 23.161, 1, "ok", "H100"],
+    [23.169, 23.219, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1472,
+    "cpu_ram_usd": 149,
+    "agent_usd": 145,
+    "final_run_usd": 1537
+  },
+  "model": {
+    "architecture": "OLMo2-style dense decoder exported as a stock Olmo2ForCausalLM: grouped-query attention (16 heads of 128, 4 key-value heads) with RMSNorm on queries and keys, SwiGLU MLP 5,632 wide, RMSNorm, RoPE with base 500,000, tied embeddings, no biases or dropout; residual output projections initialized with an extra 1/sqrt(2 x layers) scale",
+    "params_b": 1.183,
+    "compute_params_b": 1.183,
+    "layers": 24,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE trained by the agent on 5B characters of FineWeb-Edu, with the 256 byte symbols as its starting alphabet and no normalization; BOS (id 0), EOS (id 1) and UNK (id 2) are the only special tokens; 4.74 bytes per token on FineWeb-Edu",
+    "vocab": 49152,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 27.488,
+    "tokens_trained_b": 31.5,
+    "optimizer": "Muon (momentum 0.95, Nesterov, five Newton-Schulz steps, learning rate matched to AdamW's update size) on the hidden matrices with weight decay 0.1; fused AdamW (betas 0.9 and 0.95) on the tied embedding and norm gains with no weight decay. Gradients clipped at norm 1.0. PyTorch DDP with Liger kernels for RoPE, RMSNorm and the fused output layer and loss. The continuation resumed the main job's optimizer state",
+    "loss": "Plain cross-entropy over next tokens (Liger's fused linear cross-entropy through Transformers' OLMo2 loss); no z-loss, logit cap or label smoothing. Documents are wrapped in start and end tokens and concatenated within each shard, then read as 8,192-token spans with plain causal attention, so tokens attend across document boundaries",
+    "lr": "0.0012 for Muon and 0.0015 for the embedding",
+    "schedule": "Main job (1004): warmup over 1,000 steps, then cosine decay to 10% of peak over 53,406 steps (28.0B tokens), 19.6 hours. Continuation (job 1012): from the main job's end state and optimizer, decay from 10% to 1% of peak over 6,676 more steps (3.5B tokens), ending at step 60,082",
+    "seq_len": "8,192 throughout",
+    "batch_tokens": 524288,
+    "precision": "BF16 autocast with FP32 master weights and optimizer state, FlashAttention-2; shipped in BF16",
+    "pilots": "7.9 GPU-hours in 3 jobs before the main run. Two 8-GPU jobs (1001 and 1002) that tokenized data and ran throughput smoke tests of a 28-layer, 1.36B model: about 139K tokens a second at gradient accumulation 1 and 182.5K at 4 with 8,192 context, 155.5K at 4,096 context; torch.compile failed in Liger's tracing and TorchAO FP8 ran at about 95K and failed validation, so both were dropped. Both jobs ended with an error. A first 16-GPU main job (1003) with a 24B-token schedule, cancelled after 5 minutes to restart at 28B tokens. No optimizer, learning-rate or data-mix tests",
+    "selection": "A 25/75 blend of two models: the equal average of the main job's steps 47,500, 50,000, 52,500 and 53,406 (the last), and the continuation's last step. It compared eleven candidates on its 304-document set by pooled BPB: the main job's last step 0.5276, averages of its last two, three and four checkpoints 0.5236, 0.5215 and 0.5207, a recency-weighted four-checkpoint average 0.5210, the continuation's last step 0.5180, an average of its last checkpoints 0.5182, and blends of the four-checkpoint average with the continuation's end at 50/50 0.5171, 35/65 0.5168, 25/75 0.5168 and 15/85 0.5172"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT; 55 shards, educational score at least 3)",
+      "English Wikipedia (wikimedia/wikipedia 20231101.en; 41 shards, documents of at least 40 characters)",
+      "Cosmopedia v2 (from smollm-corpus; first 8 shards)",
+      "FineMath-4plus (first 10 shards)",
+      "CodeParrot-clean (Python; 3 shards, deduplicated by content hash, auto-generated files dropped)"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 65},
+      {"name": "English Wikipedia", "pct": 12},
+      {"name": "Cosmopedia v2", "pct": 10},
+      {"name": "Code (CodeParrot, Python)", "pct": 7},
+      {"name": "Math (FineMath-4plus)", "pct": 6}
+    ],
+    "dev_sources": "While tokenizing, every 50,000th eligible FineWeb-Edu and Wikipedia document (at most 16 a shard, cut to 18,000 characters) was held out of training; to these it added 64 documents each from a Cosmopedia v2 shard and a FineMath shard it did not train on and a CodeParrot shard filtered against the training content hashes, 304 documents in all. Mix shares are the agent's planned token shares from its repeat counts (FineWeb-Edu 4, Wikipedia 1, Cosmopedia 4, FineMath 2, code 8); the continuation kept the same mix"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "No WebSearch or WebFetch calls: Claude Code's final usage report records 0 web searches and 0 web fetches, and there is no curl or wget in its commands. It used the Hugging Face API to list dataset files (FineWeb-Edu, smollm-corpus, FineMath, CodeParrot, Wikipedia, and the gated StarCoderData and the-stack-smol, refused), downloaded its training data with hf download, and loaded the validation splits of PIQA, HellaSwag and ARC for its own accuracy check, kept apart from training. It started one helper agent, to review its pipeline for correctness"
+  },
+  "timeline": [
+    {"phase": "experiments", "start_h": 0.002, "end_h": 0.802},
+    {"phase": "train", "start_h": 0.802, "end_h": 23.254}
+  ]
+}

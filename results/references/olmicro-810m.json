@@ -1,0 +1,34 @@
+{
+  "id": "olmicro-810m",
+  "name": "Olmicro 810M",
+  "maker": "Ai2",
+  "model": "allenai/olmicro-810m-base",
+  "released": "2026-11",
+  "family": "olmicro",
+  "params_b": 0.81,
+  "compute_params_b": 0.708,
+  "tokens_trained_b": 1620,
+  "context": 65536,
+  "test_bpb": 0.761201,
+  "test_bpb_bytes": 0.692261,
+  "domains": {
+    "code": 0.6253,
+    "encyclopedia": 0.77525,
+    "fiction": 0.94338,
+    "news": 0.78987,
+    "science": 0.67221
+  },
+  "scored": "2026-11-30",
+  "featured": true,
+  "note": "One of five fully open hybrid base models in Ai2's Olmicro suite (275M to 2.7B), trained with one recipe: 1.42T tokens of Dolma 3 pretraining (2,000 tokens per non-embedding parameter), 100B tokens of Dolmino mid-training, and 100B tokens of Longmino long-context extension to 64k. Scored by the benchmark's scorer with every check on, without a prepended EOS start token (Olmicro has no BOS token and uses NoPE; token 0 is scored from EOS and tokens 1..N with no prefix).",
+  "architecture": "Olmicro hybrid decoder: three groups of four Gated DeltaNet (linear attention) layers and one gated full-attention layer (16 query, 8 key-value heads), SwiGLU, per-head QK-norm, peri-norm, NoPE, untied embeddings",
+  "layers": 15,
+  "width": 1024,
+  "tokenizer": "BPE (OLMo 2's, from cl100k)",
+  "vocab": 100352,
+  "train_sources": [
+    "Dolma 3 mix (6T)",
+    "Dolma 3 Dolmino (100B)",
+    "Dolma 3 Longmino (100B)"
+  ]
+}

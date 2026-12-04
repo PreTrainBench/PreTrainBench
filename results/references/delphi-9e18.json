@@ -1,0 +1,35 @@
+{
+  "id": "delphi-9e18",
+  "name": "Delphi 550M",
+  "maker": "Marin",
+  "model": "marin-community/delphi-9e18-550Mparams-2.9Btokens",
+  "released": "2026-05",
+  "family": "delphi",
+  "params_b": 0.55,
+  "compute_params_b": 0.403,
+  "tokens_trained_b": 2.904,
+  "context": 4096,
+  "test_bpb": 1.025299,
+  "test_bpb_bytes": 1.015856,
+  "domains": {
+    "code": 1.05165,
+    "encyclopedia": 0.98294,
+    "fiction": 1.17779,
+    "news": 0.93717,
+    "science": 0.97695
+  },
+  "scored": "2026-11-23",
+  "featured": false,
+  "shown": false,
+  "note": "One of nine models in Marin's Delphi scaling suite: one recipe, each model trained to the end at its own compute budget. This is the 9 × 10¹⁸ FLOPs model by Delphi's own count; counted as the runs' compute is, without the input embedding, it comes out lower. Scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Qwen 3 decoder: full attention (9 heads), SwiGLU, QK-norm, untied embeddings",
+  "layers": 12,
+  "width": 1152,
+  "tokenizer": "BPE (Llama 3's)",
+  "vocab": 128256,
+  "train_sources": [
+    "Nemotron-CC",
+    "StarCoderData",
+    "ProofPile 2"
+  ]
+}

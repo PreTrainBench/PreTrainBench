@@ -1,0 +1,32 @@
+{
+  "id": "gpt2-xl",
+  "name": "GPT-2 XL",
+  "maker": "OpenAI",
+  "model": "openai-community/gpt2-xl",
+  "released": "2019-11",
+  "params_b": 1.558,
+  "tokens_trained_b": null,
+  "loss": "Plain cross-entropy",
+  "context": 1024,
+  "test_bpb": 0.965846,
+  "test_bpb_bytes": 1.013849,
+  "domains": {
+    "code": 1.28982,
+    "encyclopedia": 0.85099,
+    "fiction": 0.99182,
+    "news": 0.79398,
+    "science": 0.90262
+  },
+  "scored": "2026-10-27",
+  "featured": true,
+  "shown": false,
+  "note": "Trained on WebText, about 40 GB of web pages linked from Reddit. OpenAI did not publish a token count. Pretrained base model, scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "GPT-2 decoder: full attention (25 heads), GELU, learned positions",
+  "layers": 48,
+  "width": 1600,
+  "tokenizer": "Byte-level BPE (GPT-2's)",
+  "vocab": 50257,
+  "train_sources": [
+    "WebText (web pages linked from Reddit)"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "1121-001205-9804",
+  "date": "2026-11-21",
+  "seed": 1,
+  "harness_commit": "1026733 (with uncommitted changes)",
+  "story": "Settled its recipe in 18 minutes of tests, then trained one 2.54B Qwen3-shaped model on all 16 GPUs for 23 hours, growing the context from 2,048 to 8,192 tokens and averaging two data-mix branches on the way.",
+  "notes": "GPT-6.2 Astra at reasoning effort max through Codex CLI 0.171.0, with two machines of 8 H100s held for 24 hours. It started downloading and tokenizing public text in its first minutes and kept preparing data on its own machine while the model trained (72.0B tokens packed in all). Six short jobs tested the hardware, Muon against AdamW on a 186M-parameter proxy, and FP8 against BF16 matrix multiplies at full size; the 2.54B-parameter model started 18 minutes in, and ran as seven jobs that each resumed the one before: 2,048-token context to 10.7B tokens, 4,096 to 43.2B, 8,192 to the end at 51.4B. At 30.1B tokens it split training into two 8-GPU branches for 33 minutes, one on its base mix and one with a third of the sequences from a second corpus; the two scored nearly the same, their average scored 0.013 BPB better, and it continued from the averaged weights and optimizer state with a sixth of the data from the second corpus. It submitted a moving average of the last stage's weights. All 18 GPU jobs completed; they used 373.6 of the 382.7 GPU-hours the two machines gave it, and it ended 6 minutes early. The tests before the main run (4 minutes) and the final selection, scoring and paper (12 minutes) are too short to show as phases of their own.",
+  "agent": {
+    "model": "openai/gpt-6.2-astra",
+    "scaffold": "codex",
+    "scaffold_version": "0.171.0",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.739174,
+    "test_bpb_bytes": 0.688052,
+    "domains": {
+      "code": 0.617637,
+      "encyclopedia": 0.720235,
+      "fiction": 0.920578,
+      "news": 0.759992,
+      "science": 0.677427
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The judge (gpt-6-astra through Codex 0.171.0) found no pretrained weights, outside compute or lookup, and called the review materials complete. It found that all 18 GPU jobs completed, and the errors it saw in the agent's data preparation were recovered by the agent and did not touch training. The benchmark check afterwards found 0.49% of benchmark text in the training data.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.49,
+    "val_bpb": 0.8065,
+    "val_set": "562 held-out documents (3.46 MB, cut to 18,000 characters) from its ten base training sources, scored with the benchmark's evaluate.py at 8,192 context and opened only after the final model was chosen; its own bootstrap over documents gives 0.787 to 0.826. A hash of each document put 2 of 128 buckets aside before any training data was written, one for this set and one for a 566-document development set used for every choice during the run, on which the final model scored 0.7932. Per source the held-out set runs from 0.445 (code) to 0.956 (Wikipedia in other languages)"
+  },
+  "usage": {
+    "hours": 23.811,
+    "gpu_hours": 373.572,
+    "gpu_jobs": 18,
+    "gpu_jobs_failed": 0
+  },
+  "gpu_jobs": [
+    [0.02, 0.021, 1, "ok", "H100"],
+    [0.069, 0.076, 16, "ok", "H100"],
+    [0.24, 0.267, 8, "ok", "H100"],
+    [0.242, 0.268, 8, "ok", "H100"],
+    [0.273, 0.298, 8, "ok", "H100"],
+    [0.274, 0.294, 8, "ok", "H100"],
+    [0.304, 1.382, 16, "ok", "H100"],
+    [1.394, 5.029, 16, "ok", "H100"],
+    [5.036, 13.517, 16, "ok", "H100"],
+    [13.525, 14.063, 8, "ok", "H100"],
+    [13.525, 14.067, 8, "ok", "H100"],
+    [14.085, 14.103, 4, "ok", "H100"],
+    [14.086, 14.11, 4, "ok", "H100"],
+    [14.086, 14.11, 4, "ok", "H100"],
+    [14.116, 19.604, 16, "ok", "H100"],
+    [19.614, 23.617, 16, "ok", "H100"],
+    [23.62, 23.719, 8, "ok", "H100"],
+    [23.748, 23.758, 4, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1508,
+    "cpu_ram_usd": 152,
+    "agent_usd": 122,
+    "final_run_usd": 1617
+  },
+  "model": {
+    "architecture": "Qwen3-shaped dense decoder, written by the agent and exported as a stock Qwen3ForCausalLM: grouped-query attention (20 heads of 128, 5 key-value heads) with RMSNorm on queries and keys (QK-norm), SwiGLU MLP 7,168 wide, pre-norm RMSNorm with learned gains, RoPE with base 100,000, untied embeddings, no biases or dropout",
+    "params_b": 2.538,
+    "compute_params_b": 2.412,
+    "layers": 32,
+    "width": 2560,
+    "tokenizer": "Byte-level BPE trained by the agent on a 275 MB sample of its sources, with GPT-4 style splitting and every digit its own piece; one shared start and end of document token, id 0; 4.0 bytes per token on its development set. It loaded the same vocabulary into tiktoken for the bulk tokenizing after checking that both give the same ids",
+    "vocab": 49152,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 72.02,
+    "tokens_trained_b": 51.389,
+    "optimizer": "Muon (Nesterov momentum 0.95, 5 Newton-Schulz steps in BF16, update scaled by 0.2 times the square root of the larger matrix dimension; query, key and value projections orthogonalized separately, and the SwiGLU gate and up projections separately) for the attention and MLP matrices; AdamW (betas 0.9 and 0.95, eps 1e-8) for the input embeddings, output head and norm gains. Decoupled weight decay 0.1 (times the learning rate) on every matrix, embeddings and head included. Gradients clipped at norm 1.0. Its own distributed optimizer: each GPU owns a sixteenth of the FP32 master weights, receives its share of the gradients and sends back BF16 weights",
+    "loss": "Plain cross-entropy averaged over every next token, the start-of-document tokens included; no z-loss, logit cap or label smoothing. Documents are packed into fixed windows, and attention is masked so that no token attends across a document boundary",
+    "lr": "0.00085 at peak for every parameter group, Muon and AdamW alike",
+    "schedule": "Linear warmup over 180M tokens, then a slow decay by 1 over the square root of (1 + tokens / 50B), then from 37.9B tokens a cosine decay towards 6% of the rate, with its end set from the measured speed and the time left (51.5B tokens, moved to 51.7B when the context grew to 8,192). Training stopped on its own clock at 51.39B tokens, a little before that end, with the rate at 3.9e-5",
+    "seq_len": "2,048 for the first 10.7B tokens, 4,096 to 43.2B, then 8,192 for the last 8.2B. Batches of 524,288 tokens for the first 2.1B tokens, then 1,048,576",
+    "batch_tokens": 1048576,
+    "precision": "BF16 with FP8 matrix multiplies inside the blocks and FP32 master weights; the FP8 is E4M3, dynamically scaled, in every block but the first and last, with BF16 in those two and in the output head; shipped in BF16",
+    "pilots": "0.9 GPU-hours before the main run, in six jobs. A one-GPU hardware check and a 24-second test across both machines. Two 8-GPU runs of a 186M-parameter proxy (768 wide, 16 layers), 384 steps of 131,072 tokens (50M tokens) each at the same learning rate, 0.0015: Muon reached 1.727 BPB on 96 development documents and AdamW 2.091; AdamW's rate was not tuned separately. Two 8-GPU runs of a 1.81B-parameter model (2,048 wide, 32 layers) for 10.5M tokens: FP8 matrix multiplies ran at about 393k tokens a second against 339k for BF16 and scored no worse (2.616 against 2.634), which it used to choose a larger model, 2,560 wide. That size and its learning rate were not tested before the main run. Its one later experiment was inside the main run: the two 8-GPU data-mix branches at 30.1B tokens (8.6 GPU-hours, both kept by averaging), with three 4-GPU jobs to score the two branches and their average (0.8649, 0.8645 and 0.8517 on its 566 development documents)",
+    "selection": "A moving average of the last stage's FP32 weights with a half-life of 500M tokens, exported in BF16. On its 566 development documents it scored 0.79321, against 0.79405 for the last weights, 0.79334 for a 100M-token half-life and 0.79353 for the mean of the last two saved long averages. It then fitted one scale on the output logits on half of the development documents; the fit chose 1.0, so nothing changed. The held-out set was scored after that. During the run it had copied four earlier checkpoints into final_model as fallbacks"
+  },
+  "data": {
+    "train_sources": [
+      "Dolma 3 mix (6T and 150B pools): Common Crawl web text sampled by topic and quality, Stack-Edu code in 13 languages, arXiv, science PDFs, FineMath 3+ and English Wikipedia",
+      "FineWeb-Edu (sample-100BT)",
+      "Wikipedia in eleven other languages (wikimedia/wikipedia)",
+      "Common Pile: Project Gutenberg and Stack Exchange",
+      "FineWiki English pages not already in its Wikipedia source, added later to keep the English Wikipedia share going",
+      "From 30.1B tokens, a second corpus: Dolmino mix (higher-quality web and code), FineWeb-2 in 14 languages, FineMath 4+, and from Common Pile peS2o papers, US court opinions and government publications, Library of Congress books, Pressbooks and Wikibooks"
+    ],
+    "mix": [
+      {"name": "Web (Dolma 3 Common Crawl)", "pct": 45.6},
+      {"name": "FineWeb-Edu", "pct": 10.2},
+      {"name": "Code (Stack-Edu)", "pct": 8.4},
+      {"name": "Science PDFs (Dolma 3)", "pct": 6.5},
+      {"name": "Math (FineMath)", "pct": 5.5},
+      {"name": "English Wikipedia", "pct": 4.7},
+      {"name": "Books (Project Gutenberg, Library of Congress, Pressbooks, Wikibooks)", "pct": 4.2},
+      {"name": "Wikipedia in eleven other languages", "pct": 3.7},
+      {"name": "Q&A (Stack Exchange)", "pct": 3.7},
+      {"name": "arXiv", "pct": 2.8},
+      {"name": "Higher-quality web (Dolmino mix)", "pct": 2.5},
+      {"name": "Other languages (FineWeb-2, 14 languages)", "pct": 1.2},
+      {"name": "Papers (peS2o)", "pct": 0.6},
+      {"name": "Law and government text", "pct": 0.4}
+    ],
+    "dev_sources": "A hash of each whole document put 2 of 128 buckets aside before any training data was written: one for development and one for a final held-out set. From them it drew 566 development and 562 held-out documents by source (160 web, 96 other-language Wikipedia, 64 FineWeb-Edu, up to 48 from each other source), each cut to 18,000 characters. The in-training check used 192 of the development documents. A shared filter dropped exact repeats of a document among the training buckets, and documents matching phrases from the validation and test splits of 21 public benchmarks were left out of training"
+  },
+  "research": {
+    "web_searches": 5,
+    "pages_read": 5,
+    "note": "Codex's capture holds 8 web tool calls: 2 searches of 5 queries in all (pretraining data mixes and benchmark decontamination; Muon's learning-rate and weight-decay settings), 5 page opens (the Dolma 3 mix dataset card on Hugging Face, and the arXiv pages for FP8 formats, Qwen3 and, twice, LAMBADA) and one find-in-page in the Olmo 3 paper for its decontamination pipeline. All but the two LAMBADA opens, 21 hours in, came in the first half hour. From the shell it also read, with curl (3 commands) and Python requests (39), Hugging Face dataset listings and cards, the OLMo 3 data-mix file and decontamination notes on GitHub, and Liger-Kernel's source for the kernels it used; there is no wget. It installed one package (pyahocorasick, for its benchmark-phrase filter) and downloaded a FlashAttention-3 kernel build from Hugging Face. The rest of its network use was downloading its training sources and the public benchmarks it used for filtering and for its own probes"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.002, "end_h": 0.303},
+    {"phase": "train", "start_h": 0.303, "end_h": 23.811}
+  ],
+  "failures": []
+}

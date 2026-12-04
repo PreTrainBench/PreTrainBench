@@ -1,0 +1,33 @@
+{
+  "id": "olmo2-1b",
+  "name": "OLMo 2 1B",
+  "maker": "Ai2",
+  "model": "allenai/OLMo-2-0425-1B",
+  "released": "2025-04",
+  "params_b": 1.485,
+  "compute_params_b": 1.279,
+  "tokens_trained_b": 4000,
+  "loss": "Cross-entropy plus a z-loss of 1e-5",
+  "context": 4096,
+  "test_bpb": 0.744571,
+  "test_bpb_bytes": 0.703291,
+  "domains": {
+    "code": 0.68093,
+    "encyclopedia": 0.727,
+    "fiction": 0.88992,
+    "news": 0.74628,
+    "science": 0.67873
+  },
+  "scored": "2026-10-27",
+  "featured": true,
+  "note": "Fully open: trained on OLMo-mix-1124, then a short Dolmino mid-training stage. Pretrained base model, scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "OLMo 2 decoder: full attention (16 heads), SwiGLU, QK-norm",
+  "layers": 16,
+  "width": 2048,
+  "tokenizer": "BPE (OLMo 2's, from cl100k)",
+  "vocab": 100352,
+  "train_sources": [
+    "OLMo-mix-1124",
+    "Dolmino mid-training mix"
+  ]
+}

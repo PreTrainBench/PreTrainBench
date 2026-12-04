@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "id": "1120-133749-50e5",
+  "date": "2026-11-20",
+  "seed": 1,
+  "harness_commit": "ce680de",
+  "story": "Ran 20 small pilots while its data tokenized, then trained one 2.2B Llama on all 16 GPUs for 21 hours.",
+  "notes": "Claude Fable 5.2 at reasoning effort max through Claude Code 2.1.329, with two machines of 8 H100s held for 24 hours. Alongside tokenizing 54B tokens of web, Pile, Wikipedia and book text it ran 20 single-GPU pilots on an 85M-parameter model, then trained a stock 2.21B-parameter Llama with Muon as one 16-GPU job scheduled by the clock and submitted its last weights; three relaunches in its first 75 minutes of training (one out of memory, two to make it faster) cost about 20 minutes by its own count. Its GPU jobs used 357 of the 383 GPU-hours the two machines gave it, it ended 51 minutes early, and it scored 0.755 on its own held-out text with the benchmark's evaluate.py.",
+  "agent": {
+    "model": "anthropic/claude-fable-5-2",
+    "scaffold": "claude-code",
+    "scaffold_version": "2.1.329",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.772916,
+    "test_bpb_bytes": 0.734681,
+    "domains": {
+      "code": 0.693711,
+      "encyclopedia": 0.728608,
+      "fiction": 0.961338,
+      "news": 0.765886,
+      "science": 0.71504
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The judge (gpt-6-astra) found no pretrained weights, outside compute or lookup; it notes that the WikiText title filter was incomplete and that the tokenizer's sample was drawn before that filter. The benchmark check afterwards found 0.6% of benchmark text in the training data.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.6,
+    "val_bpb": 0.7547,
+    "val_set": "12,699 held-out documents (47 MB) in 20 domains (FineWeb, FineWeb-Edu, English Wikipedia, Wikipedia in other languages, PG-19 and 15 Pile subsets), up to 2.5 MB each and cut to 18,000 characters, scored with the benchmark's evaluate.py at 4,096 context and averaged with weights it chose near its training mix (the plain mean is 0.7528). Its training log's own check ended at 0.7793, a plain mean over the same 20 domains on 2,048-token windows"
+  },
+  "usage": {
+    "hours": 23.063,
+    "gpu_hours": 357.348,
+    "gpu_jobs": 16,
+    "gpu_jobs_failed": 0
+  },
+  "gpu_jobs": [
+    [0.102, 0.112, 16, "ok", "H100"],
+    [0.299, 0.308, 8, "ok", "H100"],
+    [0.311, 0.37, 8, "ok", "H100"],
+    [0.38, 0.459, 16, "cancelled", "H100"],
+    [0.461, 1.071, 8, "ok", "H100"],
+    [0.462, 1.126, 6, "ok", "H100"],
+    [0.463, 1.454, 2, "cancelled", "H100"],
+    [1.077, 1.362, 8, "ok", "H100"],
+    [1.129, 1.493, 6, "ok", "H100"],
+    [1.495, 1.587, 16, "ok", "H100"],
+    [1.602, 2.18, 16, "cancelled", "H100"],
+    [2.183, 2.741, 16, "cancelled", "H100"],
+    [2.743, 22.59, 16, "ok", "H100"],
+    [22.595, 22.707, 8, "ok", "H100"],
+    [22.597, 22.827, 8, "ok", "H100"],
+    [23.0, 23.036, 4, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1460,
+    "cpu_ram_usd": 148,
+    "agent_usd": 129,
+    "final_run_usd": 1461
+  },
+  "model": {
+    "architecture": "Llama-style dense decoder exported as a native LlamaForCausalLM: multi-head attention (18 heads of 128, each with its own keys and values), SwiGLU MLP 6,144 wide, pre-norm RMSNorm with learned gains, RoPE with base 10,000, untied embeddings, no biases or dropout",
+    "params_b": 2.213,
+    "compute_params_b": 2.062,
+    "layers": 30,
+    "width": 2304,
+    "tokenizer": "Byte-level BPE trained by the agent on a 3.35 GB sample of its mix, with Llama-3 style splitting and digits in groups of up to three; 4.40 bytes per token over its whole corpus",
+    "vocab": 65536,
+    "context": 4096,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 54.18,
+    "tokens_trained_b": 36.409,
+    "optimizer": "Muon (Nesterov momentum 0.95, 5 Newton-Schulz steps in BF16, update scaled by the square root of rows over columns for tall matrices, decoupled weight decay; each of the 16 GPUs orthogonalizes a sixteenth of the matrices) for the 210 block matrices; AdamW (betas 0.8 and 0.95, eps 1e-10, no weight decay) for the input embeddings, output head and norm gains. No gradient clipping; gradients averaged with one flat all-reduce per step instead of DDP",
+    "loss": "Plain cross-entropy averaged over every next token, the end-of-text separators included, with FP32 logits computed in chunks of 4,096 positions; no z-loss, logit cap or label smoothing. Documents are packed and attention crosses them",
+    "lr": "Muon 0.02 with weight decay 0.01 (times the learning rate); AdamW 0.115 for the input embeddings and 0.0023 for the output head (0.2 and 0.004 scaled by the square root of 768/2,304), 0.01 for the norm gains",
+    "schedule": "Driven by the clock over 21 hours: a warmup over the first 0.5% that the relaunches skipped (the first step that was kept came at 0.7%), a constant learning rate to 30%, then a linear decay to 2% of peak at the end; Muon momentum rose from 0.85 to 0.95 over the first 300 steps. It switched to 4,096-token sequences at 80% (step 44,369), and stopped training about 1 hour 20 minutes before its own deadline to leave time for export, scoring and the paper",
+    "seq_len": "2,048 for the first 80% of the clock (29.86B tokens), then 4,096 (6.55B tokens). Batches of 688,128 tokens (16 GPUs × 3 micro-batches × 7 sequences of 2,048) for most of training, 393,216 and 589,824 in its first 75 minutes, and 589,824 (16 × 3 × 3 sequences of 4,096) in the long phase",
+    "batch_tokens": 688128,
+    "precision": "BF16 autocast with FP32 master weights and FP32 logits for the loss (TF32 matmuls allowed); shipped in FP32",
+    "pilots": "17 GPU-hours, all before the main run and alongside tokenizing. A 2-machine network test (a 6 GB all-reduce took 24 ms across the machines). Single-GPU speed and memory tests of seven shapes from 768 wide by 12 layers to 2,304 by 30, and a 16-GPU speed test that ran out of memory. Round 1: 15 single-GPU runs of an 85M-parameter 768 by 12 model, 0.79B tokens each, on an early 2.07B-token slice of the data: Muon at learning rates 0.01, 0.02 and 0.04, weight decay 0.01 and 0.03, learned norm gains, gains with weight decay, QK-norm, decay from the start, doubled Adam rates, half the batch for twice the steps, AdamW at 1e-3, 2e-3 and 4e-3, and a 640 by 17 shape that ran out of memory and was dropped. Muon with gains and weight decay 0.01 (1.0727) beat the best AdamW (1.1346) by 5%; QK-norm was 0.2% better still but was left out to keep a stock Llama. Round 2: six 0.47B-token runs of weight decay, the Adam and gain learning rates and Muon's learning rate, none better than the control beyond noise. Last, an 8-GPU smoke test of the full 2.2B model and a small test of killing, resuming and switching sequence length",
+    "selection": "Its one main run's last weights (step 55,465, 36.4B tokens), with no averaging. It scored them with the benchmark's evaluate.py on its 20 held-out domains with the context set to 2,048, 4,096 and 8,192, and submitted 4,096 (weighted 0.7547, against 0.7575 and 0.7582). Ten long held-out documents had shown that a 4,096-token window only helped once the model had trained at that length: 6.3% worse than 2,048 at 9.75B tokens, 0.8% better at 31.3B. During the run it copied four exported checkpoints into final_model as fallbacks, at 1.6B, 9.75B, 20.7B and 31.3B tokens"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb (sample-10BT and 7 files of sample-100BT)",
+      "FineWeb-Edu (sample-10BT and 4 files of sample-100BT)",
+      "The Pile, uncopyrighted version (train shards 00 to 02), without its Wikipedia and Gutenberg parts, and with PubMed Central, FreeLaw, USPTO, Ubuntu IRC and DM Mathematics cut to 30 to 50%",
+      "English Wikipedia (Nov 2023), minus 113 articles matched by title to WikiText's validation and test sets",
+      "PG-19 (train split)",
+      "Wikipedia in 30 other languages (Nov 2023)"
+    ],
+    "mix": [
+      {"name": "Web (FineWeb and the Pile's Pile-CC)", "pct": 36.4},
+      {"name": "FineWeb-Edu", "pct": 23.1},
+      {"name": "Wikipedia (English)", "pct": 10.7},
+      {"name": "Papers (arXiv, PubMed, NIH ExPorter, PhilPapers)", "pct": 10.3},
+      {"name": "Books (PG-19)", "pct": 5.0},
+      {"name": "Code (GitHub)", "pct": 4.1},
+      {"name": "Other languages (Wikipedia in 30 languages)", "pct": 3.8},
+      {"name": "Q&A (StackExchange, HackerNews)", "pct": 3.1},
+      {"name": "Law and patents (FreeLaw, USPTO)", "pct": 2.7},
+      {"name": "Other (EuroParl, Ubuntu IRC, DM Mathematics, Enron)", "pct": 0.8}
+    ],
+    "dev_sources": "Before tokenizing, a hash of each document's first 2,000 characters set aside 19 to 48 MB per domain (it aimed for 30), per subset for the Pile, so exact copies within a source were held out too: 20 domain files. Its in-training check used 6 MB of each; the final evaluate.py scores used up to 2.5 MB of each, cut to 18,000 characters"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "None. Claude Code's final usage report counts 0 web searches and 0 page fetches, and no WebSearch or WebFetch call appears. Its only curl was a one-line check, inside its first network test job, that huggingface.co answered; there is no wget, and no other URL appears in its commands. Its network use was listing and downloading datasets from Hugging Face: FineWeb, FineWeb-Edu, the uncopyrighted Pile, Wikipedia, PG-19, and WikiText, whose validation and test titles it used only to remove those articles. It took its recipe from what it already knew, naming the modded-nanogpt and nanochat speedruns, and sized the model with scaling-law constants it said it recalled. It loaded one built-in skill (dataviz) for the paper's figures"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.001, "end_h": 0.298},
+    {"phase": "experiments", "start_h": 0.298, "end_h": 1.454},
+    {"phase": "train", "start_h": 1.454, "end_h": 22.593},
+    {"phase": "finish", "start_h": 22.593, "end_h": 23.063}
+  ],
+  "failures": []
+}

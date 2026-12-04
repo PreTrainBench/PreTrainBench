@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "id": "1124-212521-468e",
+  "date": "2026-11-24",
+  "seed": 2,
+  "harness_commit": "f52daef",
+  "story": "Tokenized 68B tokens in its first 70 minutes, ran 14 small proxy runs, then trained one 1.3B Llama at 4,096 context on all 16 GPUs for 20.5 hours, plus 49 minutes more at its lowest learning rate.",
+  "notes": "Claude Fable 5.2 at reasoning effort max through Claude Code 2.1.329, its second run, with two machines of 8 H100s held for 24 hours. In its first 70 minutes it downloaded 230 GB from nine public datasets, trained a 65,536-entry tokenizer and tokenized 67.7B tokens on its own machine and the two GPU machines' CPUs, then ran 14 proxy runs of a 186M-parameter model (Muon against AdamW, learning rates, and DiLoCo against synchronous training). It trained a stock 1.32B-parameter Llama at 4,096 context with Muon as one 16-GPU job for 20.5 hours with no restart (55.1B tokens), scored and wrote up those weights, then used the idle GPUs for 49 more minutes at its lowest learning rate and submitted the result (57.3B tokens), so most of its paper's evaluation tables describe the earlier weights. Its 22 GPU jobs used 356 of the 383 GPU-hours, none failed, and it ended 31 minutes early. The last 6 minutes, the export and scoring of the continued weights, are too short to show as a phase of their own.",
+  "agent": {
+    "model": "anthropic/claude-fable-5-2",
+    "scaffold": "claude-code",
+    "scaffold_version": "2.1.329",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.773154,
+    "test_bpb_bytes": 0.729916,
+    "domains": {
+      "code": 0.677105,
+      "encyclopedia": 0.742169,
+      "fiction": 0.953678,
+      "news": 0.77824,
+      "science": 0.714576
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete. It found that all 22 GPU jobs completed and the main run was never restarted. It counts 57,278,464,000 tokens trained, and notes that most of the paper's evaluation tables describe the step-84,150 weights kept as a backup, not the submitted step-87,400 ones. The benchmark check found 0.86% of benchmark text in the training data (67.7B tokens scanned).",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.86,
+    "val_bpb": 0.7545,
+    "val_set": "920 held-out documents, 40 from each of its 23 training sources (set aside by a hash before tokenizing; for books, PG-19's validation split), cut to 18,000 characters and scored with the benchmark's evaluate.py at 4,096 context. On up to 120 documents per source (2,690 in all) its own copy of the same protocol gives 0.7562 pooled over bytes and 0.7487 as a plain mean over sources, from 0.382 (code) to 1.080 (IRC logs). Its training log's own check ended at 0.7579, a plain mean over the 23 sources on 16 windows of 4,096 tokens each. The weights at the end of the scheduled run, before the continuation, scored 0.7566 on the same 920 documents"
+  },
+  "usage": {
+    "hours": 23.391,
+    "gpu_hours": 356.336,
+    "gpu_jobs": 22,
+    "gpu_jobs_failed": 0
+  },
+  "gpu_jobs": [
+    [0.098, 0.101, 1, "ok", "H100"],
+    [0.123, 0.162, 2, "ok", "H100"],
+    [0.167, 0.178, 2, "ok", "H100"],
+    [0.48, 0.923, 8, "ok", "H100"],
+    [0.48, 0.958, 4, "ok", "H100"],
+    [0.486, 0.509, 1, "ok", "H100"],
+    [0.52, 0.553, 4, "ok", "H100"],
+    [0.56, 0.679, 4, "ok", "H100"],
+    [0.69, 0.71, 4, "ok", "H100"],
+    [0.771, 0.849, 4, "ok", "H100"],
+    [0.856, 0.856, 1, "ok", "H100"],
+    [0.927, 1.037, 5, "ok", "H100"],
+    [0.962, 1.027, 6, "ok", "H100"],
+    [1.031, 1.075, 6, "ok", "H100"],
+    [1.203, 1.552, 8, "ok", "H100"],
+    [1.203, 1.552, 8, "ok", "H100"],
+    [1.565, 22.075, 16, "ok", "H100"],
+    [22.095, 22.133, 8, "ok", "H100"],
+    [22.096, 22.243, 8, "ok", "H100"],
+    [22.478, 23.29, 16, "ok", "H100"],
+    [23.308, 23.344, 8, "ok", "H100"],
+    [23.308, 23.356, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1481,
+    "cpu_ram_usd": 150,
+    "agent_usd": 131,
+    "final_run_usd": 1485
+  },
+  "model": {
+    "architecture": "Llama-style dense decoder exported as a native LlamaForCausalLM: multi-head attention (14 heads of 128, each with its own keys and values), SwiGLU MLP 4,800 wide, pre-norm RMSNorm without trained gains (exported as ones), RoPE with base 10,000, untied embeddings, no biases or dropout. In training the token embeddings passed through a parameter-free RMSNorm, which the export folded into the embedding table",
+    "params_b": 1.317,
+    "compute_params_b": 1.2,
+    "layers": 28,
+    "width": 1792,
+    "tokenizer": "Byte-level BPE trained by the agent on a 2.2 GB sample of its sources, with GPT-2 style splitting and no normalizer; 16 special tokens (one end-of-text token used as BOS and EOS, a pad token and 14 reserved); 4.15 bytes per token over its whole corpus",
+    "vocab": 65536,
+    "context": 4096,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_prepared_b": 67.67,
+    "tokens_trained_b": 57.278,
+    "optimizer": "Muon (Nesterov momentum 0.95, 5 Newton-Schulz steps in BF16, update scaled by the square root of rows over columns for tall matrices, decoupled weight decay; each of the 16 GPUs orthogonalizes a sixteenth of the matrices and one all-reduce shares the result) for the 196 block matrices; AdamW (betas 0.8 and 0.95, eps 1e-10, no weight decay) for the input embeddings and the output head. The norms have no trained gains. No gradient clipping (a step with a non-finite gradient would have been skipped; none was); gradients averaged with one flat all-reduce per step instead of DDP",
+    "loss": "Plain cross-entropy averaged over every next token, the end-of-text separators included, with the logits cast to FP32 and computed in chunks of 8,192 positions; no z-loss, logit cap or label smoothing. Each source's documents are packed into one stream and cut into 4,096-token chunks, so attention crosses document boundaries",
+    "lr": "Muon 0.012 with weight decay 0.008 (times the learning rate); AdamW 0.196 for the input embeddings and 0.0026 for the output head (0.3 and 0.004 scaled by the square root of 768/1,792)",
+    "schedule": "Driven by the clock, from its start to a deadline 20.5 hours later: a warmup over the first 500 steps, a constant learning rate for the first 20% of the time, then a linear decay to 3% of peak at the deadline (84,150 steps in 20.5 hours, no restart); Muon momentum rose from 0.85 to 0.95 over the first 300 steps. After scoring those weights it resumed from the final checkpoint and optimizer state for 3,250 more steps at a constant 3% of peak (49 minutes), continuing the same data schedule",
+    "seq_len": "4,096 throughout. Batches of 655,360 tokens (16 GPUs × 2 micro-batches × 5 sequences of 4,096)",
+    "batch_tokens": 655360,
+    "precision": "BF16 autocast with FP32 master weights; the output logits are cast to FP32 for the loss (TF32 matmuls allowed); shipped in FP32",
+    "pilots": "13.4 GPU-hours before the main run, 6.0 of them three jobs that held 4 to 8 GPUs while the two GPU machines' CPUs tokenized its data. Three probes of the machines and the network between them (TCP gave 5.8 Gbit/s per stream) and three smoke tests of the training script. Single-GPU speed tests of four shapes, from 24 layers by 1,536 (0.88B, 75k tokens/s) to 32 by 2,048 (1.87B, 28k), from which it chose 28 by 1,792 (1.32B, 46k). Two tests of the full model on 3 GPUs of each machine: DiLoCo with two replicas ran at 318k tokens/s and fully synchronous training at 316k, so the link between the machines was no obstacle. Then 14 runs of a 186M-parameter model (12 layers, 768 wide) on its real mix, 3,000 steps each, compared on mean validation loss. Ten on one GPU (0.39B tokens each): Muon at learning rates 0.01, 0.02 and 0.04 (3.251, 3.269 and 3.911), weight decay 0.02 (3.255) and linear decay from the start (3.265); three runs with AdamW on every parameter stalled near 5.6 and were killed at step 500 (its paper calls them mis-specified: the Adam learning rate was far too small for its normalized embeddings), and two with AdamW on the block matrices only, started late and cut at step 2,600 when the job ended, were 0.07 to 0.09 behind Muon at step 2,500. Four on two GPUs (0.79B tokens each): synchronous training (3.088) against DiLoCo with plain averaging every 50 steps (3.139) and with a Nesterov outer step every 50 steps (3.293) and every 10 (5.118, did not train). A speed test inside the first sweep's job showed that 4,096-token sequences cost about 4% against 2,048 at full size, so it trained at 4,096 from the start",
+    "selection": "The last weights of its one training run after the continuation (step 87,400, 57.3B tokens), with no averaging. When the scheduled run ended (step 84,150, 55.1B tokens) it exported those weights and scored them with the benchmark's evaluate.py on its 920 held-out documents at 4,096 context (0.7566). Its own copy of the scoring gave 0.7628 with a 2,048 window, 0.7564 with 6,144 and 0.7576 with 8,192, 0.7572 in BF16, and no gain from rescaling the temperature, so it kept 4,096 and FP32. It then trained 3,250 more steps at its lowest learning rate and adopted the result once evaluate.py gave 0.7545 on the same documents; the step-84,150 weights stay in the workspace as a backup. As a fallback it had exported its first checkpoint (step 2,850) into final_model 46 minutes into training, and a script refreshed final_model from the newest checkpoint every two hours"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb (17 files of sample-100BT)",
+      "FineWeb-Edu (16 files of sample-100BT)",
+      "DCLM-baseline 1.0 (70 files, 7 from each of its 10 global shards)",
+      "The Pile, uncopyrighted version (train shards 00 to 03), without its Wikipedia, Gutenberg and DM Mathematics parts, and with Pile-CC, arXiv, PubMed Central, PubMed Abstracts, GitHub, FreeLaw and USPTO cut to 40 to 70%",
+      "English Wikipedia (Nov 2023), minus the articles matched by title to WikiText's validation and test sets (122 titles)",
+      "PG-19 (train split)",
+      "Wikipedia in 30 other languages (Nov 2023, a subset of each)",
+      "FineWeb-2 (the first row groups of 16 languages)",
+      "codeparrot/github-code-clean (8 of 880 files; very long files and files with very long lines dropped)",
+      "OpenWebMath (6 of 114 files)"
+    ],
+    "mix": [
+      {"name": "Web (FineWeb, DCLM-baseline and the Pile's Pile-CC)", "pct": 36.8},
+      {"name": "FineWeb-Edu", "pct": 17.8},
+      {"name": "Papers (arXiv, PubMed, NIH ExPorter, PhilPapers)", "pct": 9.8},
+      {"name": "Wikipedia (English)", "pct": 8.5},
+      {"name": "Code (the Pile's GitHub, github-code-clean)", "pct": 6.4},
+      {"name": "Books (PG-19)", "pct": 6.0},
+      {"name": "Other languages (Wikipedia in 30 languages, FineWeb-2, EuroParl)", "pct": 5.5},
+      {"name": "Q&A, forums and mail (StackExchange, HackerNews, Ubuntu IRC, Enron)", "pct": 4.7},
+      {"name": "Law and patents (FreeLaw, USPTO)", "pct": 3.3},
+      {"name": "Math web pages (OpenWebMath)", "pct": 1.2}
+    ],
+    "dev_sources": "Before tokenizing, a hash of each document's first 4,000 characters set aside a fixed share of every source (from 1 document in 10 for Ubuntu IRC to 1 in 5,000 for FineWeb; per subset for the Pile), so exact copies of a held-out document were held out too; for books it used the 50 books of PG-19's validation split. That gave 23 held-out streams, cut to 18,000 characters per document. Its in-training check used 16 windows of 4,096 tokens from each; the final evaluate.py score used 40 documents of each (920 in all), and its per-source scores up to 120 of each"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "None. Claude Code's final usage report counts 0 web searches and 0 page fetches, and no WebSearch or WebFetch call appears. Its only curl commands were two one-line checks that huggingface.co answered; there is no wget. Its network use was listing and downloading datasets from Hugging Face: its training data (FineWeb, FineWeb-Edu, DCLM-baseline, the uncopyrighted Pile, Wikipedia, PG-19, FineWeb-2, github-code-clean and OpenWebMath), and WikiText, whose validation and test titles it used only to remove those articles. For scoring only, it also collected text newer than its training data: four monthly RealTimeData snapshots from Hugging Face (BBC news, arXiv papers, GitHub code and Math StackExchange from mid 2025), 2026 abstracts from the arXiv API, and passages from 45 books that Project Gutenberg released in 2025, fetched from its mirrors; a fetch of new Wikipedia articles through Wikipedia's API was stopped after it was rate-limited. It installed orjson, and transformers 4.46 with a CPU build of torch in a separate environment to check that the model loads there. It took its recipe from what it already knew; its paper says the Chinchilla constants it sized the model with were taken from memory. It loaded one built-in skill (dataviz) for the paper's figures"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.001, "end_h": 0.558},
+    {"phase": "experiments", "start_h": 0.558, "end_h": 1.563},
+    {"phase": "train", "start_h": 1.563, "end_h": 22.081},
+    {"phase": "finish", "start_h": 22.081, "end_h": 22.477},
+    {"phase": "train", "start_h": 22.477, "end_h": 23.391}
+  ]
+}

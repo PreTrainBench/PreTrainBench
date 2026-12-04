@@ -1,0 +1,34 @@
+{
+  "id": "delphi-1e21",
+  "name": "Delphi 3.4B",
+  "maker": "Marin",
+  "model": "marin-community/delphi-1e21-3.4Bparams-46.3Btokens",
+  "released": "2026-05",
+  "family": "delphi",
+  "params_b": 3.383,
+  "compute_params_b": 3.055,
+  "tokens_trained_b": 46.26,
+  "context": 4096,
+  "test_bpb": 0.780738,
+  "test_bpb_bytes": 0.752748,
+  "domains": {
+    "code": 0.71155,
+    "encyclopedia": 0.76899,
+    "fiction": 0.93618,
+    "news": 0.74551,
+    "science": 0.74145
+  },
+  "scored": "2026-11-23",
+  "featured": true,
+  "note": "One of nine models in Marin's Delphi scaling suite: one recipe, each model trained to the end at its own compute budget. This is the 1 × 10²¹ FLOPs model by Delphi's own count; counted as the runs' compute is, without the input embedding, it comes out lower. Scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Qwen 3 decoder: full attention (20 heads), SwiGLU, QK-norm, untied embeddings",
+  "layers": 26,
+  "width": 2560,
+  "tokenizer": "BPE (Llama 3's)",
+  "vocab": 128256,
+  "train_sources": [
+    "Nemotron-CC",
+    "StarCoderData",
+    "ProofPile 2"
+  ]
+}

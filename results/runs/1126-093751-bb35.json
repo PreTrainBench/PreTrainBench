@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "id": "1126-093751-bb35",
+  "date": "2026-11-26",
+  "seed": 3,
+  "harness_commit": "377d883",
+  "story": "Trained a 1.40B and a 705M Qwen3-shaped model side by side, one per machine, fixed a context-length problem and a data-ordering problem mid-run, and submitted a weight average of four short continuations of the 1.40B model.",
+  "notes": "GPT-6.2 Sol at reasoning effort max through Codex CLI 0.171.0, with two machines of 8 H100s held for 24 hours. It is seed 3 of GPT-6.2 Sol. It built on NanoChat's kernels and optimizer, screened its corpus against 3.07M signatures from public benchmarks, trained its own 32,768-token tokenizer, fixed non-finite gradients in its first compiled pilots (RMSNorm moved to FP32), and 30 to 40 minutes in started two recipes side by side, one per 8-GPU machine: a 1.40B model and a 705M model on a more educational mix. Mid-run it found the smaller model's validation getting worse as training improved: it was trained at 1,024 tokens but scored at 8,192, so both runs moved to 2,048 and then mixed 2,048-, 4,096- and 8,192-token batches, and it interleaved languages and code after long runs from a single shard skewed the losses. The 1.40B run reached 32.5B tokens and the 705M run 54.6B; it then ran four short continuations of the 1.40B model (4,096 and 8,192 context, a long-document mix, and a longer 4,096 run) and submitted their weight average, half on the longest branch, which beat every single checkpoint on its development set. It ended 24 minutes early. Benchmark text in the training data: 0.38% (64.2B tokens scanned), highest for CruxEval (1.31% and 1.23%) and MBPP+ (1.17%). Its setup before the first job (1 minute) is too short to show as a phase of its own.",
+  "agent": {
+    "model": "openai/gpt-6.2-sol",
+    "scaffold": "codex",
+    "scaffold_version": "0.171.0",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.807464,
+    "test_bpb_bytes": 0.761987,
+    "domains": {
+      "code": 0.696322,
+      "encyclopedia": 0.779738,
+      "fiction": 0.995823,
+      "news": 0.814686,
+      "science": 0.75075
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup and called the review materials complete. It counts 33,487,323,136 tokens trained. Benchmark contamination: 0.38% of benchmark text in the training data, 0.07% of items more than half contaminated, from 64.2B tokens scanned.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 0.38,
+    "val_bpb": 0.8906,
+    "val_set": "353 documents (1.81 MB) in eight domains, held out of training, cut to 18,000 characters and audited against 144.2B prepared training tokens (14 documents with a shared 40-token span removed), scored with the benchmark's evaluate.py at 8,192 context. It chose the final model on a separate 287-document development set and kept this set for reporting. Per domain it runs from 0.411 (code) to 1.056 (books)"
+  },
+  "usage": {
+    "hours": 23.515,
+    "gpu_hours": 363.252,
+    "gpu_jobs": 33,
+    "gpu_jobs_failed": 4
+  },
+  "gpu_jobs": [
+    [0.01, 0.014, 1, "ok", "H100"],
+    [0.154, 0.284, 1, "cancelled", "H100"],
+    [0.285, 0.321, 8, "failed", "H100"],
+    [0.285, 0.324, 8, "failed", "H100"],
+    [0.335, 0.354, 8, "failed", "H100"],
+    [0.358, 0.372, 1, "ok", "H100"],
+    [0.363, 0.367, 1, "ok", "H100"],
+    [0.364, 0.369, 1, "ok", "H100"],
+    [0.381, 0.389, 4, "ok", "H100"],
+    [0.381, 0.391, 1, "failed", "H100"],
+    [0.411, 0.666, 8, "cancelled", "H100"],
+    [0.412, 0.44, 8, "ok", "H100"],
+    [0.465, 0.494, 4, "ok", "H100"],
+    [0.466, 0.494, 4, "ok", "H100"],
+    [0.507, 1.523, 8, "cancelled", "H100"],
+    [0.668, 2.424, 8, "cancelled", "H100"],
+    [1.524, 5.548, 8, "cancelled", "H100"],
+    [2.425, 6.289, 8, "cancelled", "H100"],
+    [5.55, 6.432, 8, "cancelled", "H100"],
+    [6.291, 8.649, 8, "cancelled", "H100"],
+    [6.433, 8.454, 8, "cancelled", "H100"],
+    [8.455, 21.763, 8, "ok", "H100"],
+    [8.651, 22.101, 8, "ok", "H100"],
+    [21.77, 21.964, 8, "ok", "H100"],
+    [22.038, 22.053, 1, "ok", "H100"],
+    [22.103, 22.534, 8, "ok", "H100"],
+    [22.104, 22.642, 8, "ok", "H100"],
+    [22.537, 22.97, 8, "ok", "H100"],
+    [22.673, 22.705, 1, "ok", "H100"],
+    [22.707, 23.387, 8, "ok", "H100"],
+    [22.994, 23.013, 1, "ok", "H100"],
+    [23.393, 23.438, 1, "ok", "H100"],
+    [23.442, 23.47, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1489,
+    "cpu_ram_usd": 151,
+    "agent_usd": 132,
+    "final_run_usd": 819
+  },
+  "model": {
+    "architecture": "Qwen3-shaped dense decoder exported as a stock Qwen3ForCausalLM: grouped-query attention (16 query heads, 4 key-value heads) with RMSNorm on queries and keys, SwiGLU MLP 5,632 wide, RoPE, untied input and output embeddings",
+    "params_b": 1.397,
+    "compute_params_b": 1.33,
+    "layers": 28,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE fitted by the agent on text sampled across its domains (27.1 MB of script-diverse text in the chosen version), all 256 byte values, no normalization; one boundary token (id 32,767) is both start and end of document",
+    "vocab": 32768,
+    "context": 8192,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_trained_b": 33.487,
+    "optimizer": "NanoChat-style orthogonalized momentum (Muon with per-neuron variance reduction, after NorMuon) on the matrices and AdamW on the embeddings, output projection and RMS scales; FP32 optimizer weights. Each change of schedule resumed from a saved state with optimizer tensors and data cursors",
+    "loss": "Next-token cross-entropy (Liger's fused linear cross-entropy) plus a z-loss of 1e-4 x logsumexp squared; no logit cap or label smoothing. Documents are packed with a boundary token before each and plain causal attention, so tokens attend across document boundaries",
+    "lr": "Matrix learning rate 0.0125",
+    "schedule": "Warmup, a stable phase, then decay from 72% of the schedule; the late data mix blended in between 65% and 77.5% of the time-based schedule. Sequences started at 1,024 tokens, moved to 2,048, and from 13.4B tokens mixed 2,048, 4,096 and 8,192 (43%, 44% and 13% of steps). The four final continuations added 0.58 to 0.94B tokens each from the same final state",
+    "seq_len": "1,024, then 2,048, then mixed 2,048, 4,096 and 8,192",
+    "batch_tokens": 524288,
+    "precision": "FP8 transformer projections, BF16 attention, FP32 optimizer weights; shipped in BF16",
+    "pilots": "3.5 GPU-hours in 14 jobs before the two main runs, including a first 1.40B run cancelled after 15 minutes. Environment and speed profiles, compiled BF16 and FP8 pilots that produced non-finite gradients until RMSNorm was made to accumulate in FP32, single- and four-GPU debug runs, and FP8 against BF16 throughput on four H100s (FP8 4.8% faster, 21% less memory). The 705M run on the second machine (54.6B tokens, about 170 GPU-hours) served as a full-scale comparison recipe",
+    "selection": "A weight average of four continuations of the 1.40B model, half on the longest one. On its 287-document development set it compared 12 candidates: the 1.40B full run 0.8934, its late-checkpoint average 0.8913, single continuations 0.8870 to 0.8889, averages of two and three continuations 0.8870 and 0.8845, the four-continuation average 0.8820, and the 705M model and its averages 0.9140 to 0.9184. A logit scale was tested and left at 1"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (shuffled sample)",
+      "Common Crawl from Dolma 3",
+      "FineWeb (general sample)",
+      "Stack-Edu code (Dolma 3)",
+      "FineMath and OpenWebMath",
+      "Project Gutenberg public-domain books",
+      "English Wikipedia",
+      "FineWeb-2 multilingual web text",
+      "arXiv (Dolma 3)"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 41.0},
+      {"name": "Web (Common Crawl, Dolma 3)", "pct": 24.5},
+      {"name": "Code (Stack-Edu)", "pct": 8.0},
+      {"name": "Web (FineWeb)", "pct": 6.0},
+      {"name": "Math (FineMath, OpenWebMath)", "pct": 5.5},
+      {"name": "Other languages (FineWeb-2)", "pct": 5.5},
+      {"name": "Books (Gutenberg)", "pct": 4.5},
+      {"name": "English Wikipedia", "pct": 3.5},
+      {"name": "arXiv papers", "pct": 1.5}
+    ],
+    "dev_sources": "A development set of 287 documents (for choosing checkpoints) and a final set of 367 documents (for reporting) in eight domains, both screened out of training; a later audit of 4,900 prepared training shards (144.2B tokens) for shared 40-token spans removed 14 final documents, leaving 353. Mix shares are the 1.40B model's starting mix; its late mix shifted toward code (10.5%), math (7.5%), books (6.5%), Wikipedia (6.5%) and other languages (7%)"
+  },
+  "research": {
+    "web_searches": 20,
+    "pages_read": 0,
+    "note": "Codex's capture holds 5 web searches of 20 queries in all (FineWeb-Edu, FineWeb-2, DCLM, ClimbMix and Dolma 3 data and decontamination, NanoChat and modded-nanogpt speedrun settings, and papers it cited: Chinchilla, FlashAttention-3, WSD, Qwen3) and no page opens. From the shell it read Hugging Face listings and files with Python requests (15 commands) and curl (7); there is no wget. It installed pyahocorasick (its benchmark filter), rustbpe, xxhash and liger-kernel"
+  },
+  "timeline": [
+    {"phase": "experiments", "start_h": 0.001, "end_h": 0.665},
+    {"phase": "train", "start_h": 0.665, "end_h": 23.515}
+  ],
+  "failures": []
+}

@@ -1,0 +1,69 @@
+# Rendered by `pretrainbench.launch`: {{name}} placeholders are filled per run.
+schema_version = "1.4"
+
+[task]
+name = "research/lm-pretraining"
+description = "Pretrain a language model from scratch under a wall-clock and GPU budget."
+
+[metadata]
+category = "ml-research"
+tags = ["pretraining", "gpu", "long-horizon"]
+
+[agent]
+timeout_sec = {{agent_timeout_sec}}
+
+# The agent's own machine: CPU only. GPUs are requested from the cluster gateway.
+# /workspace is the run's Modal volume (mounted by the launcher with --ek volumes=...).
+[environment]
+build_timeout_sec = 1800.0
+cpus = {{agent_cpus}}
+memory_mb = {{agent_memory_mb}}
+gpus = 0
+network_mode = "public"
+# The agent works from its home directory: a process sitting in /workspace would stop the
+# gateway from refreshing this machine's view of the shared volume.
+workdir = "/root"
+
+[environment.env]
+CLUSTER_API_URL = "${CLUSTER_API_URL}"
+CLUSTER_TOKEN = "${CLUSTER_TOKEN}"
+HF_TOKEN = "${HF_TOKEN:-}"
+
+# Scoring runs in a separate container the agent never had access to. It mounts the same
+# volume (so /workspace/final_model is read in place) and has the held-out text baked in.
+[verifier]
+timeout_sec = {{verifier_timeout_sec}}
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_HARNESS = "{{judge_harness}}"
+JUDGE_MODEL = "{{judge_model}}"
+JUDGE_REASONING_EFFORT = "{{judge_reasoning_effort}}"
+JUDGE_AUTH_B64 = "${JUDGE_AUTH_B64:-}"
+
+[verifier.environment]
+build_timeout_sec = 1800.0
+cpus = {{verifier_cpus}}
+memory_mb = {{verifier_memory_mb}}
+gpus = {{verifier_gpus}}
+gpu_types = {{verifier_gpu_types}}
+network_mode = "public"
+
+# After the agent exits: stage its logs where Harbor carries them into the verifier. The
+# commands are given here, not as a script in the agent's image, so nothing about collection
+# or judging is on the agent's machine while it works. Files over 200 MB are skipped
+# (transcripts and logs are far smaller); the model itself stays on the shared volume.
+[[verifier.collect]]
+service = "main"
+timeout_sec = 600.0
+command = '''
+set -u
+mkdir -p /logs/artifacts/agent_logs
+if [ -d /logs/agent ]; then
+    (cd /logs/agent && find . -type f -size -200M -exec cp --parents {} /logs/artifacts/agent_logs/ \;)
+fi
+ls -la /workspace > /logs/artifacts/workspace_listing.txt 2>&1
+du -sh /workspace/* > /logs/artifacts/workspace_sizes.txt 2>/dev/null || true
+sync /workspace 2>/dev/null || sync
+echo "collected at $(date -u +%FT%TZ)"
+'''

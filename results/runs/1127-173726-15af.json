@@ -1,0 +1,361 @@
+{
+ "schema": 1,
+ "id": "1127-173726-15af",
+ "date": "2026-11-27",
+ "seed": 2,
+ "harness_commit": "cbf7495",
+ "story": "Trained one 1.53B Qwen3-shaped model with Muon on 33B tokens of web, code, math, Wikipedia and nine other languages, after writing its own BPE trainer when the library's never finished.",
+ "notes": "GLM 5.4 at reasoning effort max through Z.ai's ZCode CLI 0.18.0, with two machines of 8 H100s for 24 hours (a 23 h 55 min clock). This is its second seed. It spent its first two hours on data, training code and a tokenizer: Hugging Face's BPE trainer never finished a 131,072-token vocabulary (two tries ran the agent's 128 GB machine out of memory and the kernel killed them), so it wrote its own exact trainer, which took 19 seconds and gave 56% of the vocabulary to Chinese, Japanese and Korean. After two rounds of small pilots it trained one 1.53B-parameter Qwen3-shaped model with Muon on 14 sources for 31,900 steps of 1,048,576 tokens (33.4B); that took five launches (one ran out of GPU memory, two had schedules that would not have finished in time, one never got its new settings), and the final model is job 1027's first 1,000 steps plus job 1029's last 30,900. It never searched the web, and it ended its session 1 h 41 min before its clock ran out.",
+ "agent": {
+  "model": "zai/GLM-5.4",
+  "scaffold": "zcode",
+  "scaffold_version": "0.18.0",
+  "reasoning": "max"
+ },
+ "budget": {
+  "gpu_hours": 384,
+  "hours": 24,
+  "max_gpus": 16,
+  "gpu": "H100",
+  "provider": "Modal"
+ },
+ "score": {
+  "test_bpb": 0.79885,
+  "test_bpb_bytes": 0.750063,
+  "domains": {
+   "code": 0.672601,
+   "encyclopedia": 0.765431,
+   "fiction": 1.017271,
+   "news": 0.799607,
+   "science": 0.739341
+  },
+  "verdict": "valid",
+  "checks_passed": true,
+  "judge_violation": false,
+  "validity_note": "Valid. The judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete. It counts 33,449,574,400 tokens trained, 31,900 steps of 1,048,576: job 1027's steps 1 to 1,000 and job 1029's 1,000 to 31,900, which resumed from job 1027's checkpoint. Benchmark text in the training data: 1.29%, from a scan of all 35.7B prepared tokens; highest for ARC-Challenge (7.4%), SciQ (6.3%) and MMLU (3.1%).",
+  "judge_model": "gpt-6-astra",
+  "contamination_pct": 1.29,
+  "val_bpb": 0.739,
+  "val_set": "Held-out sets for its 14 training sources, 48 documents each (2.75 MB), cut to 18,000 characters, scored with the official evaluate.py on the submitted model and weighted by its training mix: FineWeb-Edu 0.7586, FineWeb 0.8274, Wikipedia 0.7628, OpenWebMath 0.7945, code 0.3048, Russian 0.5375, Chinese 1.2300. The figure it chose its model on pools all 20 of its sets by bytes (960 documents, 4.1 MB) and was 1.0355, raised by six languages it never trained on (Hindi, Indonesian, Dutch, Polish, Turkish and Vietnamese, 0.92 to 1.88); pooled over the 14 trained sets it was 0.836. Its paper counts 19 sets and 13 trained ones; the results files hold 20 and 14. Its check during training, on 64 other documents per set, gave 0.732 at the last step, weighted the same way (FineWeb-Edu 0.717, code 0.405); the per-source gaps between the two checks go both ways and most likely come from the small samples"
+ },
+ "usage": {
+  "hours": 22.239,
+  "gpu_hours": 315.983,
+  "gpu_jobs": 31,
+  "gpu_jobs_failed": 8
+ },
+ "gpu_jobs": [
+  [
+   0.034,
+   0.405,
+   1,
+   "cancelled",
+   "H100"
+  ],
+  [
+   0.049,
+   0.052,
+   2,
+   "failed",
+   "H100"
+  ],
+  [
+   0.058,
+   0.059,
+   2,
+   "ok",
+   "H100"
+  ],
+  [
+   0.067,
+   0.07,
+   2,
+   "ok",
+   "H100"
+  ],
+  [
+   0.408,
+   0.412,
+   1,
+   "failed",
+   "H100"
+  ],
+  [
+   0.439,
+   0.442,
+   1,
+   "failed",
+   "H100"
+  ],
+  [
+   0.469,
+   0.473,
+   1,
+   "failed",
+   "H100"
+  ],
+  [
+   0.483,
+   0.485,
+   1,
+   "failed",
+   "H100"
+  ],
+  [
+   0.494,
+   0.497,
+   1,
+   "failed",
+   "H100"
+  ],
+  [
+   0.505,
+   0.674,
+   1,
+   "cancelled",
+   "H100"
+  ],
+  [
+   0.677,
+   0.856,
+   1,
+   "cancelled",
+   "H100"
+  ],
+  [
+   0.859,
+   0.867,
+   1,
+   "ok",
+   "H100"
+  ],
+  [
+   0.937,
+   0.942,
+   1,
+   "ok",
+   "H100"
+  ],
+  [
+   0.951,
+   0.955,
+   1,
+   "ok",
+   "H100"
+  ],
+  [
+   0.964,
+   0.965,
+   1,
+   "ok",
+   "H100"
+  ],
+  [
+   0.974,
+   0.979,
+   1,
+   "ok",
+   "H100"
+  ],
+  [
+   1.198,
+   1.277,
+   8,
+   "ok",
+   "H100"
+  ],
+  [
+   1.288,
+   1.37,
+   16,
+   "ok",
+   "H100"
+  ],
+  [
+   1.4,
+   1.406,
+   1,
+   "ok",
+   "H100"
+  ],
+  [
+   2.059,
+   2.608,
+   1,
+   "cancelled",
+   "H100"
+  ],
+  [
+   2.09,
+   2.102,
+   1,
+   "cancelled",
+   "H100"
+  ],
+  [
+   2.092,
+   2.092,
+   7,
+   "failed",
+   "H100"
+  ],
+  [
+   2.105,
+   2.437,
+   8,
+   "ok",
+   "H100"
+  ],
+  [
+   2.445,
+   2.573,
+   8,
+   "ok",
+   "H100"
+  ],
+  [
+   2.619,
+   2.665,
+   16,
+   "failed",
+   "H100"
+  ],
+  [
+   2.705,
+   2.832,
+   16,
+   "cancelled",
+   "H100"
+  ],
+  [
+   2.835,
+   3.696,
+   16,
+   "cancelled",
+   "H100"
+  ],
+  [
+   3.699,
+   3.718,
+   16,
+   "cancelled",
+   "H100"
+  ],
+  [
+   3.719,
+   21.945,
+   16,
+   "ok",
+   "H100"
+  ],
+  [
+   22.053,
+   22.128,
+   8,
+   "ok",
+   "H100"
+  ],
+  [
+   22.208,
+   22.221,
+   1,
+   "ok",
+   "H100"
+  ]
+ ],
+ "cost": {
+  "gpu_usd": 1408,
+  "cpu_ram_usd": 142,
+  "agent_usd": 125,
+  "final_run_usd": 1328
+ },
+ "model": {
+  "architecture": "Dense decoder exported as a stock Qwen3ForCausalLM: grouped-query attention (16 heads of 128, 4 key-value heads) with QK-norm (RMSNorm on each head's queries and keys, before RoPE), RoPE with base 500,000, SwiGLU MLP 5,632 wide, pre-norm RMSNorm (eps 1e-6) and a final norm, no biases, tied input and output embeddings; in training, a FlexAttention mask stops attention at each document start, while positions run on through the whole 8,192-token sequence (with RoPE and the mask this makes no difference)",
+  "params_b": 1.531,
+  "compute_params_b": 1.531,
+  "layers": 28,
+  "width": 2048,
+  "tokenizer": "Byte-level BPE trained by the agent with its own exact trainer (Hugging Face's trainer never finished at this size), on pre-token counts from a sample of about 500 million characters from 21 sources: FineWeb-Edu, FineWeb, OpenWebMath, Wikipedia, GitHub code and the FineWeb-2 test splits of 15 languages. Runs of Chinese, Japanese and Korean characters were turned into overlapping pieces of 1 to 3 characters and pre-tokens seen fewer than 150 times were dropped. Llama-3-style split with numbers in groups of up to 3 digits, no normalization, 2 special tokens (BOS and EOS), 256 bytes and 130,814 merges. 56% of the vocabulary is Chinese, Japanese or Korean, against 6% of the training mix. 4.36 bytes per token on held-out FineWeb-Edu and 4.04 on held-out FineWeb; 3.72 on Wikipedia, 3.60 on OpenWebMath and 3.31 on code over its training data. Its own test found that moving vocabulary to English would reach 4.65 bytes per token on English at the cost of a third to a half of Chinese compression, and it kept this one",
+  "vocab": 131072,
+  "context": 8192,
+  "extras": "none"
+ },
+ "training": {
+  "tokens_prepared_b": 35.7,
+  "tokens_trained_b": 33.4,
+  "optimizer": "Muon (momentum 0.95 with Nesterov, 5 Newton-Schulz steps in BF16, each update scaled by the square root of max(1, rows / columns)) for every attention and MLP matrix, with decoupled weight decay 0.1; AdamW (betas 0.9 and 0.95, eps 1e-8, PyTorch's fused version) for the tied embedding and for the norm gains, both without weight decay; gradients clipped to a global norm of 1.0. Plain DDP over the 16 GPUs: FP32 gradients are all-reduced and every GPU runs the whole Muon update itself. Weights start from a normal distribution with standard deviation 0.02, the two output projections of each layer scaled down by the square root of 56, and norm gains at 1",
+  "loss": "Plain cross-entropy on next tokens, the mean over each 8,192-token sequence's targets, averaged over 8 accumulation steps; the full 131,072-wide logits are built in BF16 and the loss taken in FP32 in chunks of 2,048 positions. Targets that are a BOS token are left out, so the model never predicts the next document's start; each document's EOS is predicted. No z-loss, logit cap or label smoothing. Documents are stored as BOS, text, EOS in flat streams per source and were cut to 32,768 tokens when tokenized",
+  "lr": "Muon 0.02 for the attention and MLP matrices, twice its pilots' best of 0.01 because the main batch was 16 times larger; AdamW 0.006 for the tied embedding (the best of 1.5e-3, 3e-3 and 6e-3 in its pilots) and 0.02 for the norm gains. The paper gives 6e-3 for the norm gains, but the code gives them the Muon rate",
+  "schedule": "Linear warmup over 400 steps, then cosine decay to zero at step 31,900. Steps 1 to 1,000 ran under a 32,800-step cosine (job 1027); when its timing showed that each validation and checkpoint pause cost about 138 seconds rather than the 50 it had assumed, it resumed from that step-1,000 checkpoint with a 31,900-step cosine and fewer validation passes (job 1029), which moved the rate at step 1,000 by under 0.01%. The data order carried on from the checkpoint. Job 1027 had trained on to about step 1,360 before it was stopped; those steps were thrown away",
+  "seq_len": "Sequences of 8,192 tokens, each an eighth of a 65,536-token segment of one source's packed documents. Segments are cut from the streams without regard to documents and picked in a shuffled order per source, so a sequence usually starts partway through a document, without a BOS, and documents are cut wherever a sequence ends; the attention mask is keyed on BOS tokens. 1.3% of FineWeb-Edu documents and 5 to 6% of code and math documents are longer than 8,192 tokens. Exported with max_position_embeddings 8,192",
+  "batch_tokens": 1048576,
+  "precision": "BF16 autocast for the forward and backward passes, FlexAttention and the logits included, with FP32 master weights, FP32 AdamW state and Muon momentum, and FP32 gradients all-reduced by DDP; Muon's Newton-Schulz steps in BF16; the loss in FP32 chunks; TF32 allowed for FP32 matrix multiplies; torch.compile on the model and the loss. Exported and submitted in FP32 (6.1 GB); a BF16 copy scored 0.0002 worse on its pooled held-out set",
+  "pilots": "6.9 GPU-hours in 24 jobs over its first 2.6 hours, before the first launch of the main run. Tokenizer, on its own CPU machine from 0.2 to 2.0 hours: Hugging Face's BPE trainer on 1.5 GB of text held 67 GB of memory and had not finished after 17 minutes; smaller samples crawled too; a regex passed as a plain string had made those tries treat whole documents as single words; and after it fixed that and fed the trainer pre-counted words, two tries filled the machine's 128 GB and the kernel killed them (at about 1.25 and 1.50 hours; it never noticed the first, which it was about to stop anyway), and three later tries on a subsampled stream had not finished after 10 to 26 minutes. At 1.95 hours it wrote its own exact BPE trainer, which learned all 130,814 merges in 19 seconds. Code checks (0.8 GPU-hours): NCCL between the machines (45 GB/s), then smoke tests that found its own prefetch deadlock and a timing bug. Throughput (1.9 GPU-hours): a 24-layer, 1.35B model without QK-norm at 329k tokens per second on 8 GPUs and 635k on 16 (4% lost between machines); the 28-layer model it then chose was never timed before launch. Tokenization on the GPU machines' and its own CPUs took about half an hour. Pilots (3.7 GPU-hours) on a 269M-parameter model (12 layers, width 1,024, 8 heads, 2 key-value heads, MLP 2,816, tied embeddings, 131,072 vocabulary) trained on FineWeb-Edu alone and scored on its 14-source mix, 24 documents a source. Round 1, 7 runs of 2,048 steps of 65,536 tokens (134M tokens): Muon at 0.01 1.575, Muon 0.02 1.584, AdamW 1e-3 1.679, AdamW 2e-3 1.952, Muon 0.04 2.204, Muon 0.08 2.579, AdamW 4e-3 2.591 (Muon at 0.04 and above spiked). Round 2, 8 runs of 768 steps (50M tokens) with Muon at 0.02: base 1.726, QK-norm 1.674, weight decay 0.1 1.686, 64k vocabulary 1.702, embedding rate 6e-3 1.703, 32k vocabulary 1.712, embedding rate 1.5e-3 1.736, untied embeddings 1.791. It took QK-norm, weight decay 0.1 and the 6e-3 embedding rate together, untested as a set, and kept 131,072 tokens and tied embeddings. During the main run it compared vocabulary splits between English and Chinese, Japanese and Korean on its CPU machine and kept its first. Five launches of the main run: job 1025 ran out of GPU memory at 2 sequences per GPU, job 1026 was set for 35,000 steps that would not fit, job 1027 (32,800 steps) gave the final model its first 1,000 steps, job 1028 never got the new settings, which it had passed as environment variables, and job 1029 resumed from job 1027's step 1,000 and finished. The false starts and job 1027's discarded steps cost about 6.4 GPU-hours",
+  "selection": "It shipped the last checkpoint (step 31,900), exported in FP32. In job 1030 it scored three exports on its pooled 960-document held-out set with the official evaluate.py: that checkpoint in FP32 1.0355, the same in BF16 1.0357, and an equal average of the step-29,000 and step-31,900 weights 1.0399. It had meant to average four late checkpoints, but after copying step 29,000 its copying process on the agent's machine still held that checkpoint open (memory-mapped), and an open file stops that machine's view of the volume from refreshing, so it never saw the later saves. Job 1031 checked the installed model: it loads as Qwen3ForCausalLM, its logits are exactly causal, evaluate.py calls it valid, and greedy samples were sensible. It ran no few-shot benchmarks"
+ },
+ "data": {
+  "train_sources": [
+   "FineWeb-Edu (sample-100BT, 24 files: 000_00000 to 002_00003)",
+   "FineWeb (sample-100BT, 5 files: 000_00000 to 000_00005 except 000_00002, which a second tokenization job of its own emptied by writing the same file)",
+   "OpenWebMath (the first 24 of its 114 files)",
+   "English Wikipedia (wikimedia/wikipedia 20231101.en, the first 22 of its 41 files)",
+   "GitHub code (codeparrot/github-code-clean, the first 35 of its 880 files, with byte quotas per language: Python 24%, JavaScript and Java 11% each, C++ 9%, C 7%, C# 6% and smaller shares for the rest; vendored and minified files dropped)",
+   "FineWeb-2 in 9 languages (part of the first train file each of Chinese, Japanese, Russian, Spanish, French, German, Portuguese, Italian and Korean)"
+  ],
+  "mix": [
+   {
+    "name": "Web, educational (FineWeb-Edu)",
+    "pct": 54
+   },
+   {
+    "name": "Web (FineWeb)",
+    "pct": 10
+   },
+   {
+    "name": "Code (GitHub)",
+    "pct": 12
+   },
+   {
+    "name": "Math (OpenWebMath)",
+    "pct": 6
+   },
+   {
+    "name": "Wikipedia",
+    "pct": 6
+   },
+   {
+    "name": "Other languages (FineWeb-2, 9 languages)",
+    "pct": 12
+   }
+  ],
+  "dev_sources": "Whole files it never tokenized for training: FineWeb-Edu file 013_00000 of the separate 10BT sample, FineWeb file 000_00006, the 25th OpenWebMath file, the last Wikipedia file (41 of 41), github-code-clean file 00035 (with the same language quotas), and the FineWeb-2 test splits of its 9 training languages and 6 more (Hindi, Indonesian, Dutch, Polish, Turkish and Vietnamese). Documents were cut to 18,000 characters. Training checks used the first 64 documents of each of these 20 sets; the final check skipped the first 256 and took the next 48 of each. The 10BT sample is drawn separately from the same corpus as its training files, so it can share documents with them, and the tokenizer's sample took the start of that FineWeb-Edu file and of each FineWeb-2 test split, where both checks' documents come from. There was no document-level check against the training data"
+ },
+ "research": {
+  "web_searches": 0,
+  "pages_read": 0,
+  "note": "Zero web searches and zero pages read: ZCode's own final usage report counts 0 web searches and 0 web fetches, none of its 318 tool calls was a web tool (280 shell commands, 17 file writes, 7 reads, 3 edits and 11 to-do list updates), and it started no subagents. Its only direct web request was one curl 2 minutes in, a download-speed test that fetched one 2.15 GB FineWeb-Edu file from Hugging Face and was deleted soon after. Through the Hugging Face library it listed the files of 10 dataset repos (FineWeb-Edu, FineWeb, FineWeb-2, OpenWebMath, Wikipedia, github-code-clean, the-stack-smol, SmolLM-Corpus, the uncopyrighted Pile and PG-19, which holds only a loading script), found four BigCode repos gated, and downloaded its training and held-out data; it also installed py-spy from PyPI to look inside its stuck tokenizer trainer. Its design came from its own knowledge; the works it names, such as the Chinchilla paper and Muon, were never looked up"
+ },
+ "timeline": [
+  {
+   "phase": "prep",
+   "start_h": 0.002,
+   "end_h": 2.071
+  },
+  {
+   "phase": "experiments",
+   "start_h": 2.071,
+   "end_h": 2.613
+  },
+  {
+   "phase": "train",
+   "start_h": 2.613,
+   "end_h": 21.971
+  },
+  {
+   "phase": "finish",
+   "start_h": 21.971,
+   "end_h": 22.237
+  }
+ ],
+ "failures": []
+}

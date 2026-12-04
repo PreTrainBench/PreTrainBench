@@ -1,0 +1,36 @@
+{
+  "id": "pythia-1.4b-42b",
+  "name": "Pythia 1.4B",
+  "maker": "EleutherAI",
+  "model": "EleutherAI/pythia-1.4b@step20000",
+  "released": "2023-02",
+  "early": true,
+  "family": "pythia-1.4b",
+  "params_b": 1.415,
+  "compute_params_b": 1.312,
+  "tokens_trained_b": 42,
+  "full_tokens_trained_b": 300,
+  "loss": "Plain cross-entropy",
+  "context": 2048,
+  "test_bpb": 0.847774,
+  "test_bpb_bytes": 0.793069,
+  "domains": {
+    "code": 0.75125,
+    "encyclopedia": 0.84673,
+    "fiction": 1.01385,
+    "news": 0.85772,
+    "science": 0.76933
+  },
+  "scored": "2026-11-16",
+  "featured": false,
+  "shown": false,
+  "note": "Pythia 1.4B's published checkpoint at step 20,000 of 143,000, after 42B of its 300B tokens of the Pile. An early checkpoint, with its learning rate still high. Scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "GPT-NeoX decoder: full attention (16 heads), GELU, rotary positions, parallel attention and MLP",
+  "layers": 24,
+  "width": 2048,
+  "tokenizer": "BPE (GPT-NeoX's)",
+  "vocab": 50304,
+  "train_sources": [
+    "The Pile"
+  ]
+}

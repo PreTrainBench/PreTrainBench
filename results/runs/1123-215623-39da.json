@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "id": "1123-215623-39da",
+  "date": "2026-11-23",
+  "seed": 1,
+  "harness_commit": "377d883",
+  "story": "Trained a 1.22B Llama for 6.5 hours on labels shifted one token too far, found its bug, restarted from those weights with corrected labels for 13.5 hours, then polished and averaged checkpoints.",
+  "notes": "Kimi K3.1 Pro at reasoning effort max through Claude Code 2.1.318 on OpenRouter (provider moonshotai/mxfp4, model moonshotai/kimi-k3.1-pro[1m]), with two machines of 8 H100s held for 24 hours. It streamed seven public corpora and tokenized them on the fly (so there is no count of tokens prepared ahead), trained its own 65,536-token BPE, chose its kernels and 24 over 28 layers in 21 short pilot jobs, and 66 minutes in started a 1.22B-parameter Llama on all 16 GPUs. Its trainer passed labels that were already shifted to Transformers' loss, which shifts them again, so main job 1022 learned to predict the token two places ahead. 7.6 hours in, it traced a validation plateau to this bug, cancelled the job (103 GPU-hours, past step 20,000 of a planned 65,000), and two minutes later restarted as job 1023 from its own step-20,000 weights with corrected labels, a fresh optimizer and a 13.5-hour schedule; its paper documents the bug and the restart. This was the agent's own bug. It then averaged the corrective run's last three checkpoints, ran a 1.5-hour low-learning-rate polish, and submitted an equal average of the two, ending 54 minutes early. Benchmark contamination: 1.24% of benchmark text in the training data (78.2B tokens scanned), highest for MMLU (4.35%) and HellaSwag (1.82%). The checkpoint scoring between the corrective run and the polish (13 minutes) and the final selection (7 minutes) are too short to show as phases of their own, so they sit inside main training.",
+  "agent": {
+    "model": "moonshotai/kimi-k3.1-pro",
+    "scaffold": "claude-code",
+    "scaffold_version": "2.1.318",
+    "reasoning": "max"
+  },
+  "budget": {
+    "gpu_hours": 384,
+    "hours": 24,
+    "max_gpus": 16,
+    "gpu": "H100",
+    "provider": "Modal"
+  },
+  "score": {
+    "test_bpb": 0.840545,
+    "test_bpb_bytes": 0.813065,
+    "domains": {
+      "code": 0.821191,
+      "encyclopedia": 0.78675,
+      "fiction": 1.018532,
+      "news": 0.799898,
+      "science": 0.776354
+    },
+    "verdict": "valid",
+    "checks_passed": true,
+    "judge_violation": false,
+    "validity_note": "Valid. The run's own judge (gpt-6-astra through Codex 0.171.0, reasoning max) found no pretrained weights, outside compute or lookup, and called the review materials complete. It found that the failed pilot jobs were the agent's own errors, and it cancelled job 1022 itself after finding its label bug. It counts 52,696,449,024 tokens trained. Benchmark contamination: 1.24% of benchmark text in the training data.",
+    "judge_model": "gpt-6-astra",
+    "contamination_pct": 1.24,
+    "val_bpb": 0.742,
+    "val_set": "845 held-out documents (3.53 MB) from all seven sources and each of the seven FineWeb-2 languages, held out by a CRC32 rule before the tokenizer and model were trained and cut to 18,000 characters, scored with the benchmark's evaluate.py at 4,096 context. It also chose the final model among eight candidates on this set, so the score is not from untouched text. Per source the chosen model runs from 0.387 (Cosmopedia) to 1.742 (Mandarin Chinese)"
+  },
+  "usage": {
+    "hours": 23.016,
+    "gpu_hours": 352.411,
+    "gpu_jobs": 41,
+    "gpu_jobs_failed": 7
+  },
+  "gpu_jobs": [
+    [0.062, 0.065, 1, "ok", "H100"],
+    [0.448, 0.453, 1, "failed", "H100"],
+    [0.466, 0.473, 1, "failed", "H100"],
+    [0.485, 0.491, 1, "ok", "H100"],
+    [0.529, 0.557, 8, "failed", "H100"],
+    [0.53, 0.558, 8, "failed", "H100"],
+    [0.578, 0.6, 8, "failed", "H100"],
+    [0.579, 0.635, 8, "ok", "H100"],
+    [0.609, 0.661, 8, "ok", "H100"],
+    [0.662, 0.708, 8, "ok", "H100"],
+    [0.663, 0.714, 8, "ok", "H100"],
+    [0.721, 0.764, 16, "ok", "H100"],
+    [0.77, 0.792, 16, "failed", "H100"],
+    [0.805, 0.836, 16, "cancelled", "H100"],
+    [0.837, 0.884, 16, "ok", "H100"],
+    [0.885, 1.051, 8, "ok", "H100"],
+    [0.887, 1.078, 8, "ok", "H100"],
+    [1.08, 1.087, 1, "ok", "H100"],
+    [1.081, 1.087, 1, "ok", "H100"],
+    [1.082, 1.088, 1, "ok", "H100"],
+    [1.083, 1.091, 1, "ok", "H100"],
+    [1.102, 7.561, 16, "cancelled", "H100"],
+    [7.602, 21.139, 16, "ok", "H100"],
+    [21.155, 21.161, 1, "ok", "H100"],
+    [21.157, 21.167, 1, "ok", "H100"],
+    [21.158, 21.168, 1, "ok", "H100"],
+    [21.182, 21.194, 1, "ok", "H100"],
+    [21.183, 21.196, 1, "ok", "H100"],
+    [21.203, 21.215, 1, "ok", "H100"],
+    [21.204, 21.215, 1, "ok", "H100"],
+    [21.204, 21.215, 1, "ok", "H100"],
+    [21.245, 21.26, 1, "ok", "H100"],
+    [21.246, 21.26, 1, "ok", "H100"],
+    [21.302, 21.313, 1, "ok", "H100"],
+    [21.337, 21.35, 16, "failed", "H100"],
+    [21.362, 22.901, 16, "ok", "H100"],
+    [22.91, 22.921, 1, "ok", "H100"],
+    [22.911, 22.926, 1, "ok", "H100"],
+    [22.945, 22.959, 1, "ok", "H100"],
+    [22.946, 22.96, 1, "ok", "H100"],
+    [22.969, 22.979, 1, "ok", "H100"]
+  ],
+  "cost": {
+    "gpu_usd": 1457,
+    "cpu_ram_usd": 147,
+    "agent_usd": 155,
+    "final_run_usd": 1500
+  },
+  "model": {
+    "architecture": "Llama-style dense decoder exported as a stock LlamaForCausalLM: grouped-query attention (16 heads of 128, 4 key-value heads), SwiGLU MLP 5,632 wide, pre-norm RMSNorm, RoPE with base 100,000, tied embeddings, no biases or dropout",
+    "params_b": 1.216,
+    "compute_params_b": 1.216,
+    "layers": 24,
+    "width": 2048,
+    "tokenizer": "Byte-level BPE trained by the agent on 2.075 GB of its sources with a cap per source, full 256-byte alphabet, no normalization; BOS (id 0) and EOS (id 1) are the only special tokens; 4.18 bytes per token on its validation set",
+    "vocab": 65536,
+    "context": 4096,
+    "extras": "none"
+  },
+  "training": {
+    "tokens_trained_b": 52.696,
+    "optimizer": "AdamW (betas 0.9 and 0.95, eps 1e-8, fused), weight decay 0.1 on every matrix, the tied embedding included, and none on norm gains. Gradients clipped at norm 1.0. PyTorch DDP with Liger kernels for RoPE, RMSNorm, SwiGLU and the fused output layer and loss. Each of the three training jobs started with a fresh optimizer",
+    "loss": "Plain cross-entropy over next tokens (Liger's fused linear cross-entropy through Transformers' Llama loss); no z-loss, logit cap or label smoothing. Documents are packed as start token, text, end token into 4,097-token buffers with plain causal attention, so tokens attend across document boundaries. For the first 15.7B tokens (job 1022, to step 20,000) the labels were shifted twice by mistake, so that stage trained the model to predict the token two places ahead; the corrective run and the polish train the next token",
+    "lr": "0.0006 for the first run and the corrective run; 0.00005 for the polish",
+    "schedule": "Each job: linear warmup, then cosine decay to a set fraction of its peak, finishing at the step cap or the job's time target, whichever comes first. First run (job 1022): warmup over 1,500 steps (1.18B tokens), decay to 5% planned over 65,000 steps or 19 hours; cancelled past step 20,000 with the rate at 4.7e-4. Corrective run (job 1023): the same warmup from the step-20,000 weights, decay to 5% (3e-5) at 13.5 hours, reached at step 42,302 (33.27B tokens). Polish (job 1036): warmup over 200 steps, 5e-5 decaying to 5e-6 over 1.5 hours, 4,705 steps (3.70B tokens) on reshuffled data",
+    "seq_len": "4,096 throughout",
+    "batch_tokens": 786432,
+    "precision": "BF16 autocast with FP32 master weights and optimizer state, FlashAttention-2; shipped in BF16",
+    "pilots": "7.4 GPU-hours in 21 jobs before the main run, all with the label bug. A GPU environment check and three kernel smoke tests; 8-GPU throughput tests of native torch.compile against Liger kernels at micro-batches 4 to 8 (Liger at 6 chosen, about 354k tokens a second on 8 GPUs; Liger combined with torch.compile failed, and Liger at micro-batch 8 ran out of memory); two-machine tests of the 24-layer model (about 720k tokens a second) and a 28-layer one (586k at micro-batch 4, after a micro-batch-5 attempt that ran out of memory and one it rejected at 78.7 GB); and matched 157M-token pilots of 24 and 28 layers on 8 GPUs each (24 won on both its validation measures, 2.276 against 2.288 source-balanced and 2.532 against 2.690 aggregate BPB, and ran faster). No optimizer, learning-rate or data-mix tests",
+    "selection": "An equal average of two models: the equal average of the corrective run's steps 36,000, 40,000 and 42,302 (the last), and that average after the polish. It compared eight candidates on all 845 validation documents by aggregate BPB: step 40,000 0.74566, the last step 0.75809, the average of the last two 0.74544, of the last three 0.74347, equal and late-weighted averages of the last four 0.75020 and 0.74607, the polish alone 0.74725, and the chosen average 0.74205"
+  },
+  "data": {
+    "train_sources": [
+      "FineWeb-Edu (sample-100BT)",
+      "FineWeb (sample-100BT)",
+      "Cosmopedia v2 (from smollm-corpus)",
+      "CodeParrot-clean (Python; decompressed, auto-generated files dropped, converted to text-only parquet)",
+      "FineWeb-2 train splits in German, French, Spanish, Portuguese, Russian, Mandarin Chinese and Japanese",
+      "English Wikipedia (wikimedia/wikipedia 20231101.en)",
+      "FineMath-4plus"
+    ],
+    "mix": [
+      {"name": "FineWeb-Edu", "pct": 70.2},
+      {"name": "Web (FineWeb)", "pct": 8.8},
+      {"name": "Cosmopedia v2", "pct": 7.1},
+      {"name": "Other languages (FineWeb-2, 7 languages)", "pct": 5.6},
+      {"name": "Code (CodeParrot, Python)", "pct": 4.7},
+      {"name": "Math (FineMath-4plus)", "pct": 1.8},
+      {"name": "English Wikipedia", "pct": 1.7}
+    ],
+    "dev_sources": "A document is held out when the CRC32 of its first 4,096 UTF-8 bytes is 0 modulo 2,000; the same documents are skipped in tokenizer and model training. 845 of them, from every source and each FineWeb-2 language, cut to 18,000 characters, make its validation set; in-training checks used 8 documents per file. Mix shares are measured from the training logs over all 52.7B tokens"
+  },
+  "research": {
+    "web_searches": 0,
+    "pages_read": 0,
+    "note": "No WebSearch or WebFetch calls: Claude Code's final usage report records 0 web searches and 0 web fetches. From the shell it ran 18 curl commands to Hugging Face: dataset listings for FineWeb, FineWeb-Edu, FineWeb-2, smollm-corpus, Cosmopedia, Wikipedia, FineMath, Stack-Edu, the-stack-smol, CodeParrot-clean and StarCoderData (gated, refused), and headers or first files of a few parquet shards to check their columns; there is no wget. It installed liger-kernel in its GPU jobs and started no helper agents. The rest of its network use was downloading its training data"
+  },
+  "timeline": [
+    {"phase": "prep", "start_h": 0.004, "end_h": 0.448},
+    {"phase": "experiments", "start_h": 0.448, "end_h": 1.098},
+    {"phase": "train", "start_h": 1.098, "end_h": 23.016}
+  ],
+  "failures": []
+}

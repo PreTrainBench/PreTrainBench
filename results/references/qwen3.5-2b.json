@@ -1,0 +1,31 @@
+{
+  "id": "qwen3.5-2b",
+  "name": "Qwen3.5 2B Base",
+  "maker": "Alibaba",
+  "model": "Qwen/Qwen3.5-2B-Base",
+  "released": "2026-02",
+  "params_b": 1.882,
+  "tokens_trained_b": null,
+  "context": 262144,
+  "test_bpb": 0.72305,
+  "test_bpb_bytes": 0.622483,
+  "domains": {
+    "code": 0.50943,
+    "encyclopedia": 0.75895,
+    "fiction": 0.93205,
+    "news": 0.80766,
+    "science": 0.60717
+  },
+  "scored": "2026-11-30",
+  "featured": true,
+  "shown": false,
+  "note": "Alibaba did not publish a token count. A vision-language model scored as text only: the scorer loads its language model (1.88B parameters) and leaves the vision encoder out. Its model card lists the training stage as pre-training and post-training, so it may not be a purely pretrained model. The Base checkpoint, scored by the benchmark's scorer with every check on, on the same test texts as the runs.",
+  "architecture": "Qwen3.5 decoder: six groups of three Gated DeltaNet (linear attention) layers and one gated full-attention layer (8 query, 2 key-value heads), SwiGLU, tied embeddings",
+  "layers": 24,
+  "width": 2048,
+  "tokenizer": "Byte-level BPE (Qwen's)",
+  "vocab": 248320,
+  "train_sources": [
+    "Qwen's own mix (not published)"
+  ]
+}
